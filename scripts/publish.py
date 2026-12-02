@@ -89,14 +89,20 @@ def recorded_example(name, revision):
     return ex, entry if entry and entry["revision"] == revision else None
 
 
+# A run records its chip and memory, not the machine model. Patrick named the machine on December 2, 2026.
+MACHINES = {("Apple M4", 16): "Mac mini"}
+
+
 def hardware(prov):
-    """-> (sentence for the intro, cell for the training table), from what the run recorded and nothing else."""
+    """-> (sentence for the intro, cell for the training table), from what the run recorded plus MACHINES."""
     env = (prov or {}).get("environment", {})
     chip, mem = env.get("chip"), env.get("memory_gb")
     if not chip or not mem:
         return "Trained with MLX.", "MLX"
-    mini = ", which has the chip and memory of the base Mac mini" if (chip, mem) == ("Apple M4", 16) else ""
-    return f"Trained with MLX on a {mem} GB {chip} laptop{mini}.", f"{chip}, {mem} GB, MLX"
+    machine = MACHINES.get((chip, mem))
+    if machine:
+        return f"Trained with MLX on a {machine} ({chip}, {mem} GB of unified memory).", f"{machine}, {chip}, {mem} GB, MLX"
+    return f"Trained with MLX on an {chip} with {mem} GB of unified memory.", f"{chip}, {mem} GB, MLX"
 
 
 def family_table(name):

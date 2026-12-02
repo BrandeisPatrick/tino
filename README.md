@@ -30,7 +30,7 @@ English | [中文](./README_zh.md)
 * Five trained models and the teacher labels are public on Hugging Face. All 86 runs behind the numbers are in this repository, including the ones that failed.
 * tino is also a research record: four questions, hypotheses written before the runs, paired significance tests, and nine lessons.
 
-> Note: every number here was measured on an Apple M4 with 16 GB of unified memory, the chip and memory of the base Mac mini. "3 hours" is two epochs of the `tino-adapter` recipe on Qwen3-0.6B. Time per question is from batched evaluation: 52 ms on the new-source test set, 85 ms on the longer trained-source questions.
+> Note: every number here was measured on a Mac mini with an Apple M4 and 16 GB of unified memory. "3 hours" is two epochs of the `tino-adapter` recipe on Qwen3-0.6B. Time per question is from batched evaluation: 52 ms on the new-source test set, 85 ms on the longer trained-source questions.
 
 ---
 
