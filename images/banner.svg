@@ -33,7 +33,7 @@
 <text x="634" y="306" font-size="17" fill="#5c5b57">adapter file</text>
 <rect x="885" y="228" width="255" height="92" rx="12" fill="#f3f2ee"/>
 <rect x="885" y="246" width="4" height="56" rx="2" fill="#2a78d6"/>
-<text x="909" y="278" fill="#1b1b1b"><tspan font-size="40" font-weight="700">52</tspan><tspan font-size="22" font-weight="600" fill="#5c5b57" dx="6">ms</tspan></text>
-<text x="909" y="306" font-size="17" fill="#5c5b57">time per decision</text>
+<text x="909" y="278" fill="#1b1b1b"><tspan font-size="40" font-weight="700">52–85</tspan><tspan font-size="22" font-weight="600" fill="#5c5b57" dx="6">ms</tspan></text>
+<text x="909" y="306" font-size="17" fill="#5c5b57">per question</text>
 <text x="60" y="350" font-size="15" fill="#8a8882">Apple M4 · 16 GB unified memory · MLX</text>
 </svg>

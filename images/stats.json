@@ -5,8 +5,16 @@
   "training_time_minutes": 193,
   "peak_training_memory_gb": 4.0,
   "adapter_file_mb": 43,
-  "ms_per_decision": 52,
-  "ms_per_decision_split": "transfer-v4/test",
+  "ms_per_question_range": [
+   52,
+   85
+  ],
+  "ms_per_question_by_test_split": {
+   "decision-v7/test": 85,
+   "transfer-v4/test": 52,
+   "transfer-v9/test": 62
+  },
+  "ms_note": "same run, timed on each test split; the speed figure uses decision-v7/test",
   "chip": "Apple M4",
   "machine_memory_gb": 16,
   "probability_motif": {
@@ -462,15 +470,19 @@
    "run": "20261023-140510-teacher-qwen3-4b",
    "decision-v7/test": {
     "acc": 0.7749,
-    "n": 1324
+    "n": 1324,
+    "split_n": 1440,
+    "note": "scored on 1324 of 1440 questions; questions with more than 26 options have no teacher label (lettered answers)"
    },
    "transfer-v4/test": {
     "acc": 0.7448,
-    "n": 764
+    "n": 764,
+    "split_n": 764
    },
    "transfer-v9/test": {
     "acc": 0.6717,
-    "n": 1264
+    "n": 1264,
+    "split_n": 1264
    }
   },
   "kev_0.6b_reference": {
@@ -737,6 +749,7 @@
    "acc_n": 1324,
    "sec_per_question": 0.3314,
    "sec_run": "20261023-185358-think-eval",
+   "sec_questions": 200,
    "sec_note": "measured on the 200-question development subset of the zero-shot evaluation (direct answering); the labelling run records no per-question time"
   },
   "speedup_writing_to_deciding": {

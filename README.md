@@ -24,13 +24,13 @@ English | [中文](./README_zh.md)
 
 </div>
 
-* tino trains a **decision model** on one Mac in about **3 hours**, using **4 GB** of memory. The result is a **43 MB** adapter that answers in about **50 ms**. No cloud GPU is needed.
+* tino trains a **decision model** on one Mac in about **3 hours**, using **4 GB** of memory. The result is a **43 MB** adapter that answers a question in **50 to 85 ms**. No cloud GPU is needed.
 * A decision model takes a state and typed questions (choice, score, yes/no) and returns a calibrated probability for every option in one forward pass. It writes no text, so there is nothing to parse.
-* The whole pipeline is here: checksummed data loading, LoRA and full fine-tuning, distillation from a larger LLM, calibration, evaluation, and a memory guard that keeps the Mac usable while it trains. The library is about 1,000 lines of [MLX](https://github.com/ml-explore/mlx) code.
+* The whole pipeline is here: checksummed data loading, LoRA and full fine-tuning, distillation from a larger LLM, calibration, evaluation, and a memory guard that keeps the Mac usable while it trains. The library is about 1,000 lines of Python on [MLX](https://github.com/ml-explore/mlx).
 * Five trained models and the teacher labels are public on Hugging Face. All 86 runs behind the numbers are in this repository, including the ones that failed.
 * tino is also a research record: four questions, hypotheses written before the runs, paired significance tests, and nine lessons.
 
-> Note: every number here was measured on an Apple M4 with 16 GB of unified memory, the chip and memory of the base Mac mini. "3 hours" is two epochs of the `tino-adapter` recipe on Qwen3-0.6B.
+> Note: every number here was measured on an Apple M4 with 16 GB of unified memory, the chip and memory of the base Mac mini. "3 hours" is two epochs of the `tino-adapter` recipe on Qwen3-0.6B. Time per question is from batched evaluation: 52 ms on the new-source test set, 85 ms on the longer trained-source questions.
 
 ---
 
@@ -52,22 +52,48 @@ tino builds one from a small open decoder, [Qwen3-0.6B](https://huggingface.co/Q
 
 - The library [`tino/`](tino/): input format, model and pointer head, data loading, metrics, distillation loss, memory guard and an inference API.
 - Three recipes in [`configs/`](configs/): a LoRA adapter, a full fine-tune, and distillation from an LLM teacher.
-- A generative counterpart of the same model that writes its answer ([`scripts/train_gen.py`](scripts/train_gen.py)), for a fair comparison.
+- A generative counterpart of the same model that writes its answer ([`scripts/train_gen.py`](scripts/train_gen.py)), to compare deciding with writing.
 - A job queue and a memory guard built for one 16 GB machine.
-- Every run's config, logs and per-question predictions in [`runs/`](runs/INDEX.md).
+- Every run's config, logs and results in [`runs/`](runs/INDEX.md), with per-question predictions for the trained models.
 - The write-ups: [RESEARCH.md](RESEARCH.md), [LESSONS.md](LESSONS.md) and the [article draft](paper/article.md).
+
+#### 📝 Changelog
+
+<details>
+<summary> <b>2026-12-02</b> </summary>
+
+- The five models and the teacher labels are public on Hugging Face.
+- Apache-2.0 license, new README in English and Chinese.
+
+</details>
+
+<details>
+<summary> <b>2026-11-05</b> </summary>
+
+- Phase 2 finished: third seeds, 1.7B models, teachers at 1.7B and 8B.
+- The generative counterpart at 0.6B and 1.7B.
+
+</details>
+
+<details>
+<summary> <b>2026-10-28</b> </summary>
+
+- Repository made public, article draft with nine figures.
+- Five models trained between October 22 and 25, with the nine lessons.
+
+</details>
 
 #### 🎉 Released models
 
 | Model | Recipe | File | Trained sources | New sources |
 |---|---|---|---|---|
-| [`tino-distil`](https://huggingface.co/BrandeisPatrick/tino-distil) ⭐ | LoRA, half gold labels and half Qwen3-4B teacher | 43 MB | 0.808 | 0.636 |
+| [`tino-distil`](https://huggingface.co/BrandeisPatrick/tino-distil) ⭐ | LoRA, loss half on gold labels, half on a Qwen3-4B teacher | 43 MB | 0.808 | 0.636 |
 | [`tino-adapter`](https://huggingface.co/BrandeisPatrick/tino-adapter) | LoRA, gold labels | 43 MB | 0.810 | 0.613 |
 | [`tino-finetuned`](https://huggingface.co/BrandeisPatrick/tino-finetuned) | full fine-tune | 2.1 GB | 0.810 | 0.618 |
 | [`tino-adapter-post`](https://huggingface.co/BrandeisPatrick/tino-adapter-post) | LoRA on post-trained Qwen3-0.6B | 43 MB | 0.810 | 0.615 |
 | [`tino-distil-a1`](https://huggingface.co/BrandeisPatrick/tino-distil-a1) | LoRA, teacher labels only | 43 MB | 0.750 | 0.671 |
 
-Test accuracy of the released weights (seed 0). For reference, Kev-0.6B scores 0.808 and 0.642 on the same two test sets. ⭐ `tino-distil` is the default pick: its probabilities are calibrated with no temperature fix. Exact Hub revisions are in [docs/MODELS.md](docs/MODELS.md).
+Test accuracy of the released weights (seed 0). Seeds differ by up to 5 points on new sources, so read the table together with the seed plot under Evaluation. For reference, Kev-0.6B reports 0.808 and 0.642 on its model card. ⭐ `tino-distil` is the default pick: its raw probabilities are already calibrated. Exact Hub revisions are in [docs/MODELS.md](docs/MODELS.md).
 
 # 📌 Quick Start
 
@@ -75,7 +101,7 @@ Test accuracy of the released weights (seed 0). For reference, Kev-0.6B scores 0
 <summary>Hardware and software used (for reference)</summary>
 
 * Apple M4, 16 GB unified memory. Training needs an Apple silicon Mac.
-* macOS 27.0.1
+* macOS 27
 * Python 3.12, [uv](https://docs.astral.sh/uv/)
 * mlx 0.32.3, mlx-lm 0.32.0
 
@@ -107,7 +133,7 @@ print(d.decide({
 }))
 ```
 
-Save it as `demo.py` and run `uv run python demo.py`. The first call downloads the base model (1.2 GB) and the adapter (43 MB). The real output, reformatted:
+Save it as `demo.py` and run `uv run python demo.py`. The first call downloads the base model (1.2 GB) and the adapter (about 50 MB). The real output, reformatted:
 
 ```python
 {'answers': {
@@ -124,7 +150,7 @@ Save it as `demo.py` and run `uv run python demo.py`. The first call downloads t
 | Question type | You give | You get back |
 |---|---|---|
 | `choice` | named options, each with an optional description | the top option, a probability per option, a confidence |
-| `noul` | a yes/no question | the probability of yes |
+| `noul` (Jev's name for yes/no) | a yes/no question | the probability of yes |
 | `score` | an ordered list of levels | the expected level, a probability per level, a confidence |
 
 ## Ⅱ 🛠️ Train your own
@@ -132,7 +158,7 @@ Save it as `demo.py` and run `uv run python demo.py`. The first call downloads t
 ### 1' Smoke test
 
 ```bash
-uv run python scripts/train.py --config configs/tino-adapter.json --smoke
+uv run python scripts/train.py --config configs/tino-adapter.json --smoke --no-sync
 ```
 
 This runs the whole pipeline on 240 questions in about ten minutes. The data and the base model download on first use.
@@ -154,9 +180,9 @@ Time and memory are means over three seeds each.
 <details>
 <summary>Notes: tracking, overrides, a 1.7B model</summary>
 
-* By default each run commits its record under `runs/` and pushes it at every evaluation. `--no-sync` keeps the record local.
+* Without `--no-sync`, each run commits its record under `runs/` and pushes it at every evaluation. That is how this repository tracks its own runs; in your clone, keep the flag.
 * Training refuses to start from uncommitted code, so a run can always be traced to a commit. `--allow-dirty` skips the check.
-* Any config key can be overridden: `--set seed=1 epochs=1`.
+* Any top-level config key can be overridden: `--set seed=1 epochs=1`. Nested values take JSON.
 * The same recipe on Qwen3-1.7B takes 5.9 hours and 4.90 GB:
 
 ```bash
@@ -195,8 +221,8 @@ One record is a state and its questions:
 <details>
 <summary>Teacher labels and your own data</summary>
 
-* **Teacher labels.** Distillation reads [`BrandeisPatrick/tino-teacher-labels`](https://huggingface.co/datasets/BrandeisPatrick/tino-teacher-labels): the option log-probabilities of Qwen3-1.7B, 4B and 8B teachers for every question. To label with another teacher, copy `configs/teacher-qwen3-4b.json`, point `labels_repo` at your own dataset, and run `scripts/label_teacher.py`.
-* **Your own data.** The loader in [`tino/data.py`](tino/data.py) reads `kev-suites` only. To train on your own questions, write them as JSONL in the record format above and point `load_records` at your files.
+* **Teacher labels.** Distillation reads [`BrandeisPatrick/tino-teacher-labels`](https://huggingface.co/datasets/BrandeisPatrick/tino-teacher-labels): the option log-probabilities of 4-bit Qwen3 teachers (1.7B, 4B, 8B). Questions with more than 26 options have none and keep their gold labels: 1,000 of the 15,576 training questions. To label with another teacher, copy `configs/teacher-qwen3-4b.json`, point `labels_repo` at a dataset under your own Hugging Face account, and run `scripts/label_teacher.py`. Then set `labels_repo` and `labels_revision` in your distillation config.
+* **Your own data.** The loader in [`tino/data.py`](tino/data.py) reads `kev-suites` only. Training on your own questions needs a small change there to read your JSONL files in the record format above. A built-in option is not written yet.
 
 </details>
 
@@ -208,7 +234,7 @@ The backbone reads one row per question:
 <STATE> state  <Q> question  (<OPT> option </OPT>) × K  <DECIDE>
 ```
 
-A pointer head scores the hidden state at each `</OPT>` against the one at `<DECIDE>`. A softmax over those K scores gives the probabilities, so the model handles any number of options. The delimiters reuse rarely used Qwen special tokens, so no embedding rows are added. A temperature fitted on a calibration split corrects over-confidence.
+A pointer head scores the hidden state at each `</OPT>` against the one at `<DECIDE>`. A softmax over those K scores gives the probabilities, so the model handles any number of options. The delimiters reuse rarely used Qwen special tokens, so no embedding rows are added. A temperature fitted on a calibration split corrects what mis-calibration remains.
 
 | | tino 0.6B | tino 1.7B |
 |---|---|---|
@@ -224,13 +250,13 @@ A pointer head scores the hidden state at each `</OPT>` against the one at `<DEC
 
 ![Training cost of each recipe](./images/cost.svg)
 
-Every recipe fits in 16 GB with room to spare. The adapter needs 4 GB, so the Mac stays usable while it trains.
+Every recipe fits in 16 GB with room to spare. The adapter's own peak is 4 GB of MLX memory.
 
 ## Ⅱ One training run
 
 ![Loss, development accuracy and free memory during one run](./images/training.svg)
 
-Two epochs take 2,881 steps. Free memory never fell under 58%, far above the guard's limits.
+Two epochs take 2,881 steps. In this run free memory never fell under 58%. Other apps can push it lower, which is what the guard is for.
 
 <details>
 <summary>Recipe details</summary>
@@ -253,8 +279,8 @@ Two epochs take 2,881 steps. Free memory never fell under 58%, far above the gua
 ![Test accuracy of every recipe, one dot per seed](./images/accuracy.svg)
 
 * On trained sources, the full fine-tune, the adapter and the half-teacher adapter all land at about 0.81.
-* On new sources the same recipe moves by up to 5 points between seeds, more than any gap between recipes.
-* Size is what moves accuracy: the 1.7B adapter beats the 0.6B one by 3 to 4 points on every test set.
+* On new sources the same recipe moves by up to 5 points between seeds, more than any gap between the 0.6B recipes.
+* Size helps everywhere: the 1.7B adapter beats the 0.6B one by 3 to 4 points on every test set.
 
 ## Ⅱ Calibration
 
@@ -268,19 +294,19 @@ A model trained on gold labels alone is over-confident. Mixing a teacher's proba
 
 ![Accuracy against seconds per question for decision and generative models](./images/speed.svg)
 
-The same backbone, data and adapter were also trained to write the answer. At 0.6B, deciding in one pass is 2.0 points more accurate and 3.4 times faster. One generative run diverged in training; no decision run did.
+The same backbone, data and adapter were also trained to write the answer. At 0.6B, deciding in one pass is 2.0 points more accurate and 3.4 times faster. At 1.7B, one of the two generative seeds diverged in training; none of the three decision seeds did.
 
 ## Ⅳ Nine lessons
 
-1. The training method is a wash. Choose on cost.
-2. Seed luck is larger than any method difference.
-3. Out of domain, model size is the ceiling, not the recipe.
+1. Full fine-tuning and adapters reach the same accuracy. Choose on cost.
+2. The random seed moves accuracy more than the training method does.
+3. On unfamiliar questions, model size sets the ceiling, not the recipe.
 4. Distillation transfers calibration, not knowledge.
-5. The teacher weight is a dial between in-domain and out-of-domain skill.
-6. With little data, LoRA is fragile, and the failure has a fingerprint.
-7. Thinking is the wrong tool for a decision model.
-8. Score questions are everyone's weak spot.
-9. On a 16 GB machine, memory bugs decide feasibility, not hyperparameters.
+5. More weight on the teacher trades in-domain accuracy for a little transfer.
+6. With 4,000 questions, 6 of 21 LoRA runs failed. A failed run is easy to spot: its log-loss sits at the value for guessing.
+7. Reasoning before answering adds 3 to 4 points and takes about 100 times longer.
+8. Every model is weak on score questions.
+9. On 16 GB, memory bugs decided what could run, not hyperparameters.
 
 Each lesson and the table behind it is in [LESSONS.md](LESSONS.md). The research questions and significance tests are in [RESEARCH.md](RESEARCH.md).
 
@@ -314,8 +340,8 @@ Each lesson and the table behind it is in [LESSONS.md](LESSONS.md). The research
 ## ⚠️ Limits
 
 * These are 0.6B models. Accuracy on questions unlike the training data is much lower than on trained sources.
-* They do not do arithmetic. Asked whether an order placed 40 days ago was still inside a 14-day return window, `tino-distil` answered yes at 0.87. Its accuracy on held-out deadline rules is 0.25.
-* Score questions reach only about 50% exact-level accuracy.
+* They do not do date arithmetic. Asked whether an order placed 40 days ago was still inside a 14-day return window, `tino-distil` answered yes at 0.87. On the 40 held-out deadline questions it picked the middle of three levels every time and got 0.25.
+* Score questions reach about 50% exact-level accuracy on trained sources and less on new ones.
 * The training data is English.
 * The 1.7B weights are not on the Hub yet.
 
@@ -326,6 +352,20 @@ Each lesson and the table behind it is in [LESSONS.md](LESSONS.md). The research
 * [Qwen3](https://github.com/QwenLM/Qwen3), [MLX](https://github.com/ml-explore/mlx) and [mlx-lm](https://github.com/ml-explore/mlx-lm).
 * [MiniMind](https://github.com/jingyaogong/minimind): the layout of this page.
 
-# License
+# 🎓 Citation
+
+```bibtex
+@misc{li2026tino,
+  title        = {Small decoders as decision models: full fine-tuning, adapters and
+                  distillation from an autoregressive teacher on a 16 GB laptop},
+  author       = {Li, Patrick},
+  year         = {2026},
+  month        = oct,
+  howpublished = {\url{https://github.com/BrandeisPatrick/tino}},
+  note         = {Draft v0.1}
+}
+```
+
+# ⚖️ License
 
 This repository is licensed under the [Apache-2.0 License](LICENSE).

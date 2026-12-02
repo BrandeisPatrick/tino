@@ -222,8 +222,9 @@ def banner_numbers():
         "train_hours": round(r["train_minutes"] / 60, 1),
         "peak_gb": round(r["peak_gb"], 1),
         "weights_mb": r["weights_mb"],
-        "ms_per_decision": metric(r, "transfer-v4/test", "ms"),
-        "ms_split": "transfer-v4/test",
+        # The same run answers at different speeds on different splits (question and option lengths
+        # differ), so the tile shows the range over its test splits.
+        "ms_by_split": {sp: metric(r, sp, "ms") for sp, _, _ in SPLITS if metric(r, sp, "ms") is not None},
         "machine_memory_gb": json.load(open(ROOT / r["dir"] / "provenance.json"))["environment"]["memory_gb"],
         "chip": json.load(open(ROOT / r["dir"] / "provenance.json"))["environment"]["chip"],
         "runs": [r["id"]],
@@ -236,16 +237,16 @@ def banner(lang="en"):
     W, H = 1200, 360
     if lang == "zh":
         tagline = "在 Mac mini 上训练你自己的决策模型"
-        labels = ["训练时间", "训练峰值内存", "适配器大小", "单次决策耗时"]
+        labels = ["训练时间", "训练峰值内存", "适配器大小", "每题耗时"]
         foot = f"{n['chip']} · {n['machine_memory_gb']} GB 统一内存 · MLX"
         sub = "决策模型：输入状态与问题，一次前向计算，输出每个选项的校准概率"
     else:
         tagline = "Train your own decision model on a Mac mini"
-        labels = ["training time", "peak training memory", "adapter file", "time per decision"]
+        labels = ["training time", "peak training memory", "adapter file", "per question"]
         foot = f"{n['chip']} · {n['machine_memory_gb']} GB unified memory · MLX"
         sub = "a state and a question in, a calibrated probability per option out, in one forward pass"
     values = [(f"{n['train_hours']:.1f}", "h"), (f"{n['peak_gb']:.1f}", "GB"), (f"{n['weights_mb']}", "MB"),
-              (f"{n['ms_per_decision']}", "ms")]
+              (f"{min(n['ms_by_split'].values())}–{max(n['ms_by_split'].values())}", "ms")]
     p = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
          f'font-family="{FONT_STACK}" role="img" aria-label="tino: {tagline}">',
          f'<rect width="{W}" height="{H}" fill="{SURFACE}"/>']
@@ -280,7 +281,9 @@ def banner(lang="en"):
             "source": "released tino-adapter, seed 0",
             "training_time_hours": n["train_hours"], "training_time_minutes": n["train_minutes"],
             "peak_training_memory_gb": n["peak_gb"], "adapter_file_mb": n["weights_mb"],
-            "ms_per_decision": n["ms_per_decision"], "ms_per_decision_split": n["ms_split"],
+            "ms_per_question_range": [min(n["ms_by_split"].values()), max(n["ms_by_split"].values())],
+            "ms_per_question_by_test_split": n["ms_by_split"],
+            "ms_note": "same run, timed on each test split; the speed figure uses decision-v7/test",
             "chip": n["chip"], "machine_memory_gb": n["machine_memory_gb"],
             "probability_motif": EXAMPLE_STATS,
             "runs": n["runs"],
@@ -581,9 +584,15 @@ def accuracy():
         tv = metric(teacher, split)
         xs_all.append(tv)
         ax.scatter([tv], [ys[-1]], s=40, marker="D", color=TEACHER, edgecolor=SURFACE, linewidth=1.2, zorder=3)
-        ax.annotate(f"{tv:.3f}", (tv, ys[-1]), xytext=(6, 0), textcoords="offset points", va="center",
-                    fontsize=8.5, color=INK2)
-        stats["teacher"][split] = {"acc": tv, "n": metric(teacher, split, "n")}
+        tn = metric(teacher, split, "n")
+        note = f"\nscored on {tn:,} of {nq:,}" if tn != nq else ""
+        ax.annotate(f"{tv:.3f}{note}", (tv, ys[-1]), xytext=(6, 0), textcoords="offset points", va="center",
+                    fontsize=8.5, color=INK2, linespacing=1.3, zorder=5,
+                    bbox=dict(facecolor=SURFACE, edgecolor="none", pad=1.0) if note else None)
+        stats["teacher"][split] = {"acc": tv, "n": tn, "split_n": nq}
+        if tn != nq:
+            stats["teacher"][split]["note"] = (f"scored on {tn} of {nq} questions; questions with more than 26 "
+                                               "options have no teacher label (lettered answers)")
         if split in KEV_BAR:
             ax.axvline(KEV_BAR[split], color=AXIS, lw=1, zorder=1)
             ax.text(KEV_BAR[split], -0.95, f"Kev-0.6B\n{KEV_BAR[split]:.3f}", ha="center", va="center",
@@ -600,7 +609,7 @@ def accuracy():
     axes[0].set_ylim(-1.55, n - 0.5)
     axes[1].set_xlabel("Test accuracy. Dots are seeds; the number is their mean.")
     save_with_left_title(fig, axes[0], "accuracy", "Test accuracy",
-                         "Every finished full-data seed of each recipe; the grey line is Kev-0.6B, a LoRA adapter on the same base and data")
+                         "Every finished full-data seed of each recipe; the grey line is Kev-0.6B as reported on its model card")
     STATS["accuracy"] = stats
 
 
@@ -735,7 +744,10 @@ def speed():
         f"generative · 1.7B, mean of 2 seeds\n{pts['gen_17']['acc']:.3f}, {pts['gen_17']['sec']:.2f} s", 12, 0, "left")
     lab(stable["sec"], stable["acc"],
         f"seed 0 alone {stable['acc']:.3f}\n(seed 1 diverged in training)", 12, 0, "left")
+    t_nq = sum(v["n"] for v in think["suites"].values())
     lab(t_sec, t_acc, f"Qwen3-4B teacher, zero-shot\n{t_acc:.3f}, {t_sec:.2f} s", 0, -10, "center", "top")
+    ax.annotate(f"time from a {t_nq}-question check", (t_sec, t_acc), xytext=(0, -37), textcoords="offset points",
+                ha="center", va="top", fontsize=8, color=MUTED)
     r06 = pts["gen"]["sec"] / pts["adapter"]["sec"]
     r17 = pts["gen_17"]["sec"] / pts["adapter_17"]["sec"]
     for g, dkey, r in (("gen", "adapter", r06), ("gen_17", "adapter_17", r17)):
@@ -768,7 +780,7 @@ def speed():
         "generative_1.7b_stable_seed": {"acc": stable["acc"], "sec_per_question": stable["sec"], "run": stable["run"]},
         "generative_1.7b_diverged_seeds": diverged,
         "teacher": {"acc": t_acc, "acc_run": teacher["id"], "acc_n": metric(teacher, split, "n"),
-                    "sec_per_question": rnd(t_sec), "sec_run": THINK_ID,
+                    "sec_per_question": rnd(t_sec), "sec_run": THINK_ID, "sec_questions": t_nq,
                     "sec_note": "measured on the 200-question development subset of the zero-shot evaluation "
                                 "(direct answering); the labelling run records no per-question time"},
         "speedup_writing_to_deciding": {"0.6B": rnd(r06, 2), "1.7B": rnd(r17, 2)},

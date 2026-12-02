@@ -1347,6 +1347,59 @@ z
     </g>
    </g>
    <g id="text_19">
+    <!-- time from a 200-question check -->
+    <g style="fill: #8a8882" transform="translate(262.30999 275.373552) scale(0.08 -0.08)">
+     <defs>
+      <path id="Inter-Regular-2d9" d="M 494 0 
+L 1056 0 
+L 1056 1288 
+L 1425 1634 
+L 2703 0 
+L 3425 0 
+L 1853 1994 
+L 3316 3494 
+L 2619 3494 
+L 1125 1953 
+L 1056 1953 
+L 1056 4656 
+L 494 4656 
+L 494 0 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Inter-Regular-37b"/>
+     <use xlink:href="#Inter-Regular-2b2" transform="translate(32.71875 0)"/>
+     <use xlink:href="#Inter-Regular-300" transform="translate(56.9375 0)"/>
+     <use xlink:href="#Inter-Regular-267" transform="translate(144.53125 0)"/>
+     <use xlink:href="#Inter-Regular-6eb" transform="translate(202.828125 0)"/>
+     <use xlink:href="#Inter-Regular-288" transform="translate(230.953125 0)"/>
+     <use xlink:href="#Inter-Regular-356" transform="translate(267.96875 0)"/>
+     <use xlink:href="#Inter-Regular-318" transform="translate(303.953125 0)"/>
+     <use xlink:href="#Inter-Regular-300" transform="translate(363.921875 0)"/>
+     <use xlink:href="#Inter-Regular-6eb" transform="translate(451.515625 0)"/>
+     <use xlink:href="#Inter-Regular-1fc" transform="translate(479.640625 0)"/>
+     <use xlink:href="#Inter-Regular-6eb" transform="translate(535.796875 0)"/>
+     <use xlink:href="#Inter-Regular-541" transform="translate(563.921875 0)"/>
+     <use xlink:href="#Inter-Regular-53f" transform="translate(624.90625 0)"/>
+     <use xlink:href="#Inter-Regular-53f" transform="translate(688 0)"/>
+     <use xlink:href="#Inter-Regular-5b5" transform="translate(751.09375 0)"/>
+     <use xlink:href="#Inter-Regular-353" transform="translate(797.09375 0)"/>
+     <use xlink:href="#Inter-Regular-395" transform="translate(858.328125 0)"/>
+     <use xlink:href="#Inter-Regular-267" transform="translate(917.453125 0)"/>
+     <use xlink:href="#Inter-Regular-369" transform="translate(975.75 0)"/>
+     <use xlink:href="#Inter-Regular-37b" transform="translate(1028.53125 0)"/>
+     <use xlink:href="#Inter-Regular-2b2" transform="translate(1061.25 0)"/>
+     <use xlink:href="#Inter-Regular-318" transform="translate(1085.46875 0)"/>
+     <use xlink:href="#Inter-Regular-307" transform="translate(1145.4375 0)"/>
+     <use xlink:href="#Inter-Regular-6eb" transform="translate(1204.515625 0)"/>
+     <use xlink:href="#Inter-Regular-24b" transform="translate(1232.640625 0)"/>
+     <use xlink:href="#Inter-Regular-29f" transform="translate(1289.765625 0)"/>
+     <use xlink:href="#Inter-Regular-267" transform="translate(1348.890625 0)"/>
+     <use xlink:href="#Inter-Regular-24b" transform="translate(1407.1875 0)"/>
+     <use xlink:href="#Inter-Regular-2d9" transform="translate(1464.3125 0)"/>
+    </g>
+   </g>
+   <g id="text_20">
     <!-- 3.4× faster -->
     <g style="fill: #5c5b57" transform="translate(222.98603 153.409551) scale(0.085 -0.085)">
      <defs>
@@ -1407,7 +1460,7 @@ z
      <use xlink:href="#Inter-Regular-369" transform="translate(334.25 0)"/>
     </g>
    </g>
-   <g id="text_20">
+   <g id="text_21">
     <!-- 2.6× faster -->
     <g style="fill: #5c5b57" transform="translate(310.934009 133.789511) scale(0.085 -0.085)">
      <use xlink:href="#Inter-Regular-541"/>
@@ -1523,7 +1576,7 @@ z
     </g>
    </g>
   </g>
-  <g id="text_21">
+  <g id="text_22">
    <!-- Deciding in one pass beats writing the answer -->
    <g style="fill: #1b1b1b" transform="translate(8.641406 20.749375) scale(0.125 -0.125)">
     <defs>
@@ -1859,7 +1912,7 @@ z
     <use xlink:href="#Inter-Bold-356" transform="translate(2200.203125 0)"/>
    </g>
   </g>
-  <g id="text_22">
+  <g id="text_23">
    <!-- Trained sources (decision-v7 test), seeds averaged. Arrows join the same base size: writing the answer → deciding -->
    <g style="fill: #5c5b57" transform="translate(8.641406 38.473008) scale(0.095 -0.095)">
     <defs>
