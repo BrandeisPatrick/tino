@@ -67,7 +67,7 @@ tino builds one from a small open decoder, [Qwen3-0.6B](https://huggingface.co/Q
 | [`tino-adapter-post`](https://huggingface.co/BrandeisPatrick/tino-adapter-post) | LoRA on post-trained Qwen3-0.6B | 43 MB | 0.810 | 0.615 |
 | [`tino-distil-a1`](https://huggingface.co/BrandeisPatrick/tino-distil-a1) | LoRA, teacher labels only | 43 MB | 0.750 | 0.671 |
 
-Test accuracy of the released weights (seed 0). For reference, Kev-0.6B scores 0.808 and 0.642. ⭐ `tino-distil` is the default pick: its probabilities are calibrated with no temperature fix. Exact Hub revisions are in [docs/MODELS.md](docs/MODELS.md).
+Test accuracy of the released weights (seed 0). For reference, Kev-0.6B scores 0.808 and 0.642 on the same two test sets. ⭐ `tino-distil` is the default pick: its probabilities are calibrated with no temperature fix. Exact Hub revisions are in [docs/MODELS.md](docs/MODELS.md).
 
 # 📌 Quick Start
 
@@ -254,7 +254,7 @@ Two epochs take 2,881 steps. Free memory never fell under 58%, far above the gua
 
 * On trained sources, the full fine-tune, the adapter and the half-teacher adapter all land at about 0.81.
 * On new sources the same recipe moves by up to 5 points between seeds, more than any gap between recipes.
-* Size is what moves accuracy: the 1.7B adapter gains 3 to 4 points on every test set.
+* Size is what moves accuracy: the 1.7B adapter beats the 0.6B one by 3 to 4 points on every test set.
 
 ## Ⅱ Calibration
 
@@ -262,7 +262,7 @@ Two epochs take 2,881 steps. Free memory never fell under 58%, far above the gua
 <img src="./images/calibration.svg" alt="Reliability diagram: distilled model against gold-label adapter" width="460">
 </div>
 
-A model trained on gold labels alone is over-confident. Training half on a teacher's probabilities fixes that at the same in-domain accuracy: raw calibration error on new sources falls from 0.128 to 0.045.
+A model trained on gold labels alone is over-confident. Mixing a teacher's probabilities into the training target fixes that at the same in-domain accuracy: raw calibration error on new sources falls from 0.128 to 0.045.
 
 ## Ⅲ Deciding against writing
 
@@ -314,7 +314,7 @@ Each lesson and the table behind it is in [LESSONS.md](LESSONS.md). The research
 ## ⚠️ Limits
 
 * These are 0.6B models. Accuracy on questions unlike the training data is much lower than on trained sources.
-* They do not do arithmetic. Asked whether an order placed 40 days ago was still inside a 14-day return window, `tino-distil` answered yes at 0.87. Held-out deadline rules score 0.25.
+* They do not do arithmetic. Asked whether an order placed 40 days ago was still inside a 14-day return window, `tino-distil` answered yes at 0.87. Its accuracy on held-out deadline rules is 0.25.
 * Score questions reach only about 50% exact-level accuracy.
 * The training data is English.
 * The 1.7B weights are not on the Hub yet.
