@@ -804,10 +804,11 @@
   "post_images": [
    "01-cover.png",
    "02-training.png",
-   "03-adapter.png",
+   "03-types.png",
    "04-speed.png"
   ],
   "extra_images": [
+   "extra-adapter.png",
    "extra-calibration.png",
    "extra-seeds.png"
   ],
@@ -819,6 +820,11 @@
   "02-training": {
    "run": "20261023-085627-tino-adapter",
    "train_minutes": 193,
+   "panels": [
+    "training loss",
+    "accuracy",
+    "free memory"
+   ],
    "loss": "100-step average bold, per-20-step line faint",
    "loss_lines_left_out": [
     2881
@@ -841,7 +847,130 @@
     "20261023-085627-tino-adapter"
    ]
   },
-  "03-adapter": {
+  "03-types": {
+   "takeaway": "Three of the four fit in a 43 MB file.",
+   "accuracy_split": "transfer-v4/test",
+   "accuracy_scale": "tracks from 0 to 1",
+   "accuracy_mean": {
+    "full fine-tune": 0.6117,
+    "adapter": 0.6366,
+    "distilled": 0.6239,
+    "teacher only": 0.6396
+   },
+   "accuracy_per_seed": {
+    "full fine-tune": [
+     0.6178,
+     0.6073,
+     0.6099
+    ],
+    "adapter": [
+     0.6126,
+     0.6505,
+     0.6466
+    ],
+    "distilled": [
+     0.6361,
+     0.6257,
+     0.6099
+    ],
+    "teacher only": [
+     0.6715,
+     0.6257,
+     0.6217
+    ]
+   },
+   "descriptors": {
+    "full fine-tune": "retrain the whole model",
+    "adapter": "train a small add-on",
+    "distilled": "learn from labels and a bigger model",
+    "teacher only": "learn from the bigger model alone"
+   },
+   "published_file_mb": {
+    "full fine-tune": 2075.0,
+    "adapter": 43.0,
+    "distilled": 43.0,
+    "teacher only": 43.0
+   },
+   "file_size_runs": {
+    "full fine-tune": [
+     "20261022-225150-tino-finetuned"
+    ],
+    "adapter": [
+     "20261023-085627-tino-adapter"
+    ],
+    "distilled": [
+     "20261023-153602-tino-distil"
+    ],
+    "teacher only": [
+     "20261024-222253-tino-distil-a1"
+    ]
+   },
+   "squares": "area proportional to file size (side ~ square root)",
+   "square_side_px": {
+    "full fine-tune": 129.0,
+    "adapter": 18.6,
+    "distilled": 18.6,
+    "teacher only": 18.6
+   },
+   "note": "no 'same accuracy' claim: teacher only is about 5 points lower on trained sources",
+   "trained_sources_mean_not_shown": {
+    "full fine-tune": 0.8157,
+    "adapter": 0.8107,
+    "distilled": 0.8097,
+    "teacher only": 0.7597
+   },
+   "runs": {
+    "full fine-tune": [
+     "20261022-225150-tino-finetuned",
+     "20261024-142648-tino-finetuned-s1",
+     "20261030-063558-tino-finetuned-s2"
+    ],
+    "adapter": [
+     "20261023-085627-tino-adapter",
+     "20261024-110527-tino-adapter-s1",
+     "20261030-031703-tino-adapter-s2"
+    ],
+    "distilled": [
+     "20261023-153602-tino-distil",
+     "20261025-014322-tino-distil-s1",
+     "20261029-232613-tino-distil-s2"
+    ],
+    "teacher only": [
+     "20261024-222253-tino-distil-a1",
+     "20261025-083634-tino-distil-a1-s1",
+     "20261030-094408-tino-distil-a1-s2"
+    ]
+   }
+  },
+  "04-speed": {
+   "takeaway": "At 0.6B: 2 points more accurate, 3.4× faster.",
+   "split": "decision-v7/test",
+   "from": "the speed figure's numbers, 0.6B only",
+   "decide": {
+    "acc": 0.8107,
+    "sec_per_question": 0.084,
+    "runs": [
+     "20261023-085627-tino-adapter",
+     "20261024-110527-tino-adapter-s1",
+     "20261030-031703-tino-adapter-s2"
+    ]
+   },
+   "write": {
+    "acc": 0.791,
+    "sec_per_question": 0.282,
+    "runs": [
+     "20261101-011215-tino-gen",
+     "20261101-052416-tino-gen-s1"
+    ]
+   },
+   "seconds_scale": [
+    0,
+    0.3
+   ],
+   "lead_points_0.6B": 1.97,
+   "times_faster_0.6B": 3.36
+  },
+  "extra-adapter": {
    "takeaway": "Same accuracy in a file about 50 times smaller.",
    "accuracy_mean": {
     "decision-v7/test": {
@@ -902,122 +1031,6 @@
      "20261030-063558-tino-finetuned-s2"
     ]
    }
-  },
-  "04-speed": {
-   "takeaway": "At 0.6B: 2 points more accurate, 3.4× faster.",
-   "split": "decision-v7/test",
-   "from": "the speed figure's numbers",
-   "points": {
-    "decision · 0.6B": {
-     "acc": 0.8107,
-     "sec_per_question": 0.084,
-     "per_seed": [
-      {
-       "run": "20261023-085627-tino-adapter",
-       "seed": 0,
-       "acc": 0.8104,
-       "sec": 0.085
-      },
-      {
-       "run": "20261024-110527-tino-adapter-s1",
-       "seed": 1,
-       "acc": 0.8181,
-       "sec": 0.084
-      },
-      {
-       "run": "20261030-031703-tino-adapter-s2",
-       "seed": 2,
-       "acc": 0.8035,
-       "sec": 0.083
-      }
-     ],
-     "runs": [
-      "20261023-085627-tino-adapter",
-      "20261024-110527-tino-adapter-s1",
-      "20261030-031703-tino-adapter-s2"
-     ]
-    },
-    "decision · 1.7B": {
-     "acc": 0.8412,
-     "sec_per_question": 0.1793,
-     "per_seed": [
-      {
-       "run": "20261102-235454-tino-adapter-1.7b",
-       "seed": 0,
-       "acc": 0.8451,
-       "sec": 0.179
-      },
-      {
-       "run": "20261103-060255-tino-adapter-1.7b-s1",
-       "seed": 1,
-       "acc": 0.8361,
-       "sec": 0.18
-      },
-      {
-       "run": "20261103-121132-tino-adapter-1.7b-s2",
-       "seed": 2,
-       "acc": 0.8424,
-       "sec": 0.179
-      }
-     ],
-     "runs": [
-      "20261102-235454-tino-adapter-1.7b",
-      "20261103-060255-tino-adapter-1.7b-s1",
-      "20261103-121132-tino-adapter-1.7b-s2"
-     ]
-    },
-    "generative · 0.6B": {
-     "acc": 0.791,
-     "sec_per_question": 0.282,
-     "per_seed": [
-      {
-       "run": "20261101-011215-tino-gen",
-       "seed": 0,
-       "acc": 0.791,
-       "sec": 0.277
-      },
-      {
-       "run": "20261101-052416-tino-gen-s1",
-       "seed": 1,
-       "acc": 0.791,
-       "sec": 0.287
-      }
-     ],
-     "runs": [
-      "20261101-011215-tino-gen",
-      "20261101-052416-tino-gen-s1"
-     ]
-    },
-    "generative · 1.7B, 2 seeds": {
-     "acc": 0.7777,
-     "sec_per_question": 0.471,
-     "per_seed": [
-      {
-       "run": "20261104-102646-tino-gen-1.7b",
-       "seed": 0,
-       "acc": 0.8208,
-       "sec": 0.465
-      },
-      {
-       "run": "20261104-190036-tino-gen-1.7b-s1",
-       "seed": 1,
-       "acc": 0.7347,
-       "sec": 0.477
-      }
-     ],
-     "runs": [
-      "20261104-102646-tino-gen-1.7b",
-      "20261104-190036-tino-gen-1.7b-s1"
-     ]
-    }
-   },
-   "stable_1.7b_generative_seed": {
-    "acc": 0.8208,
-    "sec_per_question": 0.465,
-    "run": "20261104-102646-tino-gen-1.7b"
-   },
-   "lead_points_0.6B": 1.97,
-   "times_faster_0.6B": 3.36
   },
   "extra-seeds": {
    "takeaway": "Same recipe, different seed: up to 5 points apart.",

@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import gzip
 import json
+import math
 import re
 import shutil
 import subprocess
@@ -968,85 +969,6 @@ def save_slide(fig, name):
     print("wrote social/" + name)
 
 
-def slide_training():
-    """The README training figure as a square, three plots on one time axis: loss, accuracy, free memory."""
-    run = BY_ID[RELEASED_ID]
-    d = ROOT / run["dir"]
-    log_every = json.load(open(d / "config.json"))["log_every"]
-    log = jsonl(d / "train_log.jsonl")
-    evals = jsonl(d / "evals.jsonl")
-    res = jsonl(d / "resources.jsonl")
-    step_min = {r["step"]: r["elapsed_min"] for r in log}
-    full, prev = [], 0
-    for r in log:                       # the last line covers one leftover step, not a full window
-        if r["step"] - prev == log_every:
-            full.append(r)
-        prev = r["step"]
-    x = np.array([r["elapsed_min"] for r in full])
-    loss = np.array([r["loss"] for r in full])
-    k = 5
-    sm = np.convolve(loss, np.ones(k) / k, mode="valid")
-    ex = [step_min[e["step"]] for e in evals]
-    ey = [e["accuracy"] for e in evals]
-    best = max(evals, key=lambda e: (e["accuracy"], e["step"]))
-    rx = np.array([step_min[r["step"]] for r in res])
-    free = np.array([r["free_pct"] for r in res])
-    rc = dict(SLIDE_RC, **{"xtick.labelsize": 28, "ytick.labelsize": 28})
-    with plt.rc_context(rc):
-        fig, top, bottom = slide("One training run on a Mac mini", None)
-        left, w = MG + 100, SQ - 2 * MG - 100
-        title_h, gap = 44, 30
-        h = (bottom - top - 3 * title_h - 2 * gap - 50) / 3      # 50: the x tick labels and "minutes"
-        axes, y = [], top - 20
-        for _ in range(3):
-            axes.append(_ax(fig, left, y + title_h, w, h))
-            y += title_h + h + gap
-        a, b, c = axes
-        a.plot(x, loss, color=C["adapter"], lw=2, alpha=0.25)
-        a.plot(x[k - 1:], sm, color=C["adapter"], lw=5, solid_capstyle="round")
-        a.set_ylim(0, 1.7)
-        a.set_yticks([0, 0.5, 1.0, 1.5])
-        a.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
-
-        b.plot(ex, ey, color=C["adapter"], lw=5, marker="o", ms=16, mec=SURFACE, mew=3, zorder=3)
-        bx, by = step_min[best["step"]], best["accuracy"]
-        b.annotate(f"{by:.3f}", (bx, by), xytext=(0, -22), textcoords="offset points", ha="right", va="top",
-                   fontsize=32, color=INK)
-        b.annotate(f"{ey[0]:.3f}", (ex[0], ey[0]), xytext=(20, -4), textcoords="offset points", ha="left",
-                   va="center", fontsize=32, color=INK)
-        b.set_ylim(0.66, 0.82)
-        b.set_yticks([0.70, 0.75, 0.80])
-        b.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.2f}"))
-
-        c.step(rx, free, where="post", color=C["adapter"], lw=4)
-        c.text(1, 0.06, f"never under {free.min()}%", transform=c.transAxes, ha="right", va="bottom",
-               fontsize=32, color=INK)
-        c.set_ylim(0, 100)
-        c.set_yticks([0, 50, 100])
-        c.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}%"))
-        for ax, title in zip(axes, ["Training loss", "Accuracy", "Free memory"]):
-            ax.text(0, 1.04, title, transform=ax.transAxes, fontsize=34, fontweight="bold", va="bottom",
-                    ha="left", color=INK)
-            ax.set_xlim(0, run["train_minutes"])
-            ax.set_xticks([0, 60, 120, 180])
-            ax.grid(axis="y")
-            ax.set_axisbelow(True)
-            ax.spines["left"].set_visible(False)
-            ax.tick_params(axis="y", length=0)
-        a.set_xticklabels([])
-        b.set_xticklabels([])
-        c.set_xlabel("minutes", fontsize=30, color=INK2, labelpad=4)
-        save_slide(fig, "02-training")
-    SOC_STATS["02-training"] = {
-        "run": run["id"], "train_minutes": run["train_minutes"],
-        "loss": f"{k * log_every}-step average bold, per-{log_every}-step line faint",
-        "loss_lines_left_out": [r["step"] for r in log if r not in full],
-        "accuracy_labels": {"first": {"step": evals[0]["step"], "acc": rnd(ey[0]), "shown": f"{ey[0]:.3f}"},
-                            "kept": {"step": best["step"], "acc": rnd(by), "shown": f"{by:.3f}"}},
-        "accuracy_split": "decision-v7/development", "min_free_pct": int(free.min()),
-        "runs": [run["id"]]}
-
-
 def slide_adapter():
     """Adapter against full fine-tune at 0.6B: the same accuracy in a far smaller file."""
     ad, ft = SEEDS["adapter"], SEEDS["finetuned"]
@@ -1122,9 +1044,9 @@ def slide_adapter():
         label(sx - g_lab, base - 4, fmt_mb(size[0]), 36, "bold", ha="right", va="baseline")
         label(bx + 30, base - big + 30, "full fine-tune", 34, color=SURFACE, va="top")
         label(bx + 30, base - big + 78, fmt_mb(size[1]), 38, "bold", SURFACE, va="top")
-        save_slide(fig, "03-adapter")
+        save_slide(fig, "extra-adapter")
     box_px = {"adapter": round(small, 1), "full fine-tune": round(big, 1)}
-    SOC_STATS["03-adapter"] = {
+    SOC_STATS["extra-adapter"] = {
         "takeaway": take,
         "accuracy_mean": {sp: {"adapter": rnd(a), "full fine-tune": rnd(f), "adapter_minus_finetune_points":
                                rnd(gaps[sp], 2)} for sp, (a, f) in acc.items()},
@@ -1223,59 +1145,252 @@ def slide_calibration():
         "runs": {"tino-adapter": a_["runs"], "tino-distil": d_["runs"]}}
 
 
+# Panel system shared by the post images: rounded tint panels in the cover's tile style, a grey label at
+# each panel's top left, names regular, values bold, bars as a light track with a rounded coloured fill.
+# Coordinates are image pixels from the top left; at 72 dpi a matplotlib display unit is one pixel.
+HEAD_BOTTOM, TAKE_TOP, PGAP, PPAD = 224, 998, 38, 32     # visual edges of the headline and the takeaway
+
+
+def _px():
+    from matplotlib.transforms import IdentityTransform
+    return IdentityTransform()
+
+
+def pbox(fig, x, y_top, w, h, color, r=16, z=0):
+    from matplotlib.patches import FancyBboxPatch
+    r = min(r, w / 2, h / 2)
+    fig.patches.append(FancyBboxPatch((x, SQ - y_top - h), w, h, boxstyle=f"round,pad=0,rounding_size={r}",
+                                      transform=_px(), facecolor=color, edgecolor="none", zorder=z))
+
+
+def ptext(fig, x, y, text, size, weight="normal", color=INK, va="center_baseline", ha="left"):
+    return fig.text(x / SQ, _fy(y), text, fontsize=size, fontweight=weight, va=va, ha=ha, color=color)
+
+
+def text_width(fig, text, size, weight="normal"):
+    t = fig.text(0, 0, text, fontsize=size, fontweight=weight)
+    w = t.get_window_extent(renderer=fig.canvas.get_renderer()).width
+    t.remove()
+    return w
+
+
+def ptrack(fig, x, yc, w, h, frac, color):
+    pbox(fig, x, yc - h / 2, w, h, SURFACE, r=h / 3.5)
+    if frac > 0:
+        pbox(fig, x, yc - h / 2, max(w * frac, h), h, color, r=h / 3.5)
+
+
+def stack(heights, top=HEAD_BOTTOM + PGAP, gap=PGAP):
+    """y positions for panels of the given heights, stacked from top with even gaps."""
+    out, y = [], top
+    for h in heights:
+        out.append((y, h))
+        y += h + gap
+    return out
+
+
+def panel(fig, y, h, label, note=None):
+    pbox(fig, MG, y, SQ - 2 * MG, h, TINT, z=-1)            # behind any axes drawn on top
+    ptext(fig, MG + PPAD, y + PPAD + 14, label, 30, color=INK2)
+    if note:
+        ptext(fig, MG + PPAD + text_width(fig, label, 30) + 18, y + PPAD + 14, note, 28, color=MUTED)
+
+
+def bar_rows(fig, y_first, pitch, rows, track_h, name_w, val_w, scale, fmt, desc=None):
+    """rows: (name, value, colour). Name left, track on [0, scale], bold value right-aligned in one column."""
+    x0 = MG + PPAD + name_w
+    w = SQ - 2 * MG - 2 * PPAD - name_w - val_w
+    for i, (nm, v, c) in enumerate(rows):
+        yc = y_first + i * pitch
+        ptext(fig, MG + PPAD, yc, nm, 34)
+        ptrack(fig, x0, yc, w, track_h, v / scale, c)
+        ptext(fig, SQ - MG - PPAD, yc, fmt(v), 36, "bold", ha="right")
+        if desc:
+            ptext(fig, MG + PPAD, yc + track_h / 2 + 12, desc[i], 28, color=INK2, va="top")
+
+
+def slide_training():
+    """The README training figure as a square: loss, accuracy and free memory in three panels, one time axis."""
+    run = BY_ID[RELEASED_ID]
+    d = ROOT / run["dir"]
+    log_every = json.load(open(d / "config.json"))["log_every"]
+    log = jsonl(d / "train_log.jsonl")
+    evals = jsonl(d / "evals.jsonl")
+    res = jsonl(d / "resources.jsonl")
+    step_min = {r["step"]: r["elapsed_min"] for r in log}
+    full, prev = [], 0
+    for r in log:                       # the last line covers one leftover step, not a full window
+        if r["step"] - prev == log_every:
+            full.append(r)
+        prev = r["step"]
+    x = np.array([r["elapsed_min"] for r in full])
+    loss = np.array([r["loss"] for r in full])
+    k = 5
+    sm = np.convolve(loss, np.ones(k) / k, mode="valid")
+    ex = [step_min[e["step"]] for e in evals]
+    ey = [e["accuracy"] for e in evals]
+    best = max(evals, key=lambda e: (e["accuracy"], e["step"]))
+    bx, by = step_min[best["step"]], best["accuracy"]
+    rx = np.array([step_min[r["step"]] for r in res])
+    free = np.array([r["free_pct"] for r in res])
+    blue = C["adapter"]
+    with plt.rc_context(dict(SLIDE_RC, **{"xtick.labelsize": 28, "ytick.labelsize": 28})):
+        fig, _, _ = slide("One training run on a Mac mini", None)
+        axis_room = 56                                   # the shared time axis under the last panel
+        top = MG + 68 + PGAP                              # one-line headline
+        h = (SQ - MG - 40 - axis_room - top - 2 * PGAP) / 3
+        axes = []
+        for (y, hh), label in zip(stack([h] * 3, top=top), ["training loss", "accuracy", "free memory"]):
+            panel(fig, y, hh, label)
+            ax = _ax(fig, MG + PPAD + 78, y + PPAD + 64, SQ - 2 * MG - 2 * PPAD - 78 - 10, hh - PPAD - 64 - 26)
+            ax.set_facecolor("none")
+            for s_ in ax.spines.values():
+                s_.set_visible(False)
+            ax.tick_params(length=0, colors=INK2)
+            ax.grid(axis="y", color=SURFACE, lw=2.5)
+            ax.set_axisbelow(True)
+            ax.set_xlim(-2, run["train_minutes"] + 2)
+            ax.set_xticks([0, 60, 120, 180])
+            axes.append(ax)
+        a, b, c = axes
+        a.plot(x, loss, color=blue, lw=2, alpha=0.25, solid_capstyle="round")
+        a.plot(x[k - 1:], sm, color=blue, lw=5, solid_capstyle="round", solid_joinstyle="round")
+        a.set_ylim(0, 1.7)
+        a.set_yticks([0.5, 1.5])
+        a.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+
+        b.plot(ex, ey, color=blue, lw=5, solid_capstyle="round", solid_joinstyle="round", zorder=2)
+        b.scatter(ex, ey, s=170, color=blue, edgecolor=TINT, lw=3, zorder=3)
+        b.annotate(f"{by:.3f}", (bx, by), xytext=(-4, -20), textcoords="offset points", ha="right", va="top",
+                   fontsize=32, fontweight="bold", color=INK)
+        b.annotate(f"{ey[0]:.3f}", (ex[0], ey[0]), xytext=(20, -2), textcoords="offset points", ha="left",
+                   va="center", fontsize=32, fontweight="bold", color=INK)
+        b.set_ylim(0.66, 0.82)
+        b.set_yticks([0.70, 0.80])
+        b.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.2f}"))
+
+        c.step(rx, free, where="post", color=blue, lw=4, solid_capstyle="round")
+        c.text(1, 0.04, f"never under {free.min()}%", transform=c.transAxes, ha="right", va="bottom",
+               fontsize=32, fontweight="bold", color=INK)
+        c.set_ylim(0, 100)
+        c.set_yticks([0, 50, 100])
+        c.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}%"))
+        a.set_xticklabels([])
+        b.set_xticklabels([])
+        c.tick_params(axis="x", pad=26 + 16)             # tick labels sit just under the panel, not inside it
+        c.set_xticklabels(["0", "60", "120", "180 minutes"])
+        save_slide(fig, "02-training")
+    SOC_STATS["02-training"] = {
+        "run": run["id"], "train_minutes": run["train_minutes"],
+        "panels": ["training loss", "accuracy", "free memory"],
+        "loss": f"{k * log_every}-step average bold, per-{log_every}-step line faint",
+        "loss_lines_left_out": [r["step"] for r in log if r not in full],
+        "accuracy_labels": {"first": {"step": evals[0]["step"], "acc": rnd(ey[0]), "shown": f"{ey[0]:.3f}"},
+                            "kept": {"step": best["step"], "acc": rnd(by), "shown": f"{by:.3f}"}},
+        "accuracy_split": "decision-v7/development", "min_free_pct": int(free.min()),
+        "runs": [run["id"]]}
+
+
+def slide_types():
+    """The four recipes: accuracy on new questions and the published file size."""
+    keys = ["finetuned", "adapter", "distil", "distil_a1"]
+    names = {"finetuned": "full fine-tune", "adapter": "adapter", "distil": "distilled",
+             "distil_a1": "teacher only"}
+    desc = {"finetuned": "retrain the whole model", "adapter": "train a small add-on",
+            "distil": "learn from labels and a bigger model", "distil_a1": "learn from the bigger model alone"}
+    split = "transfer-v4/test"
+    acc = {k: float(np.mean([metric(r, split) for r in SEEDS[k]])) for k in keys}
+    size_runs = {k: [r for r in SEEDS[k] if r.get("weights_mb")] for k in keys}
+    size = {k: float(np.mean([r["weights_mb"] for r in size_runs[k]])) for k in keys}
+    smallest = min(size.values())
+    n_small = sum(1 for v in size.values() if v == smallest)
+    words = {1: "One", 2: "Two", 3: "Three", 4: "All four"}
+    take = (f"{words[n_small]} of the {len(keys)} fit in a {smallest:.0f} MB file." if n_small < len(keys)
+            else f"All {len(keys)} fit in a {smallest:.0f} MB file.")
+    take = take.replace(" 4 ", " four ")
+
+    def fmt_mb(v):
+        return f"{v / 1000:.1f} GB" if v >= 1000 else f"{v:.0f} MB"
+
+    with plt.rc_context(SLIDE_RC):
+        fig, _, _ = slide("Four ways to train\na decision model", take, wrap=60)
+        pitch, first, track_h = 90, 104, 38
+        h_acc = first + (len(keys) - 1) * pitch + track_h / 2 + 12 + 30 + PPAD
+        h_size = TAKE_TOP - HEAD_BOTTOM - 3 * PGAP - h_acc
+        (ya, ha), (ys, hs) = stack([h_acc, h_size])
+        panel(fig, ya, ha, "accuracy on new questions")
+        bar_rows(fig, ya + first, pitch, [(names[k], acc[k], RECIPES[k][3]) for k in keys],
+                 track_h, 250, 120, 1.0, lambda v: f"{v:.3f}", desc=[desc[k] for k in keys])
+        panel(fig, ys, hs, "file size")
+        big_k = max(size, key=size.get)
+        big = hs - 2 * PPAD
+        base = ys + hs - PPAD
+        sides = {k: big * (size[k] / size[big_k]) ** 0.5 for k in keys}
+        # The small squares with their name and size to the right, then the big square at the right edge
+        # with its name and size to its left; bottoms on one baseline. The panel label sits at the top left,
+        # clear of the low items.
+        big_k = max(size, key=size.get)
+        order = [k for k in keys if k != big_k] + [big_k]
+        tws = {k: max(text_width(fig, names[k], 28), text_width(fig, fmt_mb(size[k]), 32, "bold")) for k in keys}
+        g_in, g_items = 14, 44
+        group = sum(sides[k] + g_in + tws[k] for k in order) + g_items * (len(order) - 1)
+        x = SQ - MG - PPAD - group
+        for k in order:
+            if k == big_k:
+                tx = x + tws[k]
+                ptext(fig, tx, base - 42, names[k], 28, color=INK2, va="baseline", ha="right")
+                ptext(fig, tx, base - 2, fmt_mb(size[k]), 32, "bold", va="baseline", ha="right")
+                pbox(fig, tx + g_in, base - sides[k], sides[k], sides[k], RECIPES[k][3], r=sides[k] * 0.04)
+            else:
+                pbox(fig, x, base - sides[k], sides[k], sides[k], RECIPES[k][3], r=max(sides[k] * 0.04, 2))
+                tx = x + sides[k] + g_in
+                ptext(fig, tx, base - 42, names[k], 28, color=INK2, va="baseline")
+                ptext(fig, tx, base - 2, fmt_mb(size[k]), 32, "bold", va="baseline")
+            x += sides[k] + g_in + tws[k] + g_items
+        save_slide(fig, "03-types")
+    SOC_STATS["03-types"] = {
+        "takeaway": take, "accuracy_split": split, "accuracy_scale": "tracks from 0 to 1",
+        "accuracy_mean": {names[k]: rnd(acc[k]) for k in keys},
+        "accuracy_per_seed": {names[k]: [metric(r, split) for r in SEEDS[k]] for k in keys},
+        "descriptors": {names[k]: desc[k] for k in keys},
+        "published_file_mb": {names[k]: size[k] for k in keys},
+        "file_size_runs": {names[k]: ids(size_runs[k]) for k in keys},
+        "squares": "area proportional to file size (side ~ square root)",
+        "square_side_px": {names[k]: round(sides[k], 1) for k in keys},
+        "note": "no 'same accuracy' claim: teacher only is about 5 points lower on trained sources",
+        "trained_sources_mean_not_shown": {names[k]: rnd(np.mean([metric(r, 'decision-v7/test') for r in SEEDS[k]]))
+                                           for k in keys},
+        "runs": {names[k]: ids(SEEDS[k]) for k in keys}}
+
+
 def slide_speed():
+    """0.6B only: deciding against writing the answer, accuracy and seconds per question."""
     sp = STATS["speed"]
     P = sp["points"]
-    d6, d17, g6, g17 = (P["decision · 0.6B"], P["decision · 1.7B"], P["generative · 0.6B"],
-                        P["generative · 1.7B, 2 seeds"])
-    st = sp["generative_1.7b_stable_seed"]
+    d6, g6 = P["decision · 0.6B"], P["generative · 0.6B"]
     lead = sp["lead_points_deciding_over_writing"]["0.6B"]
     fast = sp["speedup_writing_to_deciding"]["0.6B"]
     take = f"At 0.6B: {lead:.0f} points more accurate, {fast:.1f}× faster."
+    rows = [("decide", d6, C["adapter"]), ("write", g6, C["gen"])]
+    sec_scale = math.ceil(max(d6["sec_per_question"], g6["sec_per_question"]) * 10) / 10
     with plt.rc_context(SLIDE_RC):
-        fig, top, bottom = slide("Deciding beats writing\nthe answer", take, wrap=60)
-        ax = _ax(fig, MG + 140, top + 20, SQ - 2 * MG - 150, bottom - top - 110)
-        for g, d in ((g6, d6), (g17, d17)):
-            ax.annotate("", xy=(d["sec_per_question"], d["acc"]), xytext=(g["sec_per_question"], g["acc"]),
-                        arrowprops=dict(arrowstyle="-|>", color=AXIS, lw=2.5, shrinkA=18, shrinkB=20,
-                                        mutation_scale=26), zorder=1)
-        ax.plot([st["sec_per_question"], g17["sec_per_question"]], [st["acc"], g17["acc"]], color=C["gen"], lw=2,
-                alpha=0.5, zorder=2)
-        for p_, c, mk, s in ((d6, C["adapter"], "o", 700), (d17, C["adapter_17"], "o", 1000),
-                             (g6, C["gen"], "s", 600), (g17, C["gen"], "s", 850)):
-            ax.scatter([p_["sec_per_question"]], [p_["acc"]], s=s, marker=mk, color=c, edgecolor=SURFACE, lw=3,
-                       zorder=4)
-        ax.scatter([st["sec_per_question"]], [st["acc"]], s=750, marker="s", facecolor=SURFACE, edgecolor=C["gen"],
-                   lw=3, zorder=4)
-
-        def lab(p_, s, dx, dy, ha, va):
-            ax.annotate(s, (p_["sec_per_question"], p_["acc"]), xytext=(dx, dy), textcoords="offset points",
-                        ha=ha, va=va, fontsize=32, color=INK, linespacing=1.15)
-
-        lab(d6, "decide 0.6B", 0, -30, "center", "top")
-        lab(d17, "decide 1.7B", 0, 30, "center", "bottom")
-        lab(g6, "write 0.6B", 0, -30, "center", "top")
-        lab(g17, "write 1.7B", 26, 0, "left", "center")
-        ax.annotate("stable seed", (st["sec_per_question"], st["acc"]),
-                    xytext=(0, 26), textcoords="offset points", ha="center", va="bottom", fontsize=30, color=INK2)
-        ax.set_xscale("log")
-        ax.set_xlim(0.055, 0.95)
-        ax.set_xticks([0.1, 0.2, 0.5])
-        ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g} s"))
-        ax.xaxis.set_minor_locator(NullLocator())
-        ax.set_ylim(0.755, 0.865)
-        ax.yaxis.set_major_locator(MultipleLocator(0.02))
-        ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.2f}"))
-        ax.grid()
-        ax.set_axisbelow(True)
-        ax.spines["left"].set_visible(False)
-        ax.tick_params(axis="y", length=0)
-        ax.set_xlabel("seconds per question (log scale)", fontsize=28, color=INK2)
-        ax.set_ylabel("test accuracy", fontsize=28, color=INK2, labelpad=14)
+        fig, _, _ = slide("Deciding beats writing\nthe answer", take, wrap=60)
+        h = (TAKE_TOP - HEAD_BOTTOM - 3 * PGAP) / 2
+        (ya, ha), (ys, hs) = stack([h, h])
+        pitch, track_h = 92, 52
+        first = PPAD + 44 + (h - PPAD - 44 - PPAD - pitch) / 2      # centre the two rows below the label
+        panel(fig, ya, ha, "accuracy")
+        bar_rows(fig, ya + first, pitch, [(n, p_["acc"], c) for n, p_, c in rows], track_h, 160, 120, 1.0,
+                 lambda v: f"{v:.3f}")
+        panel(fig, ys, hs, "seconds per question", note="shorter is better")
+        bar_rows(fig, ys + first, pitch, [(n, p_["sec_per_question"], c) for n, p_, c in rows], track_h, 160, 120,
+                 sec_scale, lambda v: f"{v:.2f} s")
         save_slide(fig, "04-speed")
-    SOC_STATS["04-speed"] = {"takeaway": take, "split": sp["split"], "from": "the speed figure's numbers",
-                             "points": {k: v for k, v in P.items()}, "stable_1.7b_generative_seed": st,
-                             "lead_points_0.6B": lead, "times_faster_0.6B": fast}
+    SOC_STATS["04-speed"] = {
+        "takeaway": take, "split": sp["split"], "from": "the speed figure's numbers, 0.6B only",
+        "decide": {"acc": d6["acc"], "sec_per_question": d6["sec_per_question"], "runs": d6["runs"]},
+        "write": {"acc": g6["acc"], "sec_per_question": g6["sec_per_question"], "runs": g6["runs"]},
+        "seconds_scale": [0, sec_scale], "lead_points_0.6B": lead, "times_faster_0.6B": fast}
 
 
 def social_post():
@@ -1283,8 +1398,9 @@ def social_post():
     shutil.copyfile(OUT / "social-square.png", SOC / "01-cover.png")   # the cover is the same image
     print("wrote social/01-cover")
     slide_training()
-    slide_adapter()
+    slide_types()
     slide_speed()
+    slide_adapter()
     slide_seeds()
     slide_calibration()
     STATS["social"] = {"post_images": sorted(p_.name for p_ in SOC.glob("[0-9][0-9]-*.png")),
