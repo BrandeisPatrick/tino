@@ -1047,6 +1047,67 @@ def slide_training():
         "runs": [run["id"]]}
 
 
+def slide_adapter():
+    """Adapter against full fine-tune at 0.6B: the same accuracy in a far smaller file."""
+    ad, ft = SEEDS["adapter"], SEEDS["finetuned"]
+    acc_rows = [("accuracy, trained", "decision-v7/test"), ("accuracy, new", "transfer-v4/test")]
+    acc = {sp: (float(np.mean([metric(r, sp) for r in ad])), float(np.mean([metric(r, sp) for r in ft])))
+           for _, sp in acc_rows}
+    gaps = {sp: 100 * (a - f) for sp, (a, f) in acc.items()}
+    # The headline says "matches": stop if the adapter trails by more than about a point anywhere.
+    assert min(gaps.values()) > -1.0, gaps
+    mb_ad = [r["weights_mb"] for r in ad if r.get("weights_mb")]
+    mb_ft = [r["weights_mb"] for r in ft if r.get("weights_mb")]
+    size = (float(np.mean(mb_ad)), float(np.mean(mb_ft)))
+    ratio = size[1] / size[0]
+    shown_ratio = int(round(ratio, -1)) if ratio >= 20 else int(round(ratio))
+    take = f"Same accuracy in a file about {shown_ratio} times smaller."
+
+    def fmt_mb(v):
+        return f"{v / 1000:.1f} GB" if v >= 1000 else f"{v:.0f} MB"
+
+    with plt.rc_context(SLIDE_RC):
+        fig, top, bottom = slide("A 43 MB adapter matches\nfull fine-tuning", take, wrap=60)
+        names = (("adapter", C["adapter"]), ("full fine-tune", C["finetuned"]))
+        row_h = (bottom - top) / 3
+        bar_h = 0.36
+        for i, (label, kind) in enumerate([(acc_rows[0][0], acc_rows[0][1]), (acc_rows[1][0], acc_rows[1][1]),
+                                           ("file size", None)]):
+            ax = _ax(fig, MG, top + i * row_h + 46, SQ - 2 * MG, row_h - 70)
+            vals = acc[kind] if kind else size
+            xmax = 1.0 if kind else size[1]
+            for j, ((nm, c), v) in enumerate(zip(names, vals)):
+                y = 1 - j
+                ax.barh(y, v, height=bar_h * 2.2, color=c, zorder=2)
+                txt = f"{v:.3f}" if kind else fmt_mb(v)
+                ax.text(v + xmax * 0.015, y, txt, va="center", ha="left", fontsize=32, color=INK)
+                if kind:
+                    ax.text(xmax * 0.02, y, nm, va="center", ha="left", fontsize=30, color=SURFACE,
+                            fontweight="semibold")
+                elif j == 0:
+                    ax.text(v + xmax * 0.17, y, nm, va="center", ha="left", fontsize=30, color=INK2)
+                else:
+                    ax.text(xmax * 0.02, y, nm, va="center", ha="left", fontsize=30, color=SURFACE,
+                            fontweight="semibold")
+            ax.set_xlim(0, xmax * 1.22)
+            ax.set_ylim(-0.75, 1.75)
+            ax.axis("off")
+            ax.text(0, 1.0, label, transform=ax.transAxes, fontsize=34, fontweight="bold", va="bottom", ha="left",
+                    color=INK)
+        save_slide(fig, "03-adapter")
+    SOC_STATS["03-adapter"] = {
+        "takeaway": take,
+        "accuracy_mean": {sp: {"adapter": rnd(a), "full fine-tune": rnd(f), "adapter_minus_finetune_points":
+                               rnd(gaps[sp], 2)} for sp, (a, f) in acc.items()},
+        "accuracy_scale": "both accuracy rows on one scale from 0 to 1",
+        "published_file_mb": {"adapter": size[0], "full fine-tune": size[1],
+                              "shown": [fmt_mb(size[0]), fmt_mb(size[1])],
+                              "runs": {"adapter": [r["id"] for r in ad if r.get("weights_mb")],
+                                       "full fine-tune": [r["id"] for r in ft if r.get("weights_mb")]}},
+        "size_ratio": rnd(ratio, 2), "size_ratio_shown": shown_ratio,
+        "runs": {"adapter": ids(ad), "full fine-tune": ids(ft)}}
+
+
 def slide_seeds():
     split = "transfer-v4/test"
     keys = ["finetuned", "adapter", "distil", "distil_a1"]
@@ -1080,8 +1141,8 @@ def slide_seeds():
         dot_axis(ax)
         ax.text(0, 1.03, "accuracy on new questions, one dot per seed", transform=ax.transAxes, fontsize=30,
                 color=INK2, va="bottom", ha="left")
-        save_slide(fig, "03-seeds")
-    SOC_STATS["03-seeds"] = {"takeaway": take, "split": split,
+        save_slide(fig, "extra-seeds")
+    SOC_STATS["extra-seeds"] = {"takeaway": take, "split": split,
                              "per_seed": {names[k]: per[k] for k in keys},
                              "mean": {names[k]: rnd(means[k]) for k in keys},
                              "seed_spread_points": {names[k]: rnd(spreads[k], 2) for k in keys},
@@ -1187,8 +1248,9 @@ def social_post():
     shutil.copyfile(OUT / "social-square.png", SOC / "01-cover.png")   # the cover is the same image
     print("wrote social/01-cover")
     slide_training()
-    slide_seeds()
+    slide_adapter()
     slide_speed()
+    slide_seeds()
     slide_calibration()
     STATS["social"] = {"post_images": sorted(p_.name for p_ in SOC.glob("[0-9][0-9]-*.png")),
                        "extra_images": sorted(p_.name for p_ in SOC.glob("extra-*.png")), "size_px": [SQ, SQ],

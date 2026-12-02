@@ -804,11 +804,12 @@
   "post_images": [
    "01-cover.png",
    "02-training.png",
-   "03-seeds.png",
+   "03-adapter.png",
    "04-speed.png"
   ],
   "extra_images": [
-   "extra-calibration.png"
+   "extra-calibration.png",
+   "extra-seeds.png"
   ],
   "size_px": [
    1200,
@@ -840,68 +841,49 @@
     "20261023-085627-tino-adapter"
    ]
   },
-  "03-seeds": {
-   "takeaway": "Same recipe, different seed: up to 5 points apart.",
-   "split": "transfer-v4/test",
-   "per_seed": {
-    "Full fine-tune": [
-     0.6178,
-     0.6073,
-     0.6099
+  "03-adapter": {
+   "takeaway": "Same accuracy in a file about 50 times smaller.",
+   "accuracy_mean": {
+    "decision-v7/test": {
+     "adapter": 0.8107,
+     "full fine-tune": 0.8157,
+     "adapter_minus_finetune_points": -0.51
+    },
+    "transfer-v4/test": {
+     "adapter": 0.6366,
+     "full fine-tune": 0.6117,
+     "adapter_minus_finetune_points": 2.49
+    }
+   },
+   "accuracy_scale": "both accuracy rows on one scale from 0 to 1",
+   "published_file_mb": {
+    "adapter": 43.0,
+    "full fine-tune": 2075.0,
+    "shown": [
+     "43 MB",
+     "2.1 GB"
     ],
-    "Adapter": [
-     0.6126,
-     0.6505,
-     0.6466
-    ],
-    "Distilled": [
-     0.6361,
-     0.6257,
-     0.6099
-    ],
-    "Teacher only": [
-     0.6715,
-     0.6257,
-     0.6217
-    ]
+    "runs": {
+     "adapter": [
+      "20261023-085627-tino-adapter"
+     ],
+     "full fine-tune": [
+      "20261022-225150-tino-finetuned"
+     ]
+    }
    },
-   "mean": {
-    "Full fine-tune": 0.6117,
-    "Adapter": 0.6366,
-    "Distilled": 0.6239,
-    "Teacher only": 0.6396
-   },
-   "seed_spread_points": {
-    "Full fine-tune": 1.05,
-    "Adapter": 3.79,
-    "Distilled": 2.62,
-    "Teacher only": 4.98
-   },
-   "largest_spread": {
-    "recipe": "Teacher only",
-    "points": 4.98
-   },
-   "largest_gap_between_means_points": 2.8,
+   "size_ratio": 48.26,
+   "size_ratio_shown": 50,
    "runs": {
-    "Full fine-tune": [
-     "20261022-225150-tino-finetuned",
-     "20261024-142648-tino-finetuned-s1",
-     "20261030-063558-tino-finetuned-s2"
-    ],
-    "Adapter": [
+    "adapter": [
      "20261023-085627-tino-adapter",
      "20261024-110527-tino-adapter-s1",
      "20261030-031703-tino-adapter-s2"
     ],
-    "Distilled": [
-     "20261023-153602-tino-distil",
-     "20261025-014322-tino-distil-s1",
-     "20261029-232613-tino-distil-s2"
-    ],
-    "Teacher only": [
-     "20261024-222253-tino-distil-a1",
-     "20261025-083634-tino-distil-a1-s1",
-     "20261030-094408-tino-distil-a1-s2"
+    "full fine-tune": [
+     "20261022-225150-tino-finetuned",
+     "20261024-142648-tino-finetuned-s1",
+     "20261030-063558-tino-finetuned-s2"
     ]
    }
   },
@@ -1020,6 +1002,71 @@
    },
    "lead_points_0.6B": 1.97,
    "times_faster_0.6B": 3.36
+  },
+  "extra-seeds": {
+   "takeaway": "Same recipe, different seed: up to 5 points apart.",
+   "split": "transfer-v4/test",
+   "per_seed": {
+    "Full fine-tune": [
+     0.6178,
+     0.6073,
+     0.6099
+    ],
+    "Adapter": [
+     0.6126,
+     0.6505,
+     0.6466
+    ],
+    "Distilled": [
+     0.6361,
+     0.6257,
+     0.6099
+    ],
+    "Teacher only": [
+     0.6715,
+     0.6257,
+     0.6217
+    ]
+   },
+   "mean": {
+    "Full fine-tune": 0.6117,
+    "Adapter": 0.6366,
+    "Distilled": 0.6239,
+    "Teacher only": 0.6396
+   },
+   "seed_spread_points": {
+    "Full fine-tune": 1.05,
+    "Adapter": 3.79,
+    "Distilled": 2.62,
+    "Teacher only": 4.98
+   },
+   "largest_spread": {
+    "recipe": "Teacher only",
+    "points": 4.98
+   },
+   "largest_gap_between_means_points": 2.8,
+   "runs": {
+    "Full fine-tune": [
+     "20261022-225150-tino-finetuned",
+     "20261024-142648-tino-finetuned-s1",
+     "20261030-063558-tino-finetuned-s2"
+    ],
+    "Adapter": [
+     "20261023-085627-tino-adapter",
+     "20261024-110527-tino-adapter-s1",
+     "20261030-031703-tino-adapter-s2"
+    ],
+    "Distilled": [
+     "20261023-153602-tino-distil",
+     "20261025-014322-tino-distil-s1",
+     "20261029-232613-tino-distil-s2"
+    ],
+    "Teacher only": [
+     "20261024-222253-tino-distil-a1",
+     "20261025-083634-tino-distil-a1-s1",
+     "20261030-094408-tino-distil-a1-s2"
+    ]
+   }
   },
   "extra-calibration": {
    "takeaway": "Raw calibration error on new sources: 0.128 with gold labels, 0.045 with half teacher labels.",
