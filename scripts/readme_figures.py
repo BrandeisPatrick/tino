@@ -1068,22 +1068,32 @@ def slide_adapter():
 
     with plt.rc_context(SLIDE_RC):
         fig, top, bottom = slide("A 43 MB adapter matches\nfull fine-tuning", take, wrap=60)
-        # Only the file sizes are drawn; accuracy is checked above and stated in the line under the chart.
-        ax = _ax(fig, MG, top + 40, SQ - 2 * MG, bottom - top - 40)
-        xmax = size[1]
-        for y, (nm, c), v in ((1, ("adapter", C["adapter"]), size[0]), (0, ("full fine-tune", C["finetuned"]), size[1])):
-            ax.barh(y, v, height=0.56, color=c, zorder=2)
-            ax.text(0, y + 0.36, nm, va="bottom", ha="left", fontsize=44, fontweight="bold", color=INK)
-            ax.text(v + xmax * 0.02, y, fmt_mb(v), va="center", ha="left", fontsize=48, color=INK)
-        ax.set_xlim(0, xmax * 1.28)
-        ax.set_ylim(-0.4, 1.72)
-        ax.axis("off")
+        # Two squares with AREA proportional to the published file size (sides scale with the square root).
+        # Accuracy is checked above and stated in the line under the chart, not drawn.
+        from matplotlib.patches import Rectangle
+        big = min(bottom - top - 10, 600)
+        small = big * (size[0] / size[1]) ** 0.5
+        base = bottom
+        bx = SQ - MG - big
+        for x0, side, c in ((MG, small, C["adapter"]), (bx, big, C["finetuned"])):
+            fig.patches.append(Rectangle((x0 / SQ, 1 - base / SQ), side / SQ, side / SQ, transform=fig.transFigure,
+                                         facecolor=c, edgecolor="none"))
+        fig.text((MG + small + 24) / SQ, _fy(base - 52), "adapter", fontsize=40, fontweight="bold",
+                 va="baseline", ha="left", color=INK)
+        fig.text((MG + small + 24) / SQ, _fy(base - 4), fmt_mb(size[0]), fontsize=40, va="baseline", ha="left",
+                 color=INK)
+        fig.text((bx + 36) / SQ, _fy(base - big + 36), "full fine-tune", fontsize=44, fontweight="bold", va="top",
+                 ha="left", color=SURFACE)
+        fig.text((bx + 36) / SQ, _fy(base - big + 96), fmt_mb(size[1]), fontsize=44, va="top", ha="left",
+                 color=SURFACE)
         save_slide(fig, "03-adapter")
+    box_px = {"adapter": round(small, 1), "full fine-tune": round(big, 1)}
     SOC_STATS["03-adapter"] = {
         "takeaway": take,
         "accuracy_mean": {sp: {"adapter": rnd(a), "full fine-tune": rnd(f), "adapter_minus_finetune_points":
                                rnd(gaps[sp], 2)} for sp, (a, f) in acc.items()},
-        "shown": ["published file size, one scale"],
+        "shown": "published file size as two squares, area proportional to file size (side ~ square root)",
+        "square_side_px": box_px, "square_area_ratio": rnd((big / small) ** 2, 2),
         "checked_not_shown": "accuracy on decision-v7/test and transfer-v4/test: checked before the word "
                              "'matches' is used, not drawn; the line under the chart states it",
         "published_file_mb": {"adapter": size[0], "full fine-tune": size[1],
@@ -1092,49 +1102,6 @@ def slide_adapter():
                                        "full fine-tune": [r["id"] for r in ft if r.get("weights_mb")]}},
         "size_ratio": rnd(ratio, 2), "size_ratio_shown": shown_ratio,
         "runs": {"adapter": ids(ad), "full fine-tune": ids(ft)}}
-
-
-def slide_model_size():
-    """Spare: the 0.6B adapter against the 1.7B adapter on the three test sets."""
-    small, big = SEEDS["adapter"], SEEDS["adapter_17"]
-    names = {"decision-v7/test": "trained", "transfer-v4/test": "new", "transfer-v9/test": "hardest"}
-    rows = [(sp, float(np.mean([metric(r, sp) for r in small])), float(np.mean([metric(r, sp) for r in big])))
-            for sp, _, _ in SPLITS]
-    gains = [100 * (b_ - a_) for _, a_, b_ in rows]
-    machines = {(e["chip"], e["memory_gb"]) for e in
-                (json.load(open(ROOT / r["dir"] / "provenance.json"))["environment"] for r in small + big)}
-    same = len(machines) == 1
-    lo, hi = round(min(gains)), round(max(gains))
-    span = f"{lo}" if lo == hi else f"{lo} to {hi}"
-    take = f"{span} points more accurate" + (", on the same Mac mini." if same else ".")
-    with plt.rc_context(SLIDE_RC):
-        fig, top, bottom = slide("A bigger model helps\non every test", take, wrap=60)
-        ax = _ax(fig, MG + 170, top + 70, SQ - 2 * MG - 170, bottom - top - 90)
-        ys = np.arange(len(rows))[::-1] * 1.0
-        for y, (sp, a_, b_) in zip(ys, rows):
-            for dy, v, c in ((0.2, a_, C["adapter"]), (-0.2, b_, C["adapter_17"])):
-                ax.barh(y + dy, v, height=0.36, color=c, zorder=2)
-                ax.text(v + 0.012, y + dy, f"{v:.3f}", va="center", ha="left", fontsize=34, color=INK)
-        y0 = ys[0]
-        ax.text(0.015, y0 + 0.2, "0.6B", va="center", ha="left", fontsize=32, color=SURFACE, fontweight="semibold")
-        ax.text(0.015, y0 - 0.2, "1.7B", va="center", ha="left", fontsize=32, color=SURFACE, fontweight="semibold")
-        ax.set_yticks(ys)
-        ax.set_yticklabels([names[r[0]] for r in rows], fontsize=36, color=INK)
-        ax.tick_params(axis="y", length=0, pad=14)
-        ax.set_xlim(0, 1.0)
-        ax.set_ylim(-0.5, len(rows) - 0.5)
-        ax.set_xticks([])
-        for s_ in ("bottom", "left"):
-            ax.spines[s_].set_visible(False)
-        ax.text(0, 1.02, "test accuracy, adapter at two base sizes", transform=ax.transAxes, fontsize=30,
-                color=INK2, va="bottom", ha="left")
-        save_slide(fig, "extra-model-size")
-    SOC_STATS["extra-model-size"] = {
-        "takeaway": take, "scale": "accuracy from 0 to 1",
-        "rows": {names[sp]: {"split": sp, "0.6B_mean": rnd(a_), "1.7B_mean": rnd(b_), "gain_points": rnd(g, 2)}
-                 for (sp, a_, b_), g in zip(rows, gains)},
-        "same_machine_in_provenance": same, "machines": sorted(list(m) for m in machines),
-        "runs": {"adapter 0.6B": ids(small), "adapter 1.7B": ids(big)}}
 
 
 def slide_seeds():
@@ -1280,7 +1247,6 @@ def social_post():
     slide_adapter()
     slide_speed()
     slide_seeds()
-    slide_model_size()
     slide_calibration()
     STATS["social"] = {"post_images": sorted(p_.name for p_ in SOC.glob("[0-9][0-9]-*.png")),
                        "extra_images": sorted(p_.name for p_ in SOC.glob("extra-*.png")), "size_px": [SQ, SQ],
