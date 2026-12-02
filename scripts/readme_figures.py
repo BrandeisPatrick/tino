@@ -232,6 +232,18 @@ def banner_numbers():
     return n
 
 
+TAGLINE = "Train your own decision model on a Mac mini"
+DESCRIPTION = "a state and a question in, a calibrated probability per option out, in one forward pass"
+TILE_LABELS = ["training time", "peak training memory", "adapter file", "per question"]
+REPO = "github.com/BrandeisPatrick/tino"
+
+
+def tile_values(n):
+    """(value, unit) for the four stat tiles, from banner_numbers()."""
+    return [(f"{n['train_hours']:.1f}", "h"), (f"{n['peak_gb']:.1f}", "GB"), (f"{n['weights_mb']}", "MB"),
+            (f"{min(n['ms_by_split'].values())}–{max(n['ms_by_split'].values())}", "ms")]
+
+
 def banner(lang="en"):
     n = banner_numbers()
     W, H = 1200, 360
@@ -241,12 +253,11 @@ def banner(lang="en"):
         foot = f"{n['chip']} · {n['machine_memory_gb']} GB 统一内存 · MLX"
         sub = "决策模型：输入状态与问题，一次前向计算，输出每个选项的校准概率"
     else:
-        tagline = "Train your own decision model on a Mac mini"
-        labels = ["training time", "peak training memory", "adapter file", "per question"]
+        tagline = TAGLINE
+        labels = TILE_LABELS
         foot = f"{n['chip']} · {n['machine_memory_gb']} GB unified memory · MLX"
-        sub = "a state and a question in, a calibrated probability per option out, in one forward pass"
-    values = [(f"{n['train_hours']:.1f}", "h"), (f"{n['peak_gb']:.1f}", "GB"), (f"{n['weights_mb']}", "MB"),
-              (f"{min(n['ms_by_split'].values())}–{max(n['ms_by_split'].values())}", "ms")]
+        sub = DESCRIPTION
+    values = tile_values(n)
     p = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
          f'font-family="{FONT_STACK}" role="img" aria-label="tino: {tagline}">',
          f'<rect width="{W}" height="{H}" fill="{SURFACE}"/>']
@@ -288,6 +299,84 @@ def banner(lang="en"):
             "probability_motif": EXAMPLE_STATS,
             "runs": n["runs"],
         }
+
+
+# ----------------------------------------------------------------------------- social images
+def social(kind):
+    """The banner's content laid out for a LinkedIn post (square) or GitHub's social preview (landscape)."""
+    n = banner_numbers()
+    values = tile_values(n)
+    foot = f"{n['chip']} · {n['machine_memory_gb']} GB unified memory · MLX"
+    p = []
+
+    def t(x, y, s, size, color=INK, weight="400", anchor="start", extra=""):
+        p.append(f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" font-weight="{weight}" '
+                 f'text-anchor="{anchor}"{extra}>{s}</text>')
+
+    def motif(label_right, y0, step, bar_w, bar_h, size, caption_size):
+        for i, (opt, v) in enumerate(EXAMPLE["probabilities"].items()):
+            y = y0 + i * step
+            base = y + bar_h / 2 + size * 0.36
+            t(label_right, base, opt, size, INK2, anchor="end")
+            p.append(f'<rect x="{label_right + 16}" y="{y}" width="{bar_w}" height="{bar_h}" rx="6" fill="{TINT}"/>')
+            p.append(f'<rect x="{label_right + 16}" y="{y}" width="{bar_w * v:.1f}" height="{bar_h}" rx="6" '
+                     f'fill="{C["adapter"]}"/>')
+            t(label_right + 32 + bar_w, base, f"{v:.2f}", size, INK2)
+        return y0 + 3 * step + bar_h
+
+    def tile(x, y, w, h, val, unit, label_lines, vsize, usize, lsize, pad):
+        p.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="16" fill="{TINT}"/>')
+        p.append(f'<rect x="{x}" y="{y + 22}" width="6" height="{h - 44}" rx="3" fill="{C["adapter"]}"/>')
+        vy = y + pad + vsize * 0.78
+        p.append(f'<text x="{x + pad}" y="{vy:.0f}" fill="{INK}"><tspan font-size="{vsize}" font-weight="700">{val}'
+                 f'</tspan><tspan font-size="{usize}" font-weight="600" fill="{INK2}" dx="8">{unit}</tspan></text>')
+        for j, line in enumerate(label_lines):
+            t(x + pad, vy + lsize * 1.45 + j * lsize * 1.2, line, lsize, INK2)
+
+    if kind == "square":
+        W, H, M = 1200, 1200, 80
+        t(M - 4, 250, "tino", 190, weight="700", extra=' letter-spacing="-4"')
+        bottom = motif(W - M - 32 - 250 - 70, 74, 50, 250, 28, 30, 28)
+        t(W - M, bottom + 46, "real output of tino-distil", 28, MUTED, anchor="end")
+        words = TAGLINE.split(" ")
+        t(M, 410, " ".join(words[:5]), 58, weight="700")
+        t(M, 478, " ".join(words[5:]), 58, weight="700")
+        words = DESCRIPTION.split(", ")
+        t(M, 548, words[0] + ",", 32, INK2)
+        t(M, 590, ", ".join(words[1:]), 32, INK2)
+        tw, th, gap, ty = (W - 2 * M - 24) / 2, 168, 24, 640
+        for i, ((val, unit), lab) in enumerate(zip(values, TILE_LABELS)):
+            tile(M + (i % 2) * (tw + gap), ty + (i // 2) * (th + gap), tw, th, val, unit, [lab], 68, 38, 32, 36)
+        t(M, H - M, foot, 28, MUTED)
+        t(W - M, H - M, REPO, 28, INK2, weight="600", anchor="end")
+        name = "social-square"
+    else:
+        W, H, M = 1280, 640, 64          # GitHub crops link cards; everything sits inside 40 px, most inside 64
+        t(M - 3, 168, "tino", 140, weight="700", extra=' letter-spacing="-3"')
+        bottom = motif(W - M - 26 - 220 - 62, 48, 38, 220, 24, 26, 24)
+        t(W - M, bottom + 34, "real output of tino-distil", 24, MUTED, anchor="end")
+        t(M, 286, TAGLINE, 48, weight="700")
+        t(M, 330, DESCRIPTION, 26, INK2)
+        tw, th, gap, ty = (W - 2 * M - 3 * 20) / 4, 152, 20, 368
+        labels = [["training time"], ["peak training", "memory"], ["adapter file"], ["per question"]]
+        assert [" ".join(x) for x in labels] == TILE_LABELS
+        for i, ((val, unit), lab) in enumerate(zip(values, labels)):
+            tile(M + i * (tw + gap), ty, tw, th, val, unit, lab, 46, 26, 24, 26)
+        t(M, H - 48, foot, 24, MUTED)
+        t(W - M, H - 48, REPO, 24, INK2, weight="600", anchor="end")
+        name = "social"
+    head = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
+            f'font-family="{FONT_STACK}" role="img" aria-label="tino: {TAGLINE}">',
+            f'<rect width="{W}" height="{H}" fill="{SURFACE}"/>']
+    (OUT / f"{name}.svg").write_text("\n".join(head + p + ["</svg>"]) + "\n", encoding="utf-8")
+    print("wrote", name)
+    STATS[name] = {
+        "size_px": [W, H], "purpose": "LinkedIn post image" if kind == "square" else "GitHub social preview",
+        "numbers": "the banner's: see banner (stat tiles) and banner.probability_motif (the four probabilities)",
+        "tiles": {lab: f"{v} {u}" for (v, u), lab in zip(values, TILE_LABELS)},
+        "probabilities_shown": {k: f"{v:.2f}" for k, v in EXAMPLE["probabilities"].items()},
+        "runs": n["runs"],
+    }
 
 
 # ----------------------------------------------------------------------------- how it works
@@ -799,8 +888,8 @@ const { chromium } = require('playwright');
 (async () => {
   const jobs = JSON.parse(process.argv[2]);
   const b = await chromium.launch();
-  for (const [inp, out, w, h] of jobs) {
-    const p = await b.newPage({ deviceScaleFactor: 2, viewport: { width: w, height: h } });
+  for (const [inp, out, w, h, scale] of jobs) {
+    const p = await b.newPage({ deviceScaleFactor: scale, viewport: { width: w, height: h } });
     await p.goto('file://' + inp);
     await (await p.$('svg')).screenshot({ path: out });
     await p.close();
@@ -810,7 +899,7 @@ const { chromium } = require('playwright');
 """
 
 
-def render_hand_svgs(names):
+def render_hand_svgs(names, scale=2):
     node = shutil.which("node")
     if node is None:
         print("node not found: PNG copies of", ", ".join(names), "not refreshed", file=sys.stderr)
@@ -819,7 +908,7 @@ def render_hand_svgs(names):
     for n in names:
         svg = (OUT / f"{n}.svg").read_text()
         w, h = (int(float(v)) for v in re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', svg).groups())
-        jobs.append([str(OUT / f"{n}.svg"), str(OUT / f"{n}.png"), w, h])
+        jobs.append([str(OUT / f"{n}.svg"), str(OUT / f"{n}.png"), w, h, scale])
     with tempfile.TemporaryDirectory() as tmp:
         js = Path(tmp) / "render.js"
         js.write_text(RENDER_JS)
@@ -840,7 +929,10 @@ def main():
     accuracy()
     calibration()
     speed()
+    social("square")
+    social("landscape")
     render_hand_svgs(["banner", "banner-zh", "how-it-works"])
+    render_hand_svgs(["social-square", "social"], scale=1)   # posted as-is: exact pixel sizes
     STATS["_about"] = {"generated_by": "scripts/readme_figures.py", "from": "docs/results.json and runs/",
                        "results_generated": RESULTS["summary"].get("generated")}
     (OUT / "stats.json").write_text(json.dumps(STATS, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

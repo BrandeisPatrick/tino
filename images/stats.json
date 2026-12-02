@@ -777,6 +777,52 @@
    "20261104-190036-tino-gen-1.7b-s1"
   ]
  },
+ "social-square": {
+  "size_px": [
+   1200,
+   1200
+  ],
+  "purpose": "LinkedIn post image",
+  "numbers": "the banner's: see banner (stat tiles) and banner.probability_motif (the four probabilities)",
+  "tiles": {
+   "training time": "3.2 h",
+   "peak training memory": "4.0 GB",
+   "adapter file": "43 MB",
+   "per question": "52–85 ms"
+  },
+  "probabilities_shown": {
+   "billing": "0.69",
+   "shipping": "0.06",
+   "account": "0.05",
+   "technical": "0.20"
+  },
+  "runs": [
+   "20261023-085627-tino-adapter"
+  ]
+ },
+ "social": {
+  "size_px": [
+   1280,
+   640
+  ],
+  "purpose": "GitHub social preview",
+  "numbers": "the banner's: see banner (stat tiles) and banner.probability_motif (the four probabilities)",
+  "tiles": {
+   "training time": "3.2 h",
+   "peak training memory": "4.0 GB",
+   "adapter file": "43 MB",
+   "per question": "52–85 ms"
+  },
+  "probabilities_shown": {
+   "billing": "0.69",
+   "shipping": "0.06",
+   "account": "0.05",
+   "technical": "0.20"
+  },
+  "runs": [
+   "20261023-085627-tino-adapter"
+  ]
+ },
  "_about": {
   "generated_by": "scripts/readme_figures.py",
   "from": "docs/results.json and runs/",

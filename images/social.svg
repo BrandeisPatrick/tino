@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'WenQuanYi Zen Hei', Helvetica, Arial, sans-serif" role="img" aria-label="tino: Train your own decision model on a Mac mini">
+<rect width="1280" height="640" fill="#ffffff"/>
+<text x="61" y="168" font-size="140" fill="#1b1b1b" font-weight="700" text-anchor="start" letter-spacing="-3">tino</text>
+<text x="908" y="69.36" font-size="26" fill="#5c5b57" font-weight="400" text-anchor="end">billing</text>
+<rect x="924" y="48" width="220" height="24" rx="6" fill="#f3f2ee"/>
+<rect x="924" y="48" width="151.2" height="24" rx="6" fill="#2a78d6"/>
+<text x="1160" y="69.36" font-size="26" fill="#5c5b57" font-weight="400" text-anchor="start">0.69</text>
+<text x="908" y="107.36" font-size="26" fill="#5c5b57" font-weight="400" text-anchor="end">shipping</text>
+<rect x="924" y="86" width="220" height="24" rx="6" fill="#f3f2ee"/>
+<rect x="924" y="86" width="13.2" height="24" rx="6" fill="#2a78d6"/>
+<text x="1160" y="107.36" font-size="26" fill="#5c5b57" font-weight="400" text-anchor="start">0.06</text>
+<text x="908" y="145.36" font-size="26" fill="#5c5b57" font-weight="400" text-anchor="end">account</text>
+<rect x="924" y="124" width="220" height="24" rx="6" fill="#f3f2ee"/>
+<rect x="924" y="124" width="10.8" height="24" rx="6" fill="#2a78d6"/>
+<text x="1160" y="145.36" font-size="26" fill="#5c5b57" font-weight="400" text-anchor="start">0.05</text>
+<text x="908" y="183.36" font-size="26" fill="#5c5b57" font-weight="400" text-anchor="end">technical</text>
+<rect x="924" y="162" width="220" height="24" rx="6" fill="#f3f2ee"/>
+<rect x="924" y="162" width="44.8" height="24" rx="6" fill="#2a78d6"/>
+<text x="1160" y="183.36" font-size="26" fill="#5c5b57" font-weight="400" text-anchor="start">0.20</text>
+<text x="1216" y="220" font-size="24" fill="#8a8882" font-weight="400" text-anchor="end">real output of tino-distil</text>
+<text x="64" y="286" font-size="48" fill="#1b1b1b" font-weight="700" text-anchor="start">Train your own decision model on a Mac mini</text>
+<text x="64" y="330" font-size="26" fill="#5c5b57" font-weight="400" text-anchor="start">a state and a question in, a calibrated probability per option out, in one forward pass</text>
+<rect x="64.0" y="368" width="273.0" height="152" rx="16" fill="#f3f2ee"/>
+<rect x="64.0" y="390" width="6" height="108" rx="3" fill="#2a78d6"/>
+<text x="90.0" y="430" fill="#1b1b1b"><tspan font-size="46" font-weight="700">3.2</tspan><tspan font-size="26" font-weight="600" fill="#5c5b57" dx="8">h</tspan></text>
+<text x="90.0" y="464.68" font-size="24" fill="#5c5b57" font-weight="400" text-anchor="start">training time</text>
+<rect x="357.0" y="368" width="273.0" height="152" rx="16" fill="#f3f2ee"/>
+<rect x="357.0" y="390" width="6" height="108" rx="3" fill="#2a78d6"/>
+<text x="383.0" y="430" fill="#1b1b1b"><tspan font-size="46" font-weight="700">4.0</tspan><tspan font-size="26" font-weight="600" fill="#5c5b57" dx="8">GB</tspan></text>
+<text x="383.0" y="464.68" font-size="24" fill="#5c5b57" font-weight="400" text-anchor="start">peak training</text>
+<text x="383.0" y="493.48" font-size="24" fill="#5c5b57" font-weight="400" text-anchor="start">memory</text>
+<rect x="650.0" y="368" width="273.0" height="152" rx="16" fill="#f3f2ee"/>
+<rect x="650.0" y="390" width="6" height="108" rx="3" fill="#2a78d6"/>
+<text x="676.0" y="430" fill="#1b1b1b"><tspan font-size="46" font-weight="700">43</tspan><tspan font-size="26" font-weight="600" fill="#5c5b57" dx="8">MB</tspan></text>
+<text x="676.0" y="464.68" font-size="24" fill="#5c5b57" font-weight="400" text-anchor="start">adapter file</text>
+<rect x="943.0" y="368" width="273.0" height="152" rx="16" fill="#f3f2ee"/>
+<rect x="943.0" y="390" width="6" height="108" rx="3" fill="#2a78d6"/>
+<text x="969.0" y="430" fill="#1b1b1b"><tspan font-size="46" font-weight="700">52–85</tspan><tspan font-size="26" font-weight="600" fill="#5c5b57" dx="8">ms</tspan></text>
+<text x="969.0" y="464.68" font-size="24" fill="#5c5b57" font-weight="400" text-anchor="start">per question</text>
+<text x="64" y="592" font-size="24" fill="#8a8882" font-weight="400" text-anchor="start">Apple M4 · 16 GB unified memory · MLX</text>
+<text x="1216" y="592" font-size="24" fill="#5c5b57" font-weight="600" text-anchor="end">github.com/BrandeisPatrick/tino</text>
+</svg>
