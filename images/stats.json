@@ -817,32 +817,31 @@
   "01-cover": "same image as images/social-square.png",
   "02-training": {
    "run": "20261023-085627-tino-adapter",
-   "subtitle": "3.2 hours, 2 epochs · Qwen3-0.6B with a LoRA adapter",
    "train_minutes": 193,
-   "hours_shown": 3.2,
-   "loss_smoothing": "100-step average; per-20-step line faint",
+   "loss": "100-step average bold, per-20-step line faint",
    "loss_lines_left_out": [
     2881
    ],
-   "dev_first": {
-    "step": 360,
-    "acc": 0.6928
+   "accuracy_labels": {
+    "first": {
+     "step": 360,
+     "acc": 0.6928,
+     "shown": "0.693"
+    },
+    "kept": {
+     "step": 2881,
+     "acc": 0.7875,
+     "shown": "0.787"
+    }
    },
-   "dev_kept": {
-    "step": 2881,
-    "acc": 0.7875
-   },
+   "accuracy_split": "decision-v7/development",
    "min_free_pct": 58,
-   "guard_pause_free_pct": 25,
-   "guard_abort_free_pct": 12,
-   "mlx_peak_gb": 4.04,
-   "machine_memory_gb": 16,
    "runs": [
     "20261023-085627-tino-adapter"
    ]
   },
   "03-seeds": {
-   "takeaway": "Seeds of one recipe differ by up to 5.0 points; the recipe means differ by at most 2.8.",
+   "takeaway": "Same recipe, different seed: up to 5 points apart.",
    "split": "transfer-v4/test",
    "per_seed": {
     "Full fine-tune": [
@@ -907,7 +906,7 @@
    }
   },
   "04-speed": {
-   "takeaway": "At 0.6B, deciding is 2.0 points more accurate and 3.4 times faster than writing the answer.",
+   "takeaway": "At 0.6B: 2 points more accurate, 3.4× faster.",
    "split": "decision-v7/test",
    "from": "the speed figure's numbers",
    "points": {

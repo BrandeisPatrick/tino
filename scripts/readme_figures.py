@@ -335,20 +335,16 @@ def social(kind):
 
     if kind == "square":
         W, H, M = 1200, 1200, 80
-        t(M - 4, 250, "tino", 190, weight="700", extra=' letter-spacing="-4"')
-        bottom = motif(W - M - 32 - 250 - 70, 74, 50, 250, 28, 30, 28)
-        t(W - M, bottom + 46, "real output of tino-distil", 28, MUTED, anchor="end")
+        # Few words, large type: wordmark, the real output, the tagline, four tiles, the URL.
+        t(M - 6, 262, "tino", 210, weight="700", extra=' letter-spacing="-5"')
+        motif(W - M - 34 - 260 - 72, 86, 56, 260, 32, 32, 28)
         words = TAGLINE.split(" ")
-        t(M, 410, " ".join(words[:5]), 58, weight="700")
-        t(M, 478, " ".join(words[5:]), 58, weight="700")
-        words = DESCRIPTION.split(", ")
-        t(M, 548, words[0] + ",", 32, INK2)
-        t(M, 590, ", ".join(words[1:]), 32, INK2)
-        tw, th, gap, ty = (W - 2 * M - 24) / 2, 168, 24, 640
+        t(M, 430, " ".join(words[:5]), 64, weight="700")
+        t(M, 506, " ".join(words[5:]), 64, weight="700")
+        tw, th, gap, ty = (W - 2 * M - 28) / 2, 196, 28, 588
         for i, ((val, unit), lab) in enumerate(zip(values, TILE_LABELS)):
-            tile(M + (i % 2) * (tw + gap), ty + (i // 2) * (th + gap), tw, th, val, unit, [lab], 68, 38, 32, 36)
-        t(M, H - M, foot, 28, MUTED)
-        t(W - M, H - M, REPO, 28, INK2, weight="600", anchor="end")
+            tile(M + (i % 2) * (tw + gap), ty + (i // 2) * (th + gap), tw, th, val, unit, [lab], 80, 42, 34, 40)
+        t(W - M, H - M, REPO, 30, INK2, weight="600", anchor="end")
         name = "social-square"
     else:
         W, H, M = 1280, 640, 64          # GitHub crops link cards; everything sits inside 40 px, most inside 64
@@ -958,8 +954,8 @@ def slide(headline, takeaway, wrap=52, subtitle=None):
         fig.text(MG / SQ, _fy(take_bottom), take, fontsize=34, va="bottom", ha="left", color=INK, linespacing=1.3)
     if subtitle:
         fig.text(MG / SQ, _fy(MG + len(lines) * 68 + 16), subtitle, fontsize=32, va="top", ha="left", color=INK2)
-    fig.text(MG / SQ, _fy(SQ - MG), "tino", fontsize=28, fontweight="bold", va="baseline", ha="left", color=INK)
-    fig.text(1 - MG / SQ, _fy(SQ - MG), REPO, fontsize=28, va="baseline", ha="right", color=INK2)
+    fig.text(1 - MG / SQ, _fy(SQ - MG), REPO, fontsize=30, fontweight="semibold", va="baseline", ha="right",
+             color=INK2)
     top = MG + len(lines) * 68 + (100 if subtitle else 60)
     bottom = take_bottom - nt * 45 - 56 if takeaway else SQ - MG - 28 - 40
     return fig, top, bottom
@@ -973,13 +969,10 @@ def save_slide(fig, name):
 
 
 def slide_training():
-    """The README training figure as a square: loss, development accuracy and free memory, one time axis."""
+    """The README training figure as a square, three plots on one time axis: loss, accuracy, free memory."""
     run = BY_ID[RELEASED_ID]
     d = ROOT / run["dir"]
-    cfg = json.load(open(d / "config.json"))
-    mem = json.load(open(d / "provenance.json"))["environment"]["memory_gb"]
-    log_every = cfg["log_every"]
-    pause, abort = cfg["guard"]["pause_free_pct"], cfg["guard"]["abort_free_pct"]
+    log_every = json.load(open(d / "config.json"))["log_every"]
     log = jsonl(d / "train_log.jsonl")
     evals = jsonl(d / "evals.jsonl")
     res = jsonl(d / "resources.jsonl")
@@ -998,58 +991,41 @@ def slide_training():
     best = max(evals, key=lambda e: (e["accuracy"], e["step"]))
     rx = np.array([step_min[r["step"]] for r in res])
     free = np.array([r["free_pct"] for r in res])
-    peak = max(r["mlx_peak_gb"] for r in res)
-    hours = run["train_minutes"] / 60
-    sub = f"{hours:.1f} hours, 2 epochs · Qwen3-0.6B with a LoRA adapter"
-    rc = dict(SLIDE_RC, **{"xtick.labelsize": 26, "ytick.labelsize": 26})
+    rc = dict(SLIDE_RC, **{"xtick.labelsize": 28, "ytick.labelsize": 28})
     with plt.rc_context(rc):
-        fig, top, bottom = slide("One training run on a Mac mini", None, subtitle=sub)
+        fig, top, bottom = slide("One training run on a Mac mini", None)
         left, w = MG + 100, SQ - 2 * MG - 100
-        title_h, gap = 40, 28
-        avail = bottom - top - 3 * title_h - 2 * gap - 70          # 70: x tick labels and axis label
-        hs = [avail * 0.28, avail * 0.22, avail * 0.50]
-        axes, y = [], top
-        for h in hs:
+        title_h, gap = 44, 30
+        h = (bottom - top - 3 * title_h - 2 * gap - 50) / 3      # 50: the x tick labels and "minutes"
+        axes, y = [], top - 20
+        for _ in range(3):
             axes.append(_ax(fig, left, y + title_h, w, h))
             y += title_h + h + gap
         a, b, c = axes
-        a.plot(x, loss, color=C["adapter"], lw=1.5, alpha=0.3)
-        a.plot(x[k - 1:], sm, color=C["adapter"], lw=4, solid_capstyle="round")
-        a.set_ylim(0, 1.8)
+        a.plot(x, loss, color=C["adapter"], lw=2, alpha=0.25)
+        a.plot(x[k - 1:], sm, color=C["adapter"], lw=5, solid_capstyle="round")
+        a.set_ylim(0, 1.7)
         a.set_yticks([0, 0.5, 1.0, 1.5])
         a.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
-        a.text(1, 0.97, f"faint: every {log_every} steps · bold: {k * log_every}-step average", transform=a.transAxes,
-               ha="right", va="top", fontsize=28, color=MUTED)
 
-        b.plot(ex, ey, color=C["adapter"], lw=4, marker="o", ms=13, mec=SURFACE, mew=3, zorder=3)
+        b.plot(ex, ey, color=C["adapter"], lw=5, marker="o", ms=16, mec=SURFACE, mew=3, zorder=3)
         bx, by = step_min[best["step"]], best["accuracy"]
-        b.scatter([bx], [by], s=800, facecolors="none", edgecolors=INK, lw=2.5, zorder=4)
-        b.annotate(f"kept: {by:.3f}", (bx, by), xytext=(-26, -14), textcoords="offset points", ha="right",
-                   va="top", fontsize=28, color=INK)
-        b.annotate(f"first check {ey[0]:.3f}", (ex[0], ey[0]), xytext=(18, -4), textcoords="offset points",
-                   ha="left", va="center", fontsize=28, color=INK2)
+        b.annotate(f"{by:.3f}", (bx, by), xytext=(0, -22), textcoords="offset points", ha="right", va="top",
+                   fontsize=32, color=INK)
+        b.annotate(f"{ey[0]:.3f}", (ex[0], ey[0]), xytext=(20, -4), textcoords="offset points", ha="left",
+                   va="center", fontsize=32, color=INK)
         b.set_ylim(0.66, 0.82)
         b.set_yticks([0.70, 0.75, 0.80])
         b.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.2f}"))
 
-        c.axhline(pause, color="#d68a00", lw=2)
-        c.axhline(abort, color="#c8463c", lw=2)
-        c.axhspan(0, pause, color=TINT, lw=0, zorder=0)
-        c.text(0.01, pause + 1.5, f"guard pauses the run: {pause}% free", transform=c.get_yaxis_transform(),
-               ha="left", va="bottom", fontsize=28, color=INK2)
-        c.text(0.01, abort - 1.5, f"guard aborts: {abort}% free", transform=c.get_yaxis_transform(), ha="left",
-               va="top", fontsize=28, color=INK2)
-        c.step(rx, free, where="post", color=C["adapter"], lw=3)
-        i = int(free.argmin())
-        c.annotate(f"lowest: {free.min()}% free", (rx[i], free[i]), xytext=(12, -6), textcoords="offset points",
-                   ha="left", va="top", fontsize=28, color=INK2)
-        c.text(1, 1.0, f"the job's own MLX peak: {peak:.2f} of {mem} GB", transform=c.transAxes,
-               ha="right", va="bottom", fontsize=28, color=INK2)
+        c.step(rx, free, where="post", color=C["adapter"], lw=4)
+        c.text(1, 0.06, f"never under {free.min()}%", transform=c.transAxes, ha="right", va="bottom",
+               fontsize=32, color=INK)
         c.set_ylim(0, 100)
         c.set_yticks([0, 50, 100])
         c.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}%"))
-        for ax, title in zip(axes, ["Training loss", "Development accuracy", "Free memory on the Mac"]):
-            ax.text(0, 1.0, title, transform=ax.transAxes, fontsize=30, fontweight="bold", va="bottom",
+        for ax, title in zip(axes, ["Training loss", "Accuracy", "Free memory"]):
+            ax.text(0, 1.04, title, transform=ax.transAxes, fontsize=34, fontweight="bold", va="bottom",
                     ha="left", color=INK)
             ax.set_xlim(0, run["train_minutes"])
             ax.set_xticks([0, 60, 120, 180])
@@ -1059,16 +1035,16 @@ def slide_training():
             ax.tick_params(axis="y", length=0)
         a.set_xticklabels([])
         b.set_xticklabels([])
-        c.set_xlabel("minutes since the run started", fontsize=28, color=INK2)
+        c.set_xlabel("minutes", fontsize=30, color=INK2, labelpad=4)
         save_slide(fig, "02-training")
     SOC_STATS["02-training"] = {
-        "run": run["id"], "subtitle": sub, "train_minutes": run["train_minutes"], "hours_shown": round(hours, 1),
-        "loss_smoothing": f"{k * log_every}-step average; per-{log_every}-step line faint",
+        "run": run["id"], "train_minutes": run["train_minutes"],
+        "loss": f"{k * log_every}-step average bold, per-{log_every}-step line faint",
         "loss_lines_left_out": [r["step"] for r in log if r not in full],
-        "dev_first": {"step": evals[0]["step"], "acc": rnd(ey[0])},
-        "dev_kept": {"step": best["step"], "acc": rnd(by)},
-        "min_free_pct": int(free.min()), "guard_pause_free_pct": pause, "guard_abort_free_pct": abort,
-        "mlx_peak_gb": rnd(peak, 2), "machine_memory_gb": mem, "runs": [run["id"]]}
+        "accuracy_labels": {"first": {"step": evals[0]["step"], "acc": rnd(ey[0]), "shown": f"{ey[0]:.3f}"},
+                            "kept": {"step": best["step"], "acc": rnd(by), "shown": f"{by:.3f}"}},
+        "accuracy_split": "decision-v7/development", "min_free_pct": int(free.min()),
+        "runs": [run["id"]]}
 
 
 def slide_seeds():
@@ -1081,21 +1057,20 @@ def slide_seeds():
     spreads = {k: 100 * (max(v) - min(v)) for k, v in per.items()}
     kmax = max(spreads, key=spreads.get)
     gap = 100 * (max(means.values()) - min(means.values()))
-    take = (f"Seeds of one recipe differ by up to {spreads[kmax]:.1f} points; "
-            f"the recipe means differ by at most {gap:.1f}.")
+    take = f"Same recipe, different seed: up to {spreads[kmax]:.0f} points apart."
     with plt.rc_context(SLIDE_RC):
-        fig, top, bottom = slide("The seed moves accuracy\nmore than the method", take)
-        ax = _ax(fig, MG + 250, top + 60, SQ - 2 * MG - 250 - 10, bottom - top - 120)
+        fig, top, bottom = slide("The seed moves accuracy\nmore than the method", take, wrap=60)
+        ax = _ax(fig, MG + 230, top + 60, SQ - 2 * MG - 230 - 10, bottom - top - 120)
         ys = np.arange(len(keys))[::-1]
         for y, k in zip(ys, keys):
             c = RECIPES[k][3]
             v = per[k]
             ax.plot([min(v), max(v)], [y, y], color=c, lw=4, alpha=0.45, solid_capstyle="round", zorder=2)
-            ax.scatter(v, [y] * len(v), s=420, color=c, edgecolor=SURFACE, linewidth=3, zorder=3)
+            ax.scatter(v, [y] * len(v), s=560, color=c, edgecolor=SURFACE, linewidth=3, zorder=3)
             ax.plot([means[k]] * 2, [y - 0.22, y + 0.22], color=INK, lw=3, zorder=4)
-            ax.text(means[k], y + 0.3, f"mean {means[k]:.3f}", ha="center", va="bottom", fontsize=28, color=INK2)
+            ax.text(means[k], y + 0.3, f"{means[k]:.3f}", ha="center", va="bottom", fontsize=30, color=INK2)
         ax.set_yticks(ys)
-        ax.set_yticklabels([f"{names[k]} 0.6B" for k in keys], fontsize=30, color=INK)
+        ax.set_yticklabels([names[k] for k in keys], fontsize=32, color=INK)
         ax.set_ylim(-0.6, len(keys) - 0.25)
         lo = min(min(v) for v in per.values())
         hi = max(max(v) for v in per.values())
@@ -1103,7 +1078,7 @@ def slide_seeds():
         ax.xaxis.set_major_locator(MultipleLocator(0.02))
         ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.2f}"))
         dot_axis(ax)
-        ax.text(0, 1.03, "Accuracy on new sources, one dot per seed", transform=ax.transAxes, fontsize=30,
+        ax.text(0, 1.03, "accuracy on new questions, one dot per seed", transform=ax.transAxes, fontsize=30,
                 color=INK2, va="bottom", ha="left")
         save_slide(fig, "03-seeds")
     SOC_STATS["03-seeds"] = {"takeaway": take, "split": split,
@@ -1160,10 +1135,9 @@ def slide_speed():
     st = sp["generative_1.7b_stable_seed"]
     lead = sp["lead_points_deciding_over_writing"]["0.6B"]
     fast = sp["speedup_writing_to_deciding"]["0.6B"]
-    take = (f"At 0.6B, deciding is {lead:.1f} points more accurate and {fast:.1f} times faster "
-            f"than writing the answer.")
+    take = f"At 0.6B: {lead:.0f} points more accurate, {fast:.1f}× faster."
     with plt.rc_context(SLIDE_RC):
-        fig, top, bottom = slide("Deciding beats writing\nthe answer", take)
+        fig, top, bottom = slide("Deciding beats writing\nthe answer", take, wrap=60)
         ax = _ax(fig, MG + 140, top + 20, SQ - 2 * MG - 150, bottom - top - 110)
         for g, d in ((g6, d6), (g17, d17)):
             ax.annotate("", xy=(d["sec_per_question"], d["acc"]), xytext=(g["sec_per_question"], g["acc"]),
@@ -1180,15 +1154,14 @@ def slide_speed():
 
         def lab(p_, s, dx, dy, ha, va):
             ax.annotate(s, (p_["sec_per_question"], p_["acc"]), xytext=(dx, dy), textcoords="offset points",
-                        ha=ha, va=va, fontsize=30, color=INK, linespacing=1.15)
+                        ha=ha, va=va, fontsize=32, color=INK, linespacing=1.15)
 
-        lab(d6, f"decide, 0.6B\n{d6['acc']:.3f}", 0, -30, "center", "top")
-        lab(d17, f"decide, 1.7B\n{d17['acc']:.3f}", 0, 30, "center", "bottom")
-        lab(g6, f"write, 0.6B\n{g6['acc']:.3f}", 0, -30, "center", "top")
-        lab(g17, f"write, 1.7B\n{g17['acc']:.3f}", 26, 0, "left", "center")
-        ax.annotate(f"one seed {st['acc']:.3f}\n(other diverged)", (st["sec_per_question"], st["acc"]),
-                    xytext=(0, 26), textcoords="offset points", ha="center", va="bottom", fontsize=28, color=INK2,
-                    linespacing=1.15)
+        lab(d6, "decide 0.6B", 0, -30, "center", "top")
+        lab(d17, "decide 1.7B", 0, 30, "center", "bottom")
+        lab(g6, "write 0.6B", 0, -30, "center", "top")
+        lab(g17, "write 1.7B", 26, 0, "left", "center")
+        ax.annotate("stable seed", (st["sec_per_question"], st["acc"]),
+                    xytext=(0, 26), textcoords="offset points", ha="center", va="bottom", fontsize=30, color=INK2)
         ax.set_xscale("log")
         ax.set_xlim(0.055, 0.95)
         ax.set_xticks([0.1, 0.2, 0.5])
