@@ -855,13 +855,23 @@
      "adapter_minus_finetune_points": 2.49
     }
    },
-   "shown": "published file size as two squares, area proportional to file size (side ~ square root)",
+   "shown": {
+    "accuracy": {
+     "split": "transfer-v4/test",
+     "values": {
+      "adapter": 0.6366,
+      "full fine-tune": 0.6117
+     },
+     "scale": "bars on one scale from 0"
+    },
+    "file_size": "two squares, area proportional to file size (side ~ square root)"
+   },
    "square_side_px": {
-    "adapter": 86.4,
-    "full fine-tune": 600
+    "adapter": 54.6,
+    "full fine-tune": 379
    },
    "square_area_ratio": 48.26,
-   "checked_not_shown": "accuracy on decision-v7/test and transfer-v4/test: checked before the word 'matches' is used, not drawn; the line under the chart states it",
+   "checked_not_shown": "decision-v7/test accuracy: checked with transfer-v4/test before the word 'matches' is used, not drawn",
    "published_file_mb": {
     "adapter": 43.0,
     "full fine-tune": 2075.0,

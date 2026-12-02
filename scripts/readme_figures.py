@@ -1068,34 +1068,53 @@ def slide_adapter():
 
     with plt.rc_context(SLIDE_RC):
         fig, top, bottom = slide("A 43 MB adapter matches\nfull fine-tuning", take, wrap=60)
-        # Two squares with AREA proportional to the published file size (sides scale with the square root).
-        # Accuracy is checked above and stated in the line under the chart, not drawn.
+        # Top: accuracy on new questions, two bars on one scale from 0. Bottom: file size as two squares
+        # with AREA proportional to the published file size (sides scale with the square root).
         from matplotlib.patches import Rectangle
-        big = min(bottom - top - 10, 600)
+
+        def rect(x0, y_top, w_, h_, c):
+            fig.patches.append(Rectangle((x0 / SQ, 1 - (y_top + h_) / SQ), w_ / SQ, h_ / SQ,
+                                         transform=fig.transFigure, facecolor=c, edgecolor="none"))
+
+        def label(x, y, text, size, weight="normal", color=INK, va="baseline", ha="left"):
+            fig.text(x / SQ, _fy(y), text, fontsize=size, fontweight=weight, va=va, ha=ha, color=color)
+
+        y = top
+        label(MG, y + 36, "accuracy", 38, "bold")
+        label(MG + 200, y + 36, "on new questions", 32, color=INK2)
+        bar_scale, bar_h, y = 820, 58, y + 62
+        shown_acc = acc["transfer-v4/test"]
+        for (nm, c), v in zip((("adapter", C["adapter"]), ("full fine-tune", C["finetuned"])), shown_acc):
+            rect(MG, y, v * bar_scale, bar_h, c)
+            label(MG + 20, y + bar_h / 2, nm, 34, "semibold", SURFACE, va="center_baseline")
+            label(MG + v * bar_scale + 18, y + bar_h / 2, f"{v:.3f}", 38, va="center_baseline")
+            y += bar_h + 14
+        y += 22
+        label(MG, y + 36, "file size", 38, "bold")
+        sq_top = y + 62
+        big = bottom - sq_top
         small = big * (size[0] / size[1]) ** 0.5
         base = bottom
         bx = SQ - MG - big
-        for x0, side, c in ((MG, small, C["adapter"]), (bx, big, C["finetuned"])):
-            fig.patches.append(Rectangle((x0 / SQ, 1 - base / SQ), side / SQ, side / SQ, transform=fig.transFigure,
-                                         facecolor=c, edgecolor="none"))
-        fig.text((MG + small + 24) / SQ, _fy(base - 52), "adapter", fontsize=40, fontweight="bold",
-                 va="baseline", ha="left", color=INK)
-        fig.text((MG + small + 24) / SQ, _fy(base - 4), fmt_mb(size[0]), fontsize=40, va="baseline", ha="left",
-                 color=INK)
-        fig.text((bx + 36) / SQ, _fy(base - big + 36), "full fine-tune", fontsize=44, fontweight="bold", va="top",
-                 ha="left", color=SURFACE)
-        fig.text((bx + 36) / SQ, _fy(base - big + 96), fmt_mb(size[1]), fontsize=44, va="top", ha="left",
-                 color=SURFACE)
+        rect(MG, base - small, small, small, C["adapter"])
+        rect(bx, base - big, big, big, C["finetuned"])
+        label(MG + small + 22, base - 46, "adapter", 36, "bold")
+        label(MG + small + 22, base - 4, fmt_mb(size[0]), 36)
+        label(bx + 30, base - big + 30, "full fine-tune", 38, "bold", SURFACE, va="top")
+        label(bx + 30, base - big + 82, fmt_mb(size[1]), 38, "normal", SURFACE, va="top")
         save_slide(fig, "03-adapter")
     box_px = {"adapter": round(small, 1), "full fine-tune": round(big, 1)}
     SOC_STATS["03-adapter"] = {
         "takeaway": take,
         "accuracy_mean": {sp: {"adapter": rnd(a), "full fine-tune": rnd(f), "adapter_minus_finetune_points":
                                rnd(gaps[sp], 2)} for sp, (a, f) in acc.items()},
-        "shown": "published file size as two squares, area proportional to file size (side ~ square root)",
+        "shown": {"accuracy": {"split": "transfer-v4/test", "values": {"adapter": rnd(shown_acc[0]),
+                                                                       "full fine-tune": rnd(shown_acc[1])},
+                               "scale": "bars on one scale from 0"},
+                  "file_size": "two squares, area proportional to file size (side ~ square root)"},
         "square_side_px": box_px, "square_area_ratio": rnd((big / small) ** 2, 2),
-        "checked_not_shown": "accuracy on decision-v7/test and transfer-v4/test: checked before the word "
-                             "'matches' is used, not drawn; the line under the chart states it",
+        "checked_not_shown": "decision-v7/test accuracy: checked with transfer-v4/test before the word "
+                             "'matches' is used, not drawn",
         "published_file_mb": {"adapter": size[0], "full fine-tune": size[1],
                               "shown": [fmt_mb(size[0]), fmt_mb(size[1])],
                               "runs": {"adapter": [r["id"] for r in ad if r.get("weights_mb")],
