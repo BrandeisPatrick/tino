@@ -14,7 +14,6 @@ import argparse
 import ast
 import json
 import os
-import pprint
 import re
 import sys
 
@@ -117,11 +116,23 @@ def seed_note(cfg):
             f"sources and from {span('transfer-v4/test')} on new sources, so a gap of a few points between two tino models can be seed noise.")
 
 
+def show(out):
+    """A decide() result as Python literal text: one block per question, scalar fields first, nested dicts on their own lines."""
+    blocks = []
+    for qid, a in out["answers"].items():
+        head = f"    {qid!r}: {{"
+        parts = [", ".join(f"{k!r}: {v!r}" for k, v in a.items() if not isinstance(v, dict))]
+        parts += [f"{k!r}: {v!r}" for k, v in a.items() if isinstance(v, dict)]
+        blocks.append(head + (",\n" + " " * len(head)).join(parts) + "}")
+    text = "{'answers': {\n" + ",\n".join(blocks) + "},\n 'state_truncated': " + repr(out["state_truncated"]) + "}"
+    assert ast.literal_eval(text) == out
+    return text
+
+
 def usage(repo, entry):
     out = ""
     if entry:
-        shown = pprint.pformat(entry["demo_output"], width=100, sort_dicts=False)
-        out = f"\nThis model's own output for that request, at the revision of these weights:\n\n```python\n{shown}\n```\n"
+        out = f"\nThis model's own output for that request, at the revision of these weights:\n\n```python\n{show(entry['demo_output'])}\n```\n"
     return f"""```python
 # git clone {GITHUB} && cd tino && uv sync
 from tino.api import Decider
