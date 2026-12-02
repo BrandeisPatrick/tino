@@ -919,6 +919,204 @@ def render_hand_svgs(names, scale=2):
         print("rendered PNG copies of", ", ".join(names))
 
 
+# ----------------------------------------------------------------------------- LinkedIn post images
+# Four square images, 1200 x 1200 px, one message each, read in a phone feed: nothing under 28 px.
+# The cover is images/social-square.png; the three charts are drawn by matplotlib at 72 dpi, so one
+# point is one pixel. They carry lessons 1 to 3 of the post, in order. PNG only.
+SOC = OUT / "social"
+SQ, MG = 1200, 80
+SOC_STATS: dict[str, dict] = {}
+SLIDE_RC = {"xtick.labelsize": 28, "ytick.labelsize": 28, "axes.labelsize": 28, "font.size": 28,
+            "xtick.major.size": 6, "xtick.major.pad": 8, "ytick.major.pad": 10, "axes.linewidth": 1.2,
+            "grid.linewidth": 1.2}
+
+
+def _fy(px):
+    return 1 - px / SQ
+
+
+def _ax(fig, left, top, width, height):
+    return fig.add_axes([left / SQ, 1 - (top + height) / SQ, width / SQ, height / SQ])
+
+
+def _wrap(text, width):
+    import textwrap
+    return "\n".join(textwrap.wrap(text, width))
+
+
+def slide(headline, takeaway, wrap=52):
+    """A blank slide with headline, takeaway and footer. Returns (fig, top, bottom) of the free middle."""
+    fig = plt.figure(figsize=(SQ / 72, SQ / 72), dpi=72)
+    lines = headline.split("\n")
+    fig.text(MG / SQ, _fy(MG), headline, fontsize=60, fontweight="bold", va="top", ha="left", color=INK,
+             linespacing=1.12)
+    take = _wrap(takeaway, wrap)
+    nt = take.count("\n") + 1
+    take_bottom = SQ - MG - 28 - 46
+    fig.text(MG / SQ, _fy(take_bottom), take, fontsize=34, va="bottom", ha="left", color=INK, linespacing=1.3)
+    fig.text(MG / SQ, _fy(SQ - MG), "tino", fontsize=28, fontweight="bold", va="baseline", ha="left", color=INK)
+    fig.text(1 - MG / SQ, _fy(SQ - MG), REPO, fontsize=28, va="baseline", ha="right", color=INK2)
+    top = MG + len(lines) * 68 + 60
+    bottom = take_bottom - nt * 45 - 56
+    return fig, top, bottom
+
+
+def save_slide(fig, name):
+    SOC.mkdir(parents=True, exist_ok=True)
+    fig.savefig(SOC / f"{name}.png", dpi=72, facecolor=SURFACE)
+    plt.close(fig)
+    print("wrote social/" + name)
+
+
+def slide_seeds():
+    split = "transfer-v4/test"
+    keys = ["finetuned", "adapter", "distil", "distil_a1"]
+    names = {"finetuned": "Full fine-tune", "adapter": "Adapter", "distil": "Distilled",
+             "distil_a1": "Teacher only"}
+    per = {k: [metric(r, split) for r in SEEDS[k]] for k in keys}
+    means = {k: float(np.mean(v)) for k, v in per.items()}
+    spreads = {k: 100 * (max(v) - min(v)) for k, v in per.items()}
+    kmax = max(spreads, key=spreads.get)
+    gap = 100 * (max(means.values()) - min(means.values()))
+    take = (f"Seeds of one recipe differ by up to {spreads[kmax]:.1f} points; "
+            f"the recipe means differ by at most {gap:.1f}.")
+    with plt.rc_context(SLIDE_RC):
+        fig, top, bottom = slide("The seed moves accuracy\nmore than the method", take)
+        ax = _ax(fig, MG + 250, top + 60, SQ - 2 * MG - 250 - 10, bottom - top - 120)
+        ys = np.arange(len(keys))[::-1]
+        for y, k in zip(ys, keys):
+            c = RECIPES[k][3]
+            v = per[k]
+            ax.plot([min(v), max(v)], [y, y], color=c, lw=4, alpha=0.45, solid_capstyle="round", zorder=2)
+            ax.scatter(v, [y] * len(v), s=420, color=c, edgecolor=SURFACE, linewidth=3, zorder=3)
+            ax.plot([means[k]] * 2, [y - 0.22, y + 0.22], color=INK, lw=3, zorder=4)
+            ax.text(means[k], y + 0.3, f"mean {means[k]:.3f}", ha="center", va="bottom", fontsize=28, color=INK2)
+        ax.set_yticks(ys)
+        ax.set_yticklabels([f"{names[k]} 0.6B" for k in keys], fontsize=30, color=INK)
+        ax.set_ylim(-0.6, len(keys) - 0.25)
+        lo = min(min(v) for v in per.values())
+        hi = max(max(v) for v in per.values())
+        ax.set_xlim(lo - 0.012, hi + 0.012)
+        ax.xaxis.set_major_locator(MultipleLocator(0.02))
+        ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.2f}"))
+        dot_axis(ax)
+        ax.text(0, 1.03, "Accuracy on new sources, one dot per seed", transform=ax.transAxes, fontsize=30,
+                color=INK2, va="bottom", ha="left")
+        save_slide(fig, "02-seeds")
+    SOC_STATS["02-seeds"] = {"takeaway": take, "split": split,
+                             "per_seed": {names[k]: per[k] for k in keys},
+                             "mean": {names[k]: rnd(means[k]) for k in keys},
+                             "seed_spread_points": {names[k]: rnd(spreads[k], 2) for k in keys},
+                             "largest_spread": {"recipe": names[kmax], "points": rnd(spreads[kmax], 2)},
+                             "largest_gap_between_means_points": rnd(gap, 2),
+                             "runs": {names[k]: ids(SEEDS[k]) for k in keys}}
+
+
+def slide_calibration():
+    cal = STATS["calibration"]["models"]
+    a_, d_ = cal["tino-adapter"], cal["tino-distil"]
+    take = (f"Raw calibration error on new sources: {a_['ece_raw_mean']:.3f} with gold labels, "
+            f"{d_['ece_raw_mean']:.3f} with half teacher labels.")
+    with plt.rc_context(SLIDE_RC):
+        fig, top, bottom = slide("Distillation makes the\nprobabilities trustworthy", take)
+        side = min(bottom - top - 90, SQ - 2 * MG - 110)
+        ax = _ax(fig, (SQ - side) / 2 + 45, top + 10, side, side)   # centred; the shift makes room for the y label
+        ax.plot([0, 1], [0, 1], color=INK2, lw=1.5, zorder=1)
+        for key, m, lab, xy in (("adapter", a_, "gold labels", (0.66, 0.31)),
+                                ("distil", d_, "half teacher", (0.26, 0.72))):
+            xs = [b["confidence"] for b in m["bins"]]
+            ys = [b["accuracy"] for b in m["bins"]]
+            c = RECIPES[key][3]
+            ax.plot(xs, ys, color=c, lw=5, marker="o", ms=16, mec=SURFACE, mew=3, zorder=3)
+            ax.text(*xy, f"{lab}\nECE {m['ece_raw_mean']:.3f}", fontsize=30, color=INK, va="center", ha="left",
+                    linespacing=1.2)
+            ax.plot([xy[0] - 0.035, xy[0] - 0.01], [xy[1], xy[1]], color=c, lw=5, solid_capstyle="round")
+        ax.text(0.22, 0.975, "on the diagonal: calibrated", ha="left", va="top", fontsize=28, color=MUTED)
+        ax.set_xlim(0.2, 1)
+        ax.set_ylim(0.2, 1)
+        ax.set_xticks([0.2, 0.4, 0.6, 0.8, 1.0])
+        ax.set_yticks([0.4, 0.6, 0.8, 1.0])
+        ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.1f}"))
+        ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.1f}"))
+        ax.grid()
+        ax.set_axisbelow(True)
+        ax.set_xlabel("confidence", fontsize=28, color=INK2)
+        ax.set_ylabel("share correct", fontsize=28, color=INK2)
+        save_slide(fig, "03-calibration")
+    SOC_STATS["03-calibration"] = {
+        "takeaway": take, "split": STATS["calibration"]["split"], "from": "the calibration figure's numbers",
+        "ece_raw_mean": {"tino-adapter": a_["ece_raw_mean"], "tino-distil": d_["ece_raw_mean"]},
+        "runs": {"tino-adapter": a_["runs"], "tino-distil": d_["runs"]}}
+
+
+def slide_speed():
+    sp = STATS["speed"]
+    P = sp["points"]
+    d6, d17, g6, g17 = (P["decision · 0.6B"], P["decision · 1.7B"], P["generative · 0.6B"],
+                        P["generative · 1.7B, 2 seeds"])
+    st = sp["generative_1.7b_stable_seed"]
+    lead = sp["lead_points_deciding_over_writing"]["0.6B"]
+    fast = sp["speedup_writing_to_deciding"]["0.6B"]
+    take = (f"At 0.6B, deciding is {lead:.1f} points more accurate and {fast:.1f} times faster "
+            f"than writing the answer.")
+    with plt.rc_context(SLIDE_RC):
+        fig, top, bottom = slide("Deciding beats writing\nthe answer", take)
+        ax = _ax(fig, MG + 140, top + 20, SQ - 2 * MG - 150, bottom - top - 110)
+        for g, d in ((g6, d6), (g17, d17)):
+            ax.annotate("", xy=(d["sec_per_question"], d["acc"]), xytext=(g["sec_per_question"], g["acc"]),
+                        arrowprops=dict(arrowstyle="-|>", color=AXIS, lw=2.5, shrinkA=18, shrinkB=20,
+                                        mutation_scale=26), zorder=1)
+        ax.plot([st["sec_per_question"], g17["sec_per_question"]], [st["acc"], g17["acc"]], color=C["gen"], lw=2,
+                alpha=0.5, zorder=2)
+        for p_, c, mk, s in ((d6, C["adapter"], "o", 700), (d17, C["adapter_17"], "o", 1000),
+                             (g6, C["gen"], "s", 600), (g17, C["gen"], "s", 850)):
+            ax.scatter([p_["sec_per_question"]], [p_["acc"]], s=s, marker=mk, color=c, edgecolor=SURFACE, lw=3,
+                       zorder=4)
+        ax.scatter([st["sec_per_question"]], [st["acc"]], s=750, marker="s", facecolor=SURFACE, edgecolor=C["gen"],
+                   lw=3, zorder=4)
+
+        def lab(p_, s, dx, dy, ha, va):
+            ax.annotate(s, (p_["sec_per_question"], p_["acc"]), xytext=(dx, dy), textcoords="offset points",
+                        ha=ha, va=va, fontsize=30, color=INK, linespacing=1.15)
+
+        lab(d6, f"decide, 0.6B\n{d6['acc']:.3f}", 0, -30, "center", "top")
+        lab(d17, f"decide, 1.7B\n{d17['acc']:.3f}", 0, 30, "center", "bottom")
+        lab(g6, f"write, 0.6B\n{g6['acc']:.3f}", 0, -30, "center", "top")
+        lab(g17, f"write, 1.7B\n{g17['acc']:.3f}", 26, 0, "left", "center")
+        ax.annotate(f"one seed {st['acc']:.3f}\n(other diverged)", (st["sec_per_question"], st["acc"]),
+                    xytext=(0, 26), textcoords="offset points", ha="center", va="bottom", fontsize=28, color=INK2,
+                    linespacing=1.15)
+        ax.set_xscale("log")
+        ax.set_xlim(0.055, 0.95)
+        ax.set_xticks([0.1, 0.2, 0.5])
+        ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g} s"))
+        ax.xaxis.set_minor_locator(NullLocator())
+        ax.set_ylim(0.755, 0.865)
+        ax.yaxis.set_major_locator(MultipleLocator(0.02))
+        ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.2f}"))
+        ax.grid()
+        ax.set_axisbelow(True)
+        ax.spines["left"].set_visible(False)
+        ax.tick_params(axis="y", length=0)
+        ax.set_xlabel("seconds per question (log scale)", fontsize=28, color=INK2)
+        ax.set_ylabel("test accuracy", fontsize=28, color=INK2, labelpad=14)
+        save_slide(fig, "04-speed")
+    SOC_STATS["04-speed"] = {"takeaway": take, "split": sp["split"], "from": "the speed figure's numbers",
+                             "points": {k: v for k, v in P.items()}, "stable_1.7b_generative_seed": st,
+                             "lead_points_0.6B": lead, "times_faster_0.6B": fast}
+
+
+def social_post():
+    SOC.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(OUT / "social-square.png", SOC / "01-cover.png")   # the cover is the same image
+    print("wrote social/01-cover")
+    slide_seeds()
+    slide_calibration()
+    slide_speed()
+    STATS["social"] = {"images": sorted(p_.name for p_ in SOC.glob("[0-9][0-9]-*.png")), "size_px": [SQ, SQ],
+                       "01-cover": "same image as images/social-square.png", **SOC_STATS}
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     banner("en")
@@ -933,6 +1131,7 @@ def main():
     social("landscape")
     render_hand_svgs(["banner", "banner-zh", "how-it-works"])
     render_hand_svgs(["social-square", "social"], scale=1)   # posted as-is: exact pixel sizes
+    social_post()
     STATS["_about"] = {"generated_by": "scripts/readme_figures.py", "from": "docs/results.json and runs/",
                        "results_generated": RESULTS["summary"].get("generated")}
     (OUT / "stats.json").write_text(json.dumps(STATS, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

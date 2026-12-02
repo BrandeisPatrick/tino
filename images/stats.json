@@ -801,27 +801,219 @@
   ]
  },
  "social": {
-  "size_px": [
-   1280,
-   640
+  "images": [
+   "01-cover.png",
+   "02-seeds.png",
+   "03-calibration.png",
+   "04-speed.png"
   ],
-  "purpose": "GitHub social preview",
-  "numbers": "the banner's: see banner (stat tiles) and banner.probability_motif (the four probabilities)",
-  "tiles": {
-   "training time": "3.2 h",
-   "peak training memory": "4.0 GB",
-   "adapter file": "43 MB",
-   "per question": "52–85 ms"
+  "size_px": [
+   1200,
+   1200
+  ],
+  "01-cover": "same image as images/social-square.png",
+  "02-seeds": {
+   "takeaway": "Seeds of one recipe differ by up to 5.0 points; the recipe means differ by at most 2.8.",
+   "split": "transfer-v4/test",
+   "per_seed": {
+    "Full fine-tune": [
+     0.6178,
+     0.6073,
+     0.6099
+    ],
+    "Adapter": [
+     0.6126,
+     0.6505,
+     0.6466
+    ],
+    "Distilled": [
+     0.6361,
+     0.6257,
+     0.6099
+    ],
+    "Teacher only": [
+     0.6715,
+     0.6257,
+     0.6217
+    ]
+   },
+   "mean": {
+    "Full fine-tune": 0.6117,
+    "Adapter": 0.6366,
+    "Distilled": 0.6239,
+    "Teacher only": 0.6396
+   },
+   "seed_spread_points": {
+    "Full fine-tune": 1.05,
+    "Adapter": 3.79,
+    "Distilled": 2.62,
+    "Teacher only": 4.98
+   },
+   "largest_spread": {
+    "recipe": "Teacher only",
+    "points": 4.98
+   },
+   "largest_gap_between_means_points": 2.8,
+   "runs": {
+    "Full fine-tune": [
+     "20261022-225150-tino-finetuned",
+     "20261024-142648-tino-finetuned-s1",
+     "20261030-063558-tino-finetuned-s2"
+    ],
+    "Adapter": [
+     "20261023-085627-tino-adapter",
+     "20261024-110527-tino-adapter-s1",
+     "20261030-031703-tino-adapter-s2"
+    ],
+    "Distilled": [
+     "20261023-153602-tino-distil",
+     "20261025-014322-tino-distil-s1",
+     "20261029-232613-tino-distil-s2"
+    ],
+    "Teacher only": [
+     "20261024-222253-tino-distil-a1",
+     "20261025-083634-tino-distil-a1-s1",
+     "20261030-094408-tino-distil-a1-s2"
+    ]
+   }
   },
-  "probabilities_shown": {
-   "billing": "0.69",
-   "shipping": "0.06",
-   "account": "0.05",
-   "technical": "0.20"
+  "03-calibration": {
+   "takeaway": "Raw calibration error on new sources: 0.128 with gold labels, 0.045 with half teacher labels.",
+   "split": "transfer-v4/test",
+   "from": "the calibration figure's numbers",
+   "ece_raw_mean": {
+    "tino-adapter": 0.1282,
+    "tino-distil": 0.0451
+   },
+   "runs": {
+    "tino-adapter": [
+     "20261023-085627-tino-adapter",
+     "20261024-110527-tino-adapter-s1",
+     "20261030-031703-tino-adapter-s2"
+    ],
+    "tino-distil": [
+     "20261023-153602-tino-distil",
+     "20261025-014322-tino-distil-s1",
+     "20261029-232613-tino-distil-s2"
+    ]
+   }
   },
-  "runs": [
-   "20261023-085627-tino-adapter"
-  ]
+  "04-speed": {
+   "takeaway": "At 0.6B, deciding is 2.0 points more accurate and 3.4 times faster than writing the answer.",
+   "split": "decision-v7/test",
+   "from": "the speed figure's numbers",
+   "points": {
+    "decision · 0.6B": {
+     "acc": 0.8107,
+     "sec_per_question": 0.084,
+     "per_seed": [
+      {
+       "run": "20261023-085627-tino-adapter",
+       "seed": 0,
+       "acc": 0.8104,
+       "sec": 0.085
+      },
+      {
+       "run": "20261024-110527-tino-adapter-s1",
+       "seed": 1,
+       "acc": 0.8181,
+       "sec": 0.084
+      },
+      {
+       "run": "20261030-031703-tino-adapter-s2",
+       "seed": 2,
+       "acc": 0.8035,
+       "sec": 0.083
+      }
+     ],
+     "runs": [
+      "20261023-085627-tino-adapter",
+      "20261024-110527-tino-adapter-s1",
+      "20261030-031703-tino-adapter-s2"
+     ]
+    },
+    "decision · 1.7B": {
+     "acc": 0.8412,
+     "sec_per_question": 0.1793,
+     "per_seed": [
+      {
+       "run": "20261102-235454-tino-adapter-1.7b",
+       "seed": 0,
+       "acc": 0.8451,
+       "sec": 0.179
+      },
+      {
+       "run": "20261103-060255-tino-adapter-1.7b-s1",
+       "seed": 1,
+       "acc": 0.8361,
+       "sec": 0.18
+      },
+      {
+       "run": "20261103-121132-tino-adapter-1.7b-s2",
+       "seed": 2,
+       "acc": 0.8424,
+       "sec": 0.179
+      }
+     ],
+     "runs": [
+      "20261102-235454-tino-adapter-1.7b",
+      "20261103-060255-tino-adapter-1.7b-s1",
+      "20261103-121132-tino-adapter-1.7b-s2"
+     ]
+    },
+    "generative · 0.6B": {
+     "acc": 0.791,
+     "sec_per_question": 0.282,
+     "per_seed": [
+      {
+       "run": "20261101-011215-tino-gen",
+       "seed": 0,
+       "acc": 0.791,
+       "sec": 0.277
+      },
+      {
+       "run": "20261101-052416-tino-gen-s1",
+       "seed": 1,
+       "acc": 0.791,
+       "sec": 0.287
+      }
+     ],
+     "runs": [
+      "20261101-011215-tino-gen",
+      "20261101-052416-tino-gen-s1"
+     ]
+    },
+    "generative · 1.7B, 2 seeds": {
+     "acc": 0.7777,
+     "sec_per_question": 0.471,
+     "per_seed": [
+      {
+       "run": "20261104-102646-tino-gen-1.7b",
+       "seed": 0,
+       "acc": 0.8208,
+       "sec": 0.465
+      },
+      {
+       "run": "20261104-190036-tino-gen-1.7b-s1",
+       "seed": 1,
+       "acc": 0.7347,
+       "sec": 0.477
+      }
+     ],
+     "runs": [
+      "20261104-102646-tino-gen-1.7b",
+      "20261104-190036-tino-gen-1.7b-s1"
+     ]
+    }
+   },
+   "stable_1.7b_generative_seed": {
+    "acc": 0.8208,
+    "sec_per_question": 0.465,
+    "run": "20261104-102646-tino-gen-1.7b"
+   },
+   "lead_points_0.6B": 1.97,
+   "times_faster_0.6B": 3.36
+  }
  },
  "_about": {
   "generated_by": "scripts/readme_figures.py",
