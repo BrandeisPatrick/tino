@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 436" width="1000" height="436" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'WenQuanYi Zen Hei', Helvetica, Arial, sans-serif" role="img" aria-label="How a decision model works">
+<rect width="1000" height="436" fill="#ffffff"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5c5b57"/></marker></defs>
+<text x="24" y="30" font-size="12" fill="#8a8882" font-weight="600" text-anchor="start" letter-spacing="1">IN: A STATE AND A TYPED QUESTION</text>
+<rect x="24" y="44" width="392" height="100" rx="7" fill="#f3f2ee" stroke="none"/>
+<text x="38" y="66" font-size="13" fill="#8a8882" font-weight="400" text-anchor="start">state</text>
+<text x="38" y="90" font-size="14.5" fill="#1b1b1b" font-weight="400" text-anchor="start">Customer message: I was charged twice for</text>
+<text x="38" y="112" font-size="14.5" fill="#1b1b1b" font-weight="400" text-anchor="start">the same order. Please reverse one of the</text>
+<text x="38" y="134" font-size="14.5" fill="#1b1b1b" font-weight="400" text-anchor="start">charges today.</text>
+<rect x="24" y="156" width="392" height="62" rx="7" fill="#f3f2ee" stroke="none"/>
+<text x="38" y="178" font-size="13" fill="#8a8882" font-weight="400" text-anchor="start">question</text>
+<rect x="102" y="166" width="58" height="18" rx="9" fill="#ffffff" stroke="#c4c3bb"/>
+<text x="131" y="179" font-size="11.5" fill="#5c5b57" font-weight="400" text-anchor="middle">choice</text>
+<text x="38" y="204" font-size="14.5" fill="#1b1b1b" font-weight="400" text-anchor="start">What is this message about?</text>
+<text x="38" y="246" font-size="13" fill="#8a8882" font-weight="400" text-anchor="start">options</text>
+<rect x="24" y="256" width="62" height="34" rx="7" fill="#f3f2ee" stroke="none"/>
+<text x="55.0" y="278" font-size="14" fill="#1b1b1b" font-weight="400" text-anchor="middle">billing</text>
+<rect x="94" y="256" width="74" height="34" rx="7" fill="#f3f2ee" stroke="none"/>
+<text x="131.0" y="278" font-size="14" fill="#1b1b1b" font-weight="400" text-anchor="middle">shipping</text>
+<rect x="176" y="256" width="70" height="34" rx="7" fill="#f3f2ee" stroke="none"/>
+<text x="211.0" y="278" font-size="14" fill="#1b1b1b" font-weight="400" text-anchor="middle">account</text>
+<rect x="254" y="256" width="82" height="34" rx="7" fill="#f3f2ee" stroke="none"/>
+<text x="295.0" y="278" font-size="14" fill="#1b1b1b" font-weight="400" text-anchor="middle">technical</text>
+<rect x="344" y="256" width="72" height="34" rx="7" fill="#ffffff" stroke="#5c5b57"/>
+<text x="380.0" y="278" font-size="14" fill="#1b1b1b" font-weight="600" text-anchor="middle">decide</text>
+<text x="24" y="320" font-size="13" fill="#5c5b57" font-weight="400" text-anchor="start">Question types: choice, score, yes / no.</text>
+<text x="24" y="340" font-size="13" fill="#5c5b57" font-weight="400" text-anchor="start">Every option is written into the input row.</text>
+<line x1="424" y1="181" x2="468" y2="181" stroke="#5c5b57" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="478" y="30" font-size="12" fill="#8a8882" font-weight="600" text-anchor="start" letter-spacing="1">ONE FORWARD PASS</text>
+<rect x="478" y="44" width="220" height="168" rx="10" fill="#ffffff" stroke="#5c5b57" stroke-width="1.2"/>
+<text x="494" y="74" font-size="16" fill="#1b1b1b" font-weight="700" text-anchor="start">Qwen3 backbone</text>
+<text x="494" y="96" font-size="14" fill="#5c5b57" font-weight="400" text-anchor="start">0.6B or 1.7B</text>
+<text x="494" y="118" font-size="14" fill="#5c5b57" font-weight="400" text-anchor="start">+ LoRA adapter</text>
+<rect x="494" y="140" width="26" height="54" rx="4" fill="#f3f2ee"/>
+<rect x="527" y="140" width="26" height="54" rx="4" fill="#f3f2ee"/>
+<rect x="560" y="140" width="26" height="54" rx="4" fill="#f3f2ee"/>
+<rect x="593" y="140" width="26" height="54" rx="4" fill="#f3f2ee"/>
+<rect x="626" y="140" width="26" height="54" rx="4" fill="#f3f2ee"/>
+<rect x="659" y="140" width="26" height="54" rx="4" fill="#f3f2ee"/>
+<text x="588" y="230" font-size="13" fill="#5c5b57" font-weight="400" text-anchor="middle">reads the whole row once</text>
+<line x1="588" y1="240" x2="588" y2="262" stroke="#5c5b57" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="478" y="266" width="220" height="74" rx="10" fill="#ffffff" stroke="#5c5b57" stroke-width="1.2"/>
+<text x="494" y="294" font-size="16" fill="#1b1b1b" font-weight="700" text-anchor="start">Pointer head</text>
+<text x="494" y="316" font-size="13" fill="#5c5b57" font-weight="400" text-anchor="start">scores each option against</text>
+<text x="494" y="333" font-size="13" fill="#5c5b57" font-weight="400" text-anchor="start">the decide position</text>
+<path d="M706 303 H730 V147 H748" fill="none" stroke="#5c5b57" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M760 58 H754 V236 H760" fill="none" stroke="#c4c3bb" stroke-width="1.5"/>
+<text x="766" y="30" font-size="12" fill="#8a8882" font-weight="600" text-anchor="start" letter-spacing="1">OUT: PROBABILITIES</text>
+<text x="766" y="72" font-size="14.5" fill="#1b1b1b" font-weight="400" text-anchor="start">billing</text>
+<rect x="766" y="82" width="170" height="14" rx="4" fill="#f3f2ee"/>
+<rect x="766" y="82" width="116.8" height="14" rx="4" fill="#2a78d6"/>
+<text x="946" y="94" font-size="14.5" fill="#5c5b57" font-weight="400" text-anchor="start">0.69</text>
+<text x="766" y="118" font-size="14.5" fill="#1b1b1b" font-weight="400" text-anchor="start">shipping</text>
+<rect x="766" y="128" width="170" height="14" rx="4" fill="#f3f2ee"/>
+<rect x="766" y="128" width="10.2" height="14" rx="4" fill="#2a78d6"/>
+<text x="946" y="140" font-size="14.5" fill="#5c5b57" font-weight="400" text-anchor="start">0.06</text>
+<text x="766" y="164" font-size="14.5" fill="#1b1b1b" font-weight="400" text-anchor="start">account</text>
+<rect x="766" y="174" width="170" height="14" rx="4" fill="#f3f2ee"/>
+<rect x="766" y="174" width="8.3" height="14" rx="4" fill="#2a78d6"/>
+<text x="946" y="186" font-size="14.5" fill="#5c5b57" font-weight="400" text-anchor="start">0.05</text>
+<text x="766" y="210" font-size="14.5" fill="#1b1b1b" font-weight="400" text-anchor="start">technical</text>
+<rect x="766" y="220" width="170" height="14" rx="4" fill="#f3f2ee"/>
+<rect x="766" y="220" width="34.6" height="14" rx="4" fill="#2a78d6"/>
+<text x="946" y="232" font-size="14.5" fill="#5c5b57" font-weight="400" text-anchor="start">0.20</text>
+<text x="766" y="266" font-size="13" fill="#5c5b57" font-weight="400" text-anchor="start">one per option, summing to 1,</text>
+<text x="766" y="284" font-size="13" fill="#5c5b57" font-weight="400" text-anchor="start">calibrated</text>
+<text x="766" y="304" font-size="12" fill="#8a8882" font-weight="400" text-anchor="start">real output of tino-distil</text>
+<line x1="24" y1="368" x2="976" y2="368" stroke="#e3e2dc" stroke-width="1"/>
+<text x="24" y="396" font-size="15" fill="#1b1b1b" font-weight="700" text-anchor="start">No generated text.</text>
+<text x="170" y="396" font-size="13.5" fill="#5c5b57" font-weight="400" text-anchor="start">A chat model writes its answer token by token, and the text is then parsed back to an option.</text>
+<text x="170" y="417" font-size="13.5" fill="#5c5b57" font-weight="400" text-anchor="start">A decision model reads every option in one pass and returns their probabilities directly.</text>
+</svg>

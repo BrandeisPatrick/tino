@@ -1,0 +1,839 @@
+#!/usr/bin/env python
+"""Render the README figures from the tracked run records.
+
+Inputs, all in the repository: docs/results.json (written by scripts/collect_results.py), the
+per-run logs under runs/<id>/ (train_log.jsonl, evals.jsonl, resources.jsonl, config.json,
+provenance.json), the per-question prediction files under runs/<id>/predictions/, and the
+zero-shot evaluation in runs/20261023-185358-think-eval/final.json. No network, no weights and
+no MLX: it runs on any machine with matplotlib and numpy.
+
+Outputs, in images/: one SVG per figure for the README (charts draw their text as paths, so
+they look the same everywhere; the banner and the diagram are hand-written SVG with real text),
+a PNG at twice the size of each for a quick look, and stats.json with every number that appears
+in a figure, keyed by figure, with the run ids it came from. The README text quotes stats.json.
+
+    uv run --no-project --with matplotlib --with numpy python scripts/readme_figures.py
+
+The PNG copies of the two hand-written SVGs (banner, diagram) need Node with Playwright's
+Chromium; without them the script says so and leaves those PNGs as they were.
+
+Colours and per-model slots come from scripts/figures.py, so README and paper figures agree.
+"""
+from __future__ import annotations
+
+import gzip
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+from matplotlib import rcParams  # noqa: E402
+from matplotlib.ticker import FuncFormatter, MultipleLocator, NullLocator  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "images"
+
+# Ink, chrome and the per-model slots, as in scripts/figures.py (copied, not imported: importing
+# it would re-point matplotlib's settings at the paper's transparent background).
+INK = "#1b1b1b"
+INK2 = "#5c5b57"
+MUTED = "#8a8882"
+GRID = "#e3e2dc"
+AXIS = "#c4c3bb"
+SURFACE = "#ffffff"
+TINT = "#f3f2ee"
+TEACHER = "#6f6d67"
+C = {
+    "adapter": "#2a78d6",
+    "finetuned": "#eb6834",
+    "distil": "#1baf7a",
+    "distil_a1": "#eda100",
+    "adapter_post": "#e87ba4",
+    "thinking": "#6250d6",
+}
+# Slots for the models the paper figures do not draw. The 1.7B adapter takes the paper's free
+# purple; the generative runs take the pink of the post-trained adapter, which the README omits.
+C["adapter_17"] = C["thinking"]
+C["gen"] = C["adapter_post"]
+
+# 850 px is GitHub's README column. Matplotlib writes SVG sizes in points (1 pt = 4/3 px), so
+# a figure 8.85 inches wide is about 850 px; PNGs at 192 dpi are twice that.
+WIDTH_IN = 850 * 0.75 / 72
+PNG_DPI = 192
+FONT_STACK = ("-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', "
+              "'Microsoft YaHei', 'Noto Sans CJK SC', 'WenQuanYi Zen Hei', Helvetica, Arial, sans-serif")
+
+rcParams.update({
+    "font.family": "sans-serif",
+    "font.sans-serif": ["Helvetica Neue", "Helvetica", "Arial", "Inter", "Liberation Sans", "DejaVu Sans"],
+    "font.size": 10, "axes.titlesize": 11, "axes.labelsize": 9.5,
+    "xtick.labelsize": 9, "ytick.labelsize": 9, "legend.fontsize": 9,
+    "axes.edgecolor": AXIS, "axes.linewidth": 0.8,
+    "axes.spines.top": False, "axes.spines.right": False,
+    "xtick.color": INK2, "ytick.color": INK2, "axes.labelcolor": INK2,
+    "text.color": INK, "axes.titlecolor": INK, "axes.titleweight": "bold",
+    "xtick.major.size": 3, "ytick.major.size": 0, "xtick.major.width": 0.8,
+    "grid.color": GRID, "grid.linewidth": 0.8, "axes.grid": False,
+    "legend.frameon": False,
+    "svg.fonttype": "path", "svg.hashsalt": "tino",
+    "axes.facecolor": SURFACE, "figure.facecolor": SURFACE, "savefig.facecolor": SURFACE,
+})
+
+RESULTS = json.load(open(ROOT / "docs" / "results.json"))
+ALL_RUNS = sorted(RESULTS["runs"], key=lambda r: r["id"])
+BY_ID = {r["id"]: r for r in ALL_RUNS}
+THINK_ID = "20261023-185358-think-eval"
+THINK = json.load(open(ROOT / "runs" / THINK_ID / "final.json"))
+RELEASED_ID = "20261023-085627-tino-adapter"
+
+SPLITS = [
+    ("decision-v7/test", "Trained sources", "decision-v7 test"),
+    ("transfer-v4/test", "New sources", "transfer-v4 test"),
+    ("transfer-v9/test", "Hardest", "transfer-v9 test"),
+]
+KEV_BAR = {"decision-v7/test": 0.808, "transfer-v4/test": 0.642}  # Kev-0.6B model card, as in figures.py
+
+STATS: dict[str, dict] = {}
+
+# The one example the banner and the diagram show: a real output of the released tino-distil.
+# Unlike every other number here, these are constants typed in from one inference run, not read
+# from the run records. Reproduce with the README's quick-start snippet.
+EXAMPLE = {
+    "state": "Customer message: I was charged twice for the same order. Please reverse one of the charges today.",
+    "question": "What is this message about?",
+    "type": "choice",
+    "probabilities": {"billing": 0.6871, "shipping": 0.0601, "account": 0.0491, "technical": 0.2036},
+}
+EXAMPLE_STATS = {
+    "status": "measured: a real model output, not illustrative",
+    "state": EXAMPLE["state"], "question": EXAMPLE["question"], "question_type": EXAMPLE["type"],
+    "options_in_order": list(EXAMPLE["probabilities"]),
+    "option_probabilities": EXAMPLE["probabilities"],
+    "shown_as": {k: f"{v:.2f}" for k, v in EXAMPLE["probabilities"].items()},
+    "model": "BrandeisPatrick/tino-distil", "hub_revision": "59598ad8", "calibrated": True,
+    "how": 'Decider.load("BrandeisPatrick/tino-distil", revision="59598ad8"), calibrated output',
+    "run_on": "2026-12-02, MLX 0.32.3, Linux CPU",
+    "provenance_note": "constants typed into scripts/readme_figures.py from that one inference run "
+                       "(reproducible with the README quick-start snippet); every other number in "
+                       "images/stats.json is read by the script from the run records",
+}
+
+
+def full_data_seeds(base: str) -> list[dict]:
+    """Every finished full-data seed of a recipe: run names `base` and `base-s<k>`.
+
+    Excludes smoke runs, subset runs (train_limit set, the 4k and 1k ablations have their own
+    names anyway), runs that were stopped or aborted, and runs flagged as collapsed."""
+    pat = re.compile(rf"^{re.escape(base)}(-s\d+)?$")
+    runs = [r for r in ALL_RUNS if pat.match(r["name"]) and not r.get("smoke") and r.get("kind") == "training"
+            and r["status"] == "finished" and not r.get("collapsed") and r.get("train_limit") is None]
+    return sorted(runs, key=lambda r: r.get("seed", 0))
+
+
+def teacher_run() -> dict:
+    runs = [r for r in ALL_RUNS if r["name"] == "teacher-qwen3-4b" and r["status"] == "finished" and not r["smoke"]]
+    return runs[-1]
+
+
+# key: (run-name base, row label, short description, colour)
+RECIPES = {
+    "finetuned": ("tino-finetuned", "tino-finetuned · 0.6B", "full fine-tune, gold labels", C["finetuned"]),
+    "adapter": ("tino-adapter", "tino-adapter · 0.6B", "LoRA adapter, gold labels", C["adapter"]),
+    "distil": ("tino-distil", "tino-distil · 0.6B", "adapter, half gold, half teacher", C["distil"]),
+    "distil_a1": ("tino-distil-a1", "tino-distil-a1 · 0.6B", "adapter, teacher labels only", C["distil_a1"]),
+    "adapter_17": ("tino-adapter-1.7b", "adapter · 1.7B", "LoRA adapter, gold labels", C["adapter_17"]),
+    "gen": ("tino-gen", "generative · 0.6B", "LoRA adapter, writes the answer", C["gen"]),
+    "gen_17": ("tino-gen-1.7b", "generative · 1.7B", "LoRA adapter, writes the answer", C["gen"]),
+}
+SEEDS = {k: full_data_seeds(v[0]) for k, v in RECIPES.items()}
+
+
+def metric(run, split, key="acc"):
+    m = run.get("metrics", {}).get(split)
+    return None if m is None else m.get(key)
+
+
+def ids(runs):
+    return [r["id"] for r in runs]
+
+
+def rnd(x, nd=4):
+    return None if x is None else round(float(x), nd)
+
+
+def save(fig, name):
+    OUT.mkdir(parents=True, exist_ok=True)
+    fig.savefig(OUT / f"{name}.svg", bbox_inches="tight", pad_inches=0.12, metadata={"Date": None})
+    fig.savefig(OUT / f"{name}.png", dpi=PNG_DPI, bbox_inches="tight", pad_inches=0.12)
+    plt.close(fig)
+    print("wrote", name)
+
+
+def preds(run, split):
+    path = ROOT / run["dir"] / "predictions" / (split.replace("/", "--") + ".jsonl.gz")
+    if not path.exists():
+        return None
+    with gzip.open(path, "rt") as f:
+        return [json.loads(line) for line in f]
+
+
+def chosen(rows):
+    """Per question: (correct, raw probability of the chosen option)."""
+    out = []
+    for r in rows:
+        z = np.asarray(r["logits"], dtype=float)
+        p = np.exp(z - z.max())
+        p /= p.sum()
+        out.append((int(int(p.argmax()) == int(r["label"])), float(p.max())))
+    return out
+
+
+def title_block(fig, title, subtitle, y=1.0):
+    fig.text(0.0, y, title, ha="left", va="bottom", fontsize=12.5, fontweight="bold", color=INK,
+             transform=fig.transFigure)
+    if subtitle:
+        fig.text(0.0, y - 0.005, subtitle, ha="left", va="top", fontsize=9.5, color=INK2, transform=fig.transFigure)
+
+
+def dot_axis(ax):
+    ax.spines["left"].set_visible(False)
+    ax.tick_params(axis="y", length=0)
+    ax.grid(axis="x")
+    ax.set_axisbelow(True)
+
+
+def jsonl(path):
+    return [json.loads(line) for line in open(path)]
+
+
+# ----------------------------------------------------------------------------- banner
+def banner_numbers():
+    r = BY_ID[RELEASED_ID]
+    n = {
+        "train_minutes": r["train_minutes"],
+        "train_hours": round(r["train_minutes"] / 60, 1),
+        "peak_gb": round(r["peak_gb"], 1),
+        "weights_mb": r["weights_mb"],
+        "ms_per_decision": metric(r, "transfer-v4/test", "ms"),
+        "ms_split": "transfer-v4/test",
+        "machine_memory_gb": json.load(open(ROOT / r["dir"] / "provenance.json"))["environment"]["memory_gb"],
+        "chip": json.load(open(ROOT / r["dir"] / "provenance.json"))["environment"]["chip"],
+        "runs": [r["id"]],
+    }
+    return n
+
+
+def banner(lang="en"):
+    n = banner_numbers()
+    W, H = 1200, 360
+    if lang == "zh":
+        tagline = "在 Mac mini 上训练你自己的决策模型"
+        labels = ["训练时间", "训练峰值内存", "适配器大小", "单次决策耗时"]
+        foot = f"{n['chip']} · {n['machine_memory_gb']} GB 统一内存 · MLX"
+        sub = "决策模型：输入状态与问题，一次前向计算，输出每个选项的校准概率"
+    else:
+        tagline = "Train your own decision model on a Mac mini"
+        labels = ["training time", "peak training memory", "adapter file", "time per decision"]
+        foot = f"{n['chip']} · {n['machine_memory_gb']} GB unified memory · MLX"
+        sub = "a state and a question in, a calibrated probability per option out, in one forward pass"
+    values = [(f"{n['train_hours']:.1f}", "h"), (f"{n['peak_gb']:.1f}", "GB"), (f"{n['weights_mb']}", "MB"),
+              (f"{n['ms_per_decision']}", "ms")]
+    p = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
+         f'font-family="{FONT_STACK}" role="img" aria-label="tino: {tagline}">',
+         f'<rect width="{W}" height="{H}" fill="{SURFACE}"/>']
+    # Wordmark and tagline
+    p.append(f'<text x="60" y="122" font-size="96" font-weight="700" fill="{INK}" letter-spacing="-2">tino</text>')
+    p.append(f'<text x="62" y="168" font-size="30" font-weight="600" fill="{INK}">{tagline}</text>')
+    p.append(f'<text x="62" y="200" font-size="17" fill="{INK2}">{sub}</text>')
+    # The motif, top right: the real output of tino-distil on the README's example request.
+    ox, oy = 930, 44
+    for i, (opt, v) in enumerate(EXAMPLE["probabilities"].items()):
+        y = oy + i * 28
+        p.append(f'<text x="{ox}" y="{y + 13}" font-size="15" fill="{INK2}" text-anchor="end">{opt}</text>')
+        p.append(f'<rect x="{ox + 10}" y="{y}" width="160" height="16" rx="4" fill="{TINT}"/>')
+        p.append(f'<rect x="{ox + 10}" y="{y}" width="{160 * v:.1f}" height="16" rx="4" fill="{C["adapter"]}"/>')
+        p.append(f'<text x="{ox + 180}" y="{y + 13}" font-size="15" fill="{INK2}">{v:.2f}</text>')
+    # Stat tiles
+    tw, gap, ty, th = 255, 20, 228, 92
+    for i, ((val, unit), lab) in enumerate(zip(values, labels)):
+        x = 60 + i * (tw + gap)
+        p.append(f'<rect x="{x}" y="{ty}" width="{tw}" height="{th}" rx="12" fill="{TINT}"/>')
+        p.append(f'<rect x="{x}" y="{ty + 18}" width="4" height="{th - 36}" rx="2" fill="{C["adapter"]}"/>')
+        p.append(f'<text x="{x + 24}" y="{ty + 50}" fill="{INK}"><tspan font-size="40" font-weight="700">{val}</tspan>'
+                 f'<tspan font-size="22" font-weight="600" fill="{INK2}" dx="6">{unit}</tspan></text>')
+        p.append(f'<text x="{x + 24}" y="{ty + 78}" font-size="17" fill="{INK2}">{lab}</text>')
+    p.append(f'<text x="60" y="{ty + th + 30}" font-size="15" fill="{MUTED}">{foot}</text>')
+    p.append("</svg>")
+    name = "banner" if lang == "en" else "banner-zh"
+    (OUT / f"{name}.svg").write_text("\n".join(p) + "\n", encoding="utf-8")
+    print("wrote", name)
+    if lang == "en":
+        STATS["banner"] = {
+            "source": "released tino-adapter, seed 0",
+            "training_time_hours": n["train_hours"], "training_time_minutes": n["train_minutes"],
+            "peak_training_memory_gb": n["peak_gb"], "adapter_file_mb": n["weights_mb"],
+            "ms_per_decision": n["ms_per_decision"], "ms_per_decision_split": n["ms_split"],
+            "chip": n["chip"], "machine_memory_gb": n["machine_memory_gb"],
+            "probability_motif": EXAMPLE_STATS,
+            "runs": n["runs"],
+        }
+
+
+# ----------------------------------------------------------------------------- how it works
+def how_it_works():
+    W, H = 1000, 436
+    p = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
+         f'font-family="{FONT_STACK}" role="img" aria-label="How a decision model works">',
+         f'<rect width="{W}" height="{H}" fill="{SURFACE}"/>',
+         '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" '
+         f'orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="{INK2}"/></marker></defs>']
+
+    def t(x, y, s, size=15, color=INK, weight="400", anchor="start", extra=""):
+        p.append(f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" font-weight="{weight}" '
+                 f'text-anchor="{anchor}"{extra}>{s}</text>')
+
+    def chip(x, y, w, h=34, fill=TINT, stroke="none"):
+        p.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="7" fill="{fill}" stroke="{stroke}"/>')
+
+    def tag(x, y, s):
+        t(x, y, s, size=12, color=MUTED, weight="600", extra=' letter-spacing="1"')
+
+    # Column 1: the input
+    tag(24, 30, "IN: A STATE AND A TYPED QUESTION")
+    chip(24, 44, 392, 100)
+    t(38, 66, "state", size=13, color=MUTED)
+    t(38, 90, "Customer message: I was charged twice for", size=14.5)
+    t(38, 112, "the same order. Please reverse one of the", size=14.5)
+    t(38, 134, "charges today.", size=14.5)
+    # question with its type
+    chip(24, 156, 392, 62)
+    t(38, 178, "question", size=13, color=MUTED)
+    p.append(f'<rect x="102" y="166" width="58" height="18" rx="9" fill="{SURFACE}" stroke="{AXIS}"/>')
+    t(131, 179, "choice", size=11.5, color=INK2, anchor="middle")
+    t(38, 204, EXAMPLE["question"], size=14.5)
+    # options
+    t(38, 246, "options", size=13, color=MUTED)
+    ox = 24
+    widths = {"billing": 62, "shipping": 74, "account": 70, "technical": 82}
+    for opt in EXAMPLE["probabilities"]:
+        w = widths[opt]
+        chip(ox, 256, w)
+        t(ox + w / 2, 278, opt, size=14, anchor="middle")
+        ox += w + 8
+    chip(ox, 256, 416 - ox, fill=SURFACE, stroke=INK2)
+    t((ox + 416) / 2, 278, "decide", size=14, anchor="middle", weight="600")
+    t(24, 320, "Question types: choice, score, yes / no.", size=13, color=INK2)
+    t(24, 340, "Every option is written into the input row.", size=13, color=INK2)
+
+    # Column 2: the model
+    p.append(f'<line x1="424" y1="181" x2="468" y2="181" stroke="{INK2}" stroke-width="1.5" marker-end="url(#ah)"/>')
+    tag(478, 30, "ONE FORWARD PASS")
+    p.append(f'<rect x="478" y="44" width="220" height="168" rx="10" fill="{SURFACE}" stroke="{INK2}" stroke-width="1.2"/>')
+    t(494, 74, "Qwen3 backbone", size=16, weight="700")
+    t(494, 96, "0.6B or 1.7B", size=14, color=INK2)
+    t(494, 118, "+ LoRA adapter", size=14, color=INK2)
+    for i in range(6):
+        p.append(f'<rect x="{494 + i * 33}" y="140" width="26" height="54" rx="4" fill="{TINT}"/>')
+    t(588, 230, "reads the whole row once", size=13, color=INK2, anchor="middle")
+    p.append(f'<line x1="588" y1="240" x2="588" y2="262" stroke="{INK2}" stroke-width="1.5" marker-end="url(#ah)"/>')
+    p.append(f'<rect x="478" y="266" width="220" height="74" rx="10" fill="{SURFACE}" stroke="{INK2}" stroke-width="1.2"/>')
+    t(494, 294, "Pointer head", size=16, weight="700")
+    t(494, 316, "scores each option against", size=13, color=INK2)
+    t(494, 333, "the decide position", size=13, color=INK2)
+
+    # Column 3: the output
+    p.append(f'<path d="M706 303 H730 V147 H748" fill="none" stroke="{INK2}" stroke-width="1.5" marker-end="url(#ah)"/>')
+    p.append(f'<path d="M760 58 H754 V236 H760" fill="none" stroke="{AXIS}" stroke-width="1.5"/>')
+    tag(766, 30, "OUT: PROBABILITIES")
+    for i, (opt, v) in enumerate(EXAMPLE["probabilities"].items()):
+        y = 72 + i * 46
+        t(766, y, opt, size=14.5)
+        p.append(f'<rect x="766" y="{y + 10}" width="170" height="14" rx="4" fill="{TINT}"/>')
+        p.append(f'<rect x="766" y="{y + 10}" width="{170 * v:.1f}" height="14" rx="4" fill="{C["adapter"]}"/>')
+        t(946, y + 22, f"{v:.2f}", size=14.5, color=INK2)
+    t(766, 266, "one per option, summing to 1,", size=13, color=INK2)
+    t(766, 284, "calibrated", size=13, color=INK2)
+    t(766, 304, "real output of tino-distil", size=12, color=MUTED)
+
+    # Bottom strip: what does not happen
+    p.append(f'<line x1="24" y1="368" x2="{W - 24}" y2="368" stroke="{GRID}" stroke-width="1"/>')
+    t(24, 396, "No generated text.", size=15, weight="700")
+    t(170, 396, "A chat model writes its answer token by token, and the text is then parsed back to an option.",
+      size=13.5, color=INK2)
+    t(170, 417, "A decision model reads every option in one pass and returns their probabilities directly.",
+      size=13.5, color=INK2)
+    p.append("</svg>")
+    (OUT / "how-it-works.svg").write_text("\n".join(p) + "\n", encoding="utf-8")
+    print("wrote how-it-works")
+    STATS["how-it-works"] = {
+        "example_output": EXAMPLE_STATS,
+        "note": "the boxes and arrows are a schematic; the request and its probabilities are a real output",
+        "runs": [],
+    }
+
+
+# ----------------------------------------------------------------------------- training
+def training():
+    run = BY_ID[RELEASED_ID]
+    d = ROOT / run["dir"]
+    cfg = json.load(open(d / "config.json"))
+    prov = json.load(open(d / "provenance.json"))
+    log_every = cfg["log_every"]
+    log = jsonl(d / "train_log.jsonl")
+    evals = jsonl(d / "evals.jsonl")
+    res = jsonl(d / "resources.jsonl")
+    step_min = {r["step"]: r["elapsed_min"] for r in log}
+    steps_sorted = sorted(step_min)
+
+    def minutes(step):
+        if step in step_min:
+            return step_min[step]
+        return float(np.interp(step, steps_sorted, [step_min[s] for s in steps_sorted]))
+
+    # A log line averages the steps since the previous one. The last line covers the epoch's
+    # single leftover step, so it is one batch, not an average; it is left out of the curve.
+    full, partial = [], []
+    prev = 0
+    for r in log:
+        (full if r["step"] - prev == log_every else partial).append(r)
+        prev = r["step"]
+    x = np.array([r["elapsed_min"] for r in full])
+    loss = np.array([r["loss"] for r in full])
+    k = 5
+    smooth = np.convolve(loss, np.ones(k) / k, mode="valid")
+    xs = x[k - 1:]
+
+    mem_total = prov["environment"]["memory_gb"]
+    pause, abort = cfg["guard"]["pause_free_pct"], cfg["guard"]["abort_free_pct"]
+    rx = np.array([minutes(r["step"]) for r in res])
+    mlx = np.array([r["mlx_peak_gb"] for r in res])
+    ev_x = [minutes(e["step"]) for e in evals]
+    ev_y = [e["accuracy"] for e in evals]
+    best = max(evals, key=lambda e: (e["accuracy"], e["step"]))
+    assert best["step"] == run["best_step"], (best["step"], run["best_step"])
+
+    fig, (a, b, c) = plt.subplots(3, 1, figsize=(WIDTH_IN, 6.4), sharex=True,
+                                  gridspec_kw={"height_ratios": [1.15, 0.9, 1.25], "hspace": 0.42})
+    color = C["adapter"]
+    a.plot(x, loss, color=color, lw=1, alpha=0.3, solid_joinstyle="round")
+    a.plot(xs, smooth, color=color, lw=2, solid_joinstyle="round", solid_capstyle="round")
+    a.set_ylim(0, max(loss) * 1.08)
+    a.yaxis.set_major_locator(MultipleLocator(0.5))
+    a.grid(axis="y")
+    a.set_axisbelow(True)
+    a.set_title("Training loss", loc="left", fontsize=10.5)
+    a.text(1.0, 0.97, f"every {log_every} steps (faint), {k * log_every}-step average (bold)",
+           transform=a.transAxes, ha="right", va="top", fontsize=8.5, color=MUTED)
+
+    b.plot(ev_x, ev_y, color=color, lw=2, marker="o", ms=6, mec=SURFACE, mew=1.5, zorder=3)
+    bx, by = minutes(best["step"]), best["accuracy"]
+    b.scatter([bx], [by], s=170, facecolors="none", edgecolors=INK, linewidth=1.3, zorder=4)
+    b.annotate(f"selected checkpoint\nstep {best['step']:,}, {by:.3f}", (bx, by), xytext=(-14, -8),
+               textcoords="offset points", ha="right", va="top", fontsize=8.5, color=INK2)
+    b.annotate(f"first check {ev_y[0]:.3f}", (ev_x[0], ev_y[0]), xytext=(9, 0), textcoords="offset points",
+               ha="left", va="center", fontsize=8.5, color=INK2)
+    b.set_ylim(min(ev_y) - 0.04, max(ev_y) + 0.03)
+    b.yaxis.set_major_locator(MultipleLocator(0.04))
+    b.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.2f}"))
+    b.grid(axis="y")
+    b.set_axisbelow(True)
+    b.set_title(f"Development accuracy (trained sources, n = {evals[0]['n']:,})", loc="left", fontsize=10.5)
+
+    free = np.array([r["free_pct"] for r in res])
+    c.axhspan(0, pause, color=TINT, lw=0, zorder=0)
+    c.axhline(abort, color="#c8463c", lw=1.1)
+    c.axhline(pause, color="#d68a00", lw=1.1)
+    c.text(1.0, abort, f"guard aborts the run: {abort}% free", transform=c.get_yaxis_transform(), ha="right",
+           va="bottom", fontsize=8.5, color=INK2)
+    c.text(1.0, pause, f"guard pauses the run: {pause}% free", transform=c.get_yaxis_transform(), ha="right",
+           va="bottom", fontsize=8.5, color=INK2)
+    c.step(rx, free, where="post", color=color, lw=1.8)
+    c.annotate(f"lowest: {free.min()}% free", (rx[int(free.argmin())], free.min()), xytext=(0, -6),
+               textcoords="offset points", ha="center", va="top", fontsize=8.5, color=INK2)
+    c.text(0.01, 0.97, f"the training job's own MLX peak: {mlx.max():.2f} GB of the Mac's {mem_total} GB",
+           transform=c.transAxes, ha="left", va="top", fontsize=8.5, color=INK2)
+    c.set_ylim(0, 100)
+    c.set_yticks([0, 25, 50, 75, 100])
+    c.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}%"))
+    c.grid(axis="y")
+    c.set_axisbelow(True)
+    c.set_title("Free memory on the Mac (all apps)", loc="left", fontsize=10.5)
+    c.set_xlim(0, run["train_minutes"])
+    c.xaxis.set_major_locator(MultipleLocator(30))
+    c.set_xlabel(f"Minutes since the run started  ·  2 epochs, {log[-1]['step']:,} steps, "
+                 f"{run['train_minutes']} min including the final evaluation")
+    save_with_left_title(fig, a, "training", "One training run on the Mac",
+                         f"tino-adapter, seed 0: Qwen3-0.6B-Base with a rank-16 LoRA adapter, "
+                         f"{prov['environment']['chip']}, {mem_total} GB")
+    STATS["training"] = {
+        "run": run["id"],
+        "train_minutes": run["train_minutes"], "steps": log[-1]["step"], "log_every_steps": log_every,
+        "loss_first_logged": rnd(loss[0]), "loss_last_full_window": rnd(loss[-1]),
+        "loss_smoothed_last": rnd(smooth[-1]), "smoothing_window_lines": k,
+        "loss_lines_left_out": [{"step": r["step"], "loss": rnd(r["loss"]),
+                                 "why": "covers a single leftover step, not a full logging window"} for r in partial],
+        "dev_accuracy_first": {"step": evals[0]["step"], "acc": rnd(evals[0]["accuracy"])},
+        "dev_accuracy_selected": {"step": best["step"], "acc": rnd(best["accuracy"]),
+                                  "minutes": rnd(minutes(best["step"]), 1)},
+        "dev_checks": len(evals),
+        "mlx_peak_gb": rnd(mlx.max(), 2),
+        "min_free_pct": min(r["free_pct"] for r in res),
+        "guard_pause_free_pct": pause, "guard_abort_free_pct": abort,
+        "machine_memory_gb": mem_total,
+        "note": "free memory is resources.jsonl free_pct, the measure the guard acts on; x positions of evals and resource samples come from the elapsed minutes of the same step "
+                "in train_log.jsonl",
+        "runs": [run["id"]],
+    }
+
+
+# ----------------------------------------------------------------------------- cost
+def cost():
+    keys = ["adapter", "finetuned", "distil", "adapter_17"]
+    names = {"adapter": "Adapter · 0.6B", "finetuned": "Full fine-tune · 0.6B",
+             "distil": "Distilled adapter · 0.6B", "adapter_17": "Adapter · 1.7B"}
+    panels = [
+        ("Training time", "train_minutes", lambda v: v / 60, "{:.1f} h", None),
+        ("Peak training memory", "peak_gb", lambda v: v, "{:.2f} GB", 16),
+        ("Published file", "weights_mb", lambda v: v, "{:,.0f} MB", None),
+    ]
+    fig, axes = plt.subplots(1, 3, figsize=(WIDTH_IN, 2.5), gridspec_kw={"wspace": 0.12})
+    ys = np.arange(len(keys))[::-1]
+    stats = {"averaged_over": "every finished full-data seed of each recipe; smoke runs, 4k/1k ablations, "
+                              "collapsed, stopped and aborted runs excluded",
+             "recipes": {}, "missing": []}
+    for k in keys:
+        stats["recipes"][names[k]] = {"run_name_base": RECIPES[k][0], "runs": ids(SEEDS[k])}
+    for i, (ax, (title, field, f, fmt, cap)) in enumerate(zip(axes, panels)):
+        top = 0
+        for y, k in zip(ys, keys):
+            vals = [r[field] for r in SEEDS[k] if r.get(field) is not None]
+            src = [r["id"] for r in SEEDS[k] if r.get(field) is not None]
+            entry = stats["recipes"][names[k]]
+            if not vals:
+                ax.text(0, y, "  not published", va="center", ha="left", fontsize=8.5, color=MUTED)
+                stats["missing"].append({"recipe": names[k], "field": field,
+                                         "why": "no seed of this recipe was published, so no file size is recorded"})
+                entry[field] = None
+                continue
+            v = f(float(np.mean(vals)))
+            top = max(top, v)
+            ax.barh(y, v, height=0.56, color=RECIPES[k][3], zorder=2)
+            ax.text(v, y, "  " + fmt.format(v), va="center", ha="left", fontsize=9, color=INK)
+            entry[field] = {"mean": rnd(np.mean(vals), 3), "shown": rnd(v, 2), "per_seed": vals, "runs": src}
+        if cap:
+            ax.axvline(cap, color=INK2, lw=0.9, zorder=1)
+            ax.annotate(f"{cap} GB Mac mini", (cap, ys[0] + 0.62), xytext=(-5, 0), textcoords="offset points",
+                        ha="right", va="bottom", fontsize=8.5, color=INK2)
+            ax.set_xlim(0, cap * 1.02)
+        else:
+            ax.set_xlim(0, top * 1.45)
+        ax.set_ylim(-0.6, len(keys) - 0.2)
+        ax.set_title(title, loc="left", fontsize=10.5)
+        ax.set_xticks([])
+        for s in ("bottom", "left"):
+            ax.spines[s].set_visible(False)
+        ax.tick_params(axis="y", length=0)
+        ax.set_yticks(ys)
+        ax.set_yticklabels([names[k] for k in keys] if i == 0 else [], fontsize=9.5, color=INK)
+    save_with_left_title(fig, axes[0], "cost", "What a recipe costs to train",
+                         f"Mean of every finished full-data seed ({len(SEEDS['adapter'])} per recipe); "
+                         "2 epochs over the same training questions")
+    STATS["cost"] = stats
+
+
+# ----------------------------------------------------------------------------- accuracy
+def accuracy():
+    keys = ["finetuned", "adapter", "distil", "distil_a1", "adapter_17"]
+    teacher = teacher_run()
+    labels = [f"{RECIPES[k][1]}\n{RECIPES[k][2]}" for k in keys] + ["Qwen3-4B-Instruct\nteacher, zero-shot"]
+    n = len(labels)
+    ys = np.arange(n)[::-1]
+    fig, axes = plt.subplots(1, 3, figsize=(WIDTH_IN, 4.1), sharey=True, gridspec_kw={"wspace": 0.16})
+    stats = {"rows": {}, "teacher": {"run": teacher["id"]}, "kev_0.6b_reference": KEV_BAR,
+             "kev_source": "Kev-0.6B model card (reference line, as in paper/figures/fig2-accuracy)",
+             "seeds": "every finished full-data seed of each recipe"}
+    for k in keys:
+        stats["rows"][RECIPES[k][1]] = {"runs": ids(SEEDS[k])}
+    for ax, (split, title, sub) in zip(axes, SPLITS):
+        nq = metric(SEEDS["adapter"][0], split, "n")
+        ax.set_title(title, loc="left", pad=16, fontsize=10.5)
+        ax.text(0, 1.015, f"{sub}, n = {nq:,}", transform=ax.transAxes, fontsize=8.5, color=INK2, ha="left",
+                va="bottom")
+        xs_all = []
+        for y, k in zip(ys, keys):
+            color = RECIPES[k][3]
+            vals = [metric(r, split) for r in SEEDS[k]]
+            xs_all += vals
+            ax.plot([min(vals), max(vals)], [y, y], color=color, lw=2.2, solid_capstyle="round", zorder=2)
+            ax.scatter(vals, [y] * len(vals), s=38, color=color, edgecolor=SURFACE, linewidth=1.2, zorder=3)
+            m = float(np.mean(vals))
+            ax.annotate(f"{m:.3f}", (max(vals), y), xytext=(6, 0), textcoords="offset points", va="center",
+                        fontsize=8.5, color=INK2)
+            stats["rows"][RECIPES[k][1]][split] = {"mean": rnd(m), "per_seed": vals}
+        tv = metric(teacher, split)
+        xs_all.append(tv)
+        ax.scatter([tv], [ys[-1]], s=40, marker="D", color=TEACHER, edgecolor=SURFACE, linewidth=1.2, zorder=3)
+        ax.annotate(f"{tv:.3f}", (tv, ys[-1]), xytext=(6, 0), textcoords="offset points", va="center",
+                    fontsize=8.5, color=INK2)
+        stats["teacher"][split] = {"acc": tv, "n": metric(teacher, split, "n")}
+        if split in KEV_BAR:
+            ax.axvline(KEV_BAR[split], color=AXIS, lw=1, zorder=1)
+            ax.text(KEV_BAR[split], -0.95, f"Kev-0.6B\n{KEV_BAR[split]:.3f}", ha="center", va="center",
+                    fontsize=8, color=MUTED, bbox=dict(facecolor=SURFACE, edgecolor="none", pad=1.5))
+        lo, hi = min(xs_all), max(xs_all)
+        ax.set_xlim(lo - 0.02, hi + 0.055)
+        ax.xaxis.set_major_locator(MultipleLocator(0.05))
+        ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.2f}"))
+        dot_axis(ax)
+    axes[0].set_yticks(ys)
+    axes[0].set_yticklabels(labels, fontsize=9)
+    for tl in axes[0].get_yticklabels():
+        tl.set_color(INK)
+    axes[0].set_ylim(-1.55, n - 0.5)
+    axes[1].set_xlabel("Test accuracy. Dots are seeds; the number is their mean.")
+    save_with_left_title(fig, axes[0], "accuracy", "Test accuracy",
+                         "Every finished full-data seed of each recipe; the grey line is Kev-0.6B, a LoRA adapter on the same base and data")
+    STATS["accuracy"] = stats
+
+
+def save_with_left_title(fig, ax0, name, title, subtitle):
+    """Set the title and subtitle above everything drawn, flush with the leftmost label, then save."""
+    fig.canvas.draw()
+    r = fig.canvas.get_renderer()
+    left = min(ax.get_tightbbox(r).x0 for ax in fig.axes)
+    top = max(ax.get_tightbbox(r).y1 for ax in fig.axes)
+    pt = fig.dpi / 72
+    inv = fig.transFigure.inverted()
+    x0, y_sub = inv.transform((left, top + 8 * pt))
+    _, y_title = inv.transform((left, top + 8 * pt + 17 * pt))
+    fig.text(x0, y_title, title, ha="left", va="bottom", fontsize=12.5, fontweight="bold")
+    fig.text(x0, y_sub, subtitle, ha="left", va="bottom", fontsize=9.5, color=INK2)
+    save(fig, name)
+
+
+# ----------------------------------------------------------------------------- calibration
+def calibration():
+    split = "transfer-v4/test"
+    pairs = [("adapter", "tino-adapter: gold labels"), ("distil", "tino-distil: half gold, half teacher")]
+    fig, ax = plt.subplots(figsize=(WIDTH_IN * 0.72, 4.6))
+    ax.plot([0, 1], [0, 1], color=INK2, lw=0.9, zorder=1)
+    edges = np.linspace(0, 1, 11)
+    min_bin = 25
+    stats = {"split": split, "probabilities": "raw softmax over the options, no temperature",
+             "binning": f"10 equal-width bins of the chosen option's confidence; bins with fewer than {min_bin} "
+                        "questions (pooled over seeds) are not drawn", "models": {}}
+    for k, label in pairs:
+        conf, cor = [], []
+        for r in SEEDS[k]:
+            rows = preds(r, split)
+            assert rows is not None, r["id"]
+            for c_, cf in chosen(rows):
+                cor.append(c_)
+                conf.append(cf)
+        conf, cor = np.array(conf), np.array(cor)
+        xs, ys, ns = [], [], []
+        for lo, hi in zip(edges[:-1], edges[1:]):
+            m = (conf > lo) & (conf <= hi)
+            if m.sum() >= min_bin:
+                xs.append(conf[m].mean())
+                ys.append(cor[m].mean())
+                ns.append(int(m.sum()))
+        color = RECIPES[k][3]
+        ax.plot(xs, ys, color=color, lw=2, marker="o", ms=6.5, mec=SURFACE, mew=1.5, solid_joinstyle="round",
+                zorder=3)
+        ece_seeds = [metric(r, split, "ece_raw") for r in SEEDS[k]]
+        temps = [r["temperature"] for r in SEEDS[k]]
+        ece = float(np.mean(ece_seeds))
+        stats["models"][RECIPES[k][0]] = {
+            "label": label, "runs": ids(SEEDS[k]), "questions_pooled": int(len(conf)),
+            "ece_raw_mean": rnd(ece), "ece_raw_per_seed": ece_seeds,
+            "fitted_temperature_per_seed": temps, "fitted_temperature_mean": rnd(np.mean(temps), 2),
+            "accuracy_pooled": rnd(cor.mean()), "mean_confidence_pooled": rnd(conf.mean()),
+            "bins": [{"confidence": rnd(a_), "accuracy": rnd(b_), "n": c_} for a_, b_, c_ in zip(xs, ys, ns)],
+        }
+        stats["models"][RECIPES[k][0]]["_label_xy"] = (xs, ys, ece, label, color)
+    # Direct labels, placed in empty corners with a thin leader to the curve.
+    xs, ys, ece, label, color = stats["models"]["tino-distil"].pop("_label_xy")
+    ax.annotate(f"{label}\nraw ECE {ece:.3f}", (xs[1], ys[1]), xytext=(0.22, 0.68), textcoords="data",
+                ha="left", va="bottom", fontsize=9, color=INK,
+                arrowprops=dict(arrowstyle="-", color=color, lw=1, shrinkA=2, shrinkB=5))
+    xs, ys, ece, label, color = stats["models"]["tino-adapter"].pop("_label_xy")
+    ax.annotate(f"{label}\nraw ECE {ece:.3f}", (xs[-3], ys[-3]), xytext=(0.6, 0.43), textcoords="data",
+                ha="left", va="top", fontsize=9, color=INK,
+                arrowprops=dict(arrowstyle="-", color=color, lw=1, shrinkA=2, shrinkB=5))
+    ax.text(0.98, 0.215, "diagonal: perfectly calibrated\nbelow it: over-confident", ha="right", va="bottom",
+            fontsize=8.5, color=MUTED)
+    ax.set_xlim(0.2, 1.0)
+    ax.set_ylim(0.2, 1.0)
+    ax.set_aspect("equal")
+    ax.xaxis.set_major_locator(MultipleLocator(0.2))
+    ax.yaxis.set_major_locator(MultipleLocator(0.2))
+    ax.grid()
+    ax.set_axisbelow(True)
+    ax.set_xlabel("Confidence in the chosen option (raw, no temperature)")
+    ax.set_ylabel("Share answered correctly")
+    nseed = len(SEEDS["adapter"])
+    save_with_left_title(fig, ax, "calibration", "Distillation gives calibrated probabilities",
+                         f"New sources (transfer-v4 test), {nseed} seeds pooled per model")
+    STATS["calibration"] = stats
+
+
+# ----------------------------------------------------------------------------- speed
+def speed():
+    split = "decision-v7/test"
+    teacher = teacher_run()
+    think = THINK["models"]["qwen3-4b-instruct"]
+    pts = {}
+    for k in ("adapter", "adapter_17", "gen", "gen_17"):
+        runs = SEEDS[k]
+        pts[k] = {"acc": float(np.mean([metric(r, split) for r in runs])),
+                  "sec": float(np.mean([metric(r, split, "ms") for r in runs])) / 1000,
+                  "per_seed": [{"run": r["id"], "seed": r["seed"], "acc": metric(r, split),
+                                "sec": metric(r, split, "ms") / 1000} for r in runs],
+                  "runs": ids(runs)}
+    stable = [s for s in pts["gen_17"]["per_seed"] if s["seed"] == 0][0]
+    diverged = [s for s in pts["gen_17"]["per_seed"] if s["seed"] != 0]
+    t_acc, t_sec = metric(teacher, split), think["sec_per_question"]
+
+    fig, ax = plt.subplots(figsize=(WIDTH_IN, 4.3))
+    style = {"adapter": (C["adapter"], "o", 90), "adapter_17": (C["adapter_17"], "o", 150),
+             "gen": (C["gen"], "s", 80), "gen_17": (C["gen"], "s", 130)}
+    label = {"adapter": "decision · 0.6B", "adapter_17": "decision · 1.7B",
+             "gen": "generative · 0.6B", "gen_17": "generative · 1.7B, 2 seeds"}
+    # Pair each size: writing the answer -> deciding.
+    for g, dkey in (("gen", "adapter"), ("gen_17", "adapter_17")):
+        ax.annotate("", xy=(pts[dkey]["sec"], pts[dkey]["acc"]), xytext=(pts[g]["sec"], pts[g]["acc"]),
+                    arrowprops=dict(arrowstyle="-|>", color=AXIS, lw=1.2, shrinkA=9, shrinkB=10,
+                                    mutation_scale=11), zorder=1)
+    for k, (color, mk, s) in style.items():
+        ax.scatter([pts[k]["sec"]], [pts[k]["acc"]], s=s, marker=mk, color=color, edgecolor=SURFACE,
+                   linewidth=1.8, zorder=4)
+    ax.plot([stable["sec"], pts["gen_17"]["sec"]], [stable["acc"], pts["gen_17"]["acc"]], color=C["gen"], lw=1,
+            alpha=0.5, zorder=2)
+    ax.scatter([stable["sec"]], [stable["acc"]], s=110, marker="s", facecolor=SURFACE, edgecolor=C["gen"],
+               linewidth=1.6, zorder=4)
+    ax.scatter([t_sec], [t_acc], s=70, marker="D", color=TEACHER, edgecolor=SURFACE, linewidth=1.5, zorder=4)
+
+    def lab(x, y, s, dx, dy, ha="left", va="center"):
+        ax.annotate(s, (x, y), xytext=(dx, dy), textcoords="offset points", ha=ha, va=va, fontsize=9, color=INK)
+
+    lab(pts["adapter"]["sec"], pts["adapter"]["acc"],
+        f"decision · 0.6B\n{pts['adapter']['acc']:.3f}, {pts['adapter']['sec']:.2f} s", 0, -14, "center", "top")
+    lab(pts["adapter_17"]["sec"], pts["adapter_17"]["acc"],
+        f"decision · 1.7B   {pts['adapter_17']['acc']:.3f}, {pts['adapter_17']['sec']:.2f} s", -12, 0, "right")
+    lab(pts["gen"]["sec"], pts["gen"]["acc"],
+        f"generative · 0.6B\n{pts['gen']['acc']:.3f}, {pts['gen']['sec']:.2f} s", -10, -3, "right", "top")
+    lab(pts["gen_17"]["sec"], pts["gen_17"]["acc"],
+        f"generative · 1.7B, mean of 2 seeds\n{pts['gen_17']['acc']:.3f}, {pts['gen_17']['sec']:.2f} s", 12, 0, "left")
+    lab(stable["sec"], stable["acc"],
+        f"seed 0 alone {stable['acc']:.3f}\n(seed 1 diverged in training)", 12, 0, "left")
+    lab(t_sec, t_acc, f"Qwen3-4B teacher, zero-shot\n{t_acc:.3f}, {t_sec:.2f} s", 0, -10, "center", "top")
+    r06 = pts["gen"]["sec"] / pts["adapter"]["sec"]
+    r17 = pts["gen_17"]["sec"] / pts["adapter_17"]["sec"]
+    for g, dkey, r in (("gen", "adapter", r06), ("gen_17", "adapter_17", r17)):
+        mx = float(np.sqrt(pts[g]["sec"] * pts[dkey]["sec"]))
+        my = (pts[g]["acc"] + pts[dkey]["acc"]) / 2
+        lead = 100 * (pts[dkey]["acc"] - pts[g]["acc"])
+        ax.annotate(f"{r:.1f}× faster\n+{lead:.1f} pts", (mx, my), xytext=(6, 6), textcoords="offset points",
+                    ha="left", va="bottom", fontsize=8.5, color=INK2)
+    ax.set_xscale("log")
+    ax.set_xlim(0.045, 1.6)
+    ax.set_xticks([0.05, 0.1, 0.2, 0.5, 1])
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g} s"))
+    ax.xaxis.set_minor_locator(NullLocator())
+    ax.set_ylim(0.75, 0.855)
+    ax.yaxis.set_major_locator(MultipleLocator(0.02))
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.2f}"))
+    ax.grid()
+    ax.set_axisbelow(True)
+    ax.spines["left"].set_visible(False)
+    ax.tick_params(axis="y", length=0)
+    ax.set_xlabel("Seconds per question on the M4 (log scale)")
+    ax.set_ylabel("Test accuracy, trained sources")
+    save_with_left_title(fig, ax, "speed", "Deciding in one pass beats writing the answer",
+                         "Trained sources (decision-v7 test), seeds averaged. Arrows join the same base size: "
+                         "writing the answer → deciding")
+    STATS["speed"] = {
+        "split": split,
+        "points": {label[k]: {"acc": rnd(v["acc"]), "sec_per_question": rnd(v["sec"]), "per_seed": v["per_seed"],
+                              "runs": v["runs"]} for k, v in pts.items()},
+        "generative_1.7b_stable_seed": {"acc": stable["acc"], "sec_per_question": stable["sec"], "run": stable["run"]},
+        "generative_1.7b_diverged_seeds": diverged,
+        "teacher": {"acc": t_acc, "acc_run": teacher["id"], "acc_n": metric(teacher, split, "n"),
+                    "sec_per_question": rnd(t_sec), "sec_run": THINK_ID,
+                    "sec_note": "measured on the 200-question development subset of the zero-shot evaluation "
+                                "(direct answering); the labelling run records no per-question time"},
+        "speedup_writing_to_deciding": {"0.6B": rnd(r06, 2), "1.7B": rnd(r17, 2)},
+        "lead_points_deciding_over_writing": {"0.6B": rnd(100 * (pts["adapter"]["acc"] - pts["gen"]["acc"]), 2),
+                                              "1.7B": rnd(100 * (pts["adapter_17"]["acc"] - pts["gen_17"]["acc"]), 2),
+                                              "1.7B_vs_stable_seed": rnd(100 * (pts["adapter_17"]["acc"]
+                                                                                - stable["acc"]), 2)},
+        "generative_accuracy": "the written answer, parsed back to an option; an answer naming no option is wrong",
+        "runs": sorted({i for v in pts.values() for i in v["runs"]} | {teacher["id"], THINK_ID}),
+    }
+
+
+# ----------------------------------------------------------------------------- PNG copies of hand-written SVGs
+RENDER_JS = """
+const { chromium } = require('playwright');
+(async () => {
+  const jobs = JSON.parse(process.argv[2]);
+  const b = await chromium.launch();
+  for (const [inp, out, w, h] of jobs) {
+    const p = await b.newPage({ deviceScaleFactor: 2, viewport: { width: w, height: h } });
+    await p.goto('file://' + inp);
+    await (await p.$('svg')).screenshot({ path: out });
+    await p.close();
+  }
+  await b.close();
+})().catch(e => { console.error(e.message); process.exit(1); });
+"""
+
+
+def render_hand_svgs(names):
+    node = shutil.which("node")
+    if node is None:
+        print("node not found: PNG copies of", ", ".join(names), "not refreshed", file=sys.stderr)
+        return
+    jobs = []
+    for n in names:
+        svg = (OUT / f"{n}.svg").read_text()
+        w, h = (int(float(v)) for v in re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', svg).groups())
+        jobs.append([str(OUT / f"{n}.svg"), str(OUT / f"{n}.png"), w, h])
+    with tempfile.TemporaryDirectory() as tmp:
+        js = Path(tmp) / "render.js"
+        js.write_text(RENDER_JS)
+        res = subprocess.run([node, str(js), json.dumps(jobs)], capture_output=True, text=True)
+    if res.returncode != 0:
+        print("could not render PNG copies with Playwright:", res.stderr.strip(), file=sys.stderr)
+    else:
+        print("rendered PNG copies of", ", ".join(names))
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    banner("en")
+    banner("zh")
+    how_it_works()
+    training()
+    cost()
+    accuracy()
+    calibration()
+    speed()
+    render_hand_svgs(["banner", "banner-zh", "how-it-works"])
+    STATS["_about"] = {"generated_by": "scripts/readme_figures.py", "from": "docs/results.json and runs/",
+                       "results_generated": RESULTS["summary"].get("generated")}
+    (OUT / "stats.json").write_text(json.dumps(STATS, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print("wrote stats.json")
+
+
+if __name__ == "__main__":
+    main()

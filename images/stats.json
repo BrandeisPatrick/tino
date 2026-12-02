@@ -1,0 +1,772 @@
+{
+ "banner": {
+  "source": "released tino-adapter, seed 0",
+  "training_time_hours": 3.2,
+  "training_time_minutes": 193,
+  "peak_training_memory_gb": 4.0,
+  "adapter_file_mb": 43,
+  "ms_per_decision": 52,
+  "ms_per_decision_split": "transfer-v4/test",
+  "chip": "Apple M4",
+  "machine_memory_gb": 16,
+  "probability_motif": {
+   "status": "measured: a real model output, not illustrative",
+   "state": "Customer message: I was charged twice for the same order. Please reverse one of the charges today.",
+   "question": "What is this message about?",
+   "question_type": "choice",
+   "options_in_order": [
+    "billing",
+    "shipping",
+    "account",
+    "technical"
+   ],
+   "option_probabilities": {
+    "billing": 0.6871,
+    "shipping": 0.0601,
+    "account": 0.0491,
+    "technical": 0.2036
+   },
+   "shown_as": {
+    "billing": "0.69",
+    "shipping": "0.06",
+    "account": "0.05",
+    "technical": "0.20"
+   },
+   "model": "BrandeisPatrick/tino-distil",
+   "hub_revision": "59598ad8",
+   "calibrated": true,
+   "how": "Decider.load(\"BrandeisPatrick/tino-distil\", revision=\"59598ad8\"), calibrated output",
+   "run_on": "2026-12-02, MLX 0.32.3, Linux CPU",
+   "provenance_note": "constants typed into scripts/readme_figures.py from that one inference run (reproducible with the README quick-start snippet); every other number in images/stats.json is read by the script from the run records"
+  },
+  "runs": [
+   "20261023-085627-tino-adapter"
+  ]
+ },
+ "how-it-works": {
+  "example_output": {
+   "status": "measured: a real model output, not illustrative",
+   "state": "Customer message: I was charged twice for the same order. Please reverse one of the charges today.",
+   "question": "What is this message about?",
+   "question_type": "choice",
+   "options_in_order": [
+    "billing",
+    "shipping",
+    "account",
+    "technical"
+   ],
+   "option_probabilities": {
+    "billing": 0.6871,
+    "shipping": 0.0601,
+    "account": 0.0491,
+    "technical": 0.2036
+   },
+   "shown_as": {
+    "billing": "0.69",
+    "shipping": "0.06",
+    "account": "0.05",
+    "technical": "0.20"
+   },
+   "model": "BrandeisPatrick/tino-distil",
+   "hub_revision": "59598ad8",
+   "calibrated": true,
+   "how": "Decider.load(\"BrandeisPatrick/tino-distil\", revision=\"59598ad8\"), calibrated output",
+   "run_on": "2026-12-02, MLX 0.32.3, Linux CPU",
+   "provenance_note": "constants typed into scripts/readme_figures.py from that one inference run (reproducible with the README quick-start snippet); every other number in images/stats.json is read by the script from the run records"
+  },
+  "note": "the boxes and arrows are a schematic; the request and its probabilities are a real output",
+  "runs": []
+ },
+ "training": {
+  "run": "20261023-085627-tino-adapter",
+  "train_minutes": 193,
+  "steps": 2881,
+  "log_every_steps": 20,
+  "loss_first_logged": 1.6404,
+  "loss_last_full_window": 0.2485,
+  "loss_smoothed_last": 0.3456,
+  "smoothing_window_lines": 5,
+  "loss_lines_left_out": [
+   {
+    "step": 2881,
+    "loss": 5.1561,
+    "why": "covers a single leftover step, not a full logging window"
+   }
+  ],
+  "dev_accuracy_first": {
+   "step": 360,
+   "acc": 0.6928
+  },
+  "dev_accuracy_selected": {
+   "step": 2881,
+   "acc": 0.7875,
+   "minutes": 189.5
+  },
+  "dev_checks": 9,
+  "mlx_peak_gb": 4.04,
+  "min_free_pct": 58,
+  "guard_pause_free_pct": 25,
+  "guard_abort_free_pct": 12,
+  "machine_memory_gb": 16,
+  "note": "free memory is resources.jsonl free_pct, the measure the guard acts on; x positions of evals and resource samples come from the elapsed minutes of the same step in train_log.jsonl",
+  "runs": [
+   "20261023-085627-tino-adapter"
+  ]
+ },
+ "cost": {
+  "averaged_over": "every finished full-data seed of each recipe; smoke runs, 4k/1k ablations, collapsed, stopped and aborted runs excluded",
+  "recipes": {
+   "Adapter · 0.6B": {
+    "run_name_base": "tino-adapter",
+    "runs": [
+     "20261023-085627-tino-adapter",
+     "20261024-110527-tino-adapter-s1",
+     "20261030-031703-tino-adapter-s2"
+    ],
+    "train_minutes": {
+     "mean": 192.667,
+     "shown": 3.21,
+     "per_seed": [
+      193,
+      195,
+      190
+     ],
+     "runs": [
+      "20261023-085627-tino-adapter",
+      "20261024-110527-tino-adapter-s1",
+      "20261030-031703-tino-adapter-s2"
+     ]
+    },
+    "peak_gb": {
+     "mean": 4.053,
+     "shown": 4.05,
+     "per_seed": [
+      4.04,
+      4.06,
+      4.06
+     ],
+     "runs": [
+      "20261023-085627-tino-adapter",
+      "20261024-110527-tino-adapter-s1",
+      "20261030-031703-tino-adapter-s2"
+     ]
+    },
+    "weights_mb": {
+     "mean": 43.0,
+     "shown": 43.0,
+     "per_seed": [
+      43
+     ],
+     "runs": [
+      "20261023-085627-tino-adapter"
+     ]
+    }
+   },
+   "Full fine-tune · 0.6B": {
+    "run_name_base": "tino-finetuned",
+    "runs": [
+     "20261022-225150-tino-finetuned",
+     "20261024-142648-tino-finetuned-s1",
+     "20261030-063558-tino-finetuned-s2"
+    ],
+    "train_minutes": {
+     "mean": 182.333,
+     "shown": 3.04,
+     "per_seed": [
+      183,
+      183,
+      181
+     ],
+     "runs": [
+      "20261022-225150-tino-finetuned",
+      "20261024-142648-tino-finetuned-s1",
+      "20261030-063558-tino-finetuned-s2"
+     ]
+    },
+    "peak_gb": {
+     "mean": 6.903,
+     "shown": 6.9,
+     "per_seed": [
+      7.69,
+      6.51,
+      6.51
+     ],
+     "runs": [
+      "20261022-225150-tino-finetuned",
+      "20261024-142648-tino-finetuned-s1",
+      "20261030-063558-tino-finetuned-s2"
+     ]
+    },
+    "weights_mb": {
+     "mean": 2075.0,
+     "shown": 2075.0,
+     "per_seed": [
+      2075
+     ],
+     "runs": [
+      "20261022-225150-tino-finetuned"
+     ]
+    }
+   },
+   "Distilled adapter · 0.6B": {
+    "run_name_base": "tino-distil",
+    "runs": [
+     "20261023-153602-tino-distil",
+     "20261025-014322-tino-distil-s1",
+     "20261029-232613-tino-distil-s2"
+    ],
+    "train_minutes": {
+     "mean": 198.0,
+     "shown": 3.3,
+     "per_seed": [
+      191,
+      195,
+      208
+     ],
+     "runs": [
+      "20261023-153602-tino-distil",
+      "20261025-014322-tino-distil-s1",
+      "20261029-232613-tino-distil-s2"
+     ]
+    },
+    "peak_gb": {
+     "mean": 4.037,
+     "shown": 4.04,
+     "per_seed": [
+      4.02,
+      4.06,
+      4.03
+     ],
+     "runs": [
+      "20261023-153602-tino-distil",
+      "20261025-014322-tino-distil-s1",
+      "20261029-232613-tino-distil-s2"
+     ]
+    },
+    "weights_mb": {
+     "mean": 43.0,
+     "shown": 43.0,
+     "per_seed": [
+      43
+     ],
+     "runs": [
+      "20261023-153602-tino-distil"
+     ]
+    }
+   },
+   "Adapter · 1.7B": {
+    "run_name_base": "tino-adapter-1.7b",
+    "runs": [
+     "20261102-235454-tino-adapter-1.7b",
+     "20261103-060255-tino-adapter-1.7b-s1",
+     "20261103-121132-tino-adapter-1.7b-s2"
+    ],
+    "train_minutes": {
+     "mean": 352.667,
+     "shown": 5.88,
+     "per_seed": [
+      352,
+      352,
+      354
+     ],
+     "runs": [
+      "20261102-235454-tino-adapter-1.7b",
+      "20261103-060255-tino-adapter-1.7b-s1",
+      "20261103-121132-tino-adapter-1.7b-s2"
+     ]
+    },
+    "peak_gb": {
+     "mean": 4.903,
+     "shown": 4.9,
+     "per_seed": [
+      4.91,
+      4.9,
+      4.9
+     ],
+     "runs": [
+      "20261102-235454-tino-adapter-1.7b",
+      "20261103-060255-tino-adapter-1.7b-s1",
+      "20261103-121132-tino-adapter-1.7b-s2"
+     ]
+    },
+    "weights_mb": null
+   }
+  },
+  "missing": [
+   {
+    "recipe": "Adapter · 1.7B",
+    "field": "weights_mb",
+    "why": "no seed of this recipe was published, so no file size is recorded"
+   }
+  ]
+ },
+ "accuracy": {
+  "rows": {
+   "tino-finetuned · 0.6B": {
+    "runs": [
+     "20261022-225150-tino-finetuned",
+     "20261024-142648-tino-finetuned-s1",
+     "20261030-063558-tino-finetuned-s2"
+    ],
+    "decision-v7/test": {
+     "mean": 0.8157,
+     "per_seed": [
+      0.8104,
+      0.8208,
+      0.816
+     ]
+    },
+    "transfer-v4/test": {
+     "mean": 0.6117,
+     "per_seed": [
+      0.6178,
+      0.6073,
+      0.6099
+     ]
+    },
+    "transfer-v9/test": {
+     "mean": 0.534,
+     "per_seed": [
+      0.5443,
+      0.5332,
+      0.5245
+     ]
+    }
+   },
+   "tino-adapter · 0.6B": {
+    "runs": [
+     "20261023-085627-tino-adapter",
+     "20261024-110527-tino-adapter-s1",
+     "20261030-031703-tino-adapter-s2"
+    ],
+    "decision-v7/test": {
+     "mean": 0.8107,
+     "per_seed": [
+      0.8104,
+      0.8181,
+      0.8035
+     ]
+    },
+    "transfer-v4/test": {
+     "mean": 0.6366,
+     "per_seed": [
+      0.6126,
+      0.6505,
+      0.6466
+     ]
+    },
+    "transfer-v9/test": {
+     "mean": 0.5567,
+     "per_seed": [
+      0.5483,
+      0.568,
+      0.5538
+     ]
+    }
+   },
+   "tino-distil · 0.6B": {
+    "runs": [
+     "20261023-153602-tino-distil",
+     "20261025-014322-tino-distil-s1",
+     "20261029-232613-tino-distil-s2"
+    ],
+    "decision-v7/test": {
+     "mean": 0.8097,
+     "per_seed": [
+      0.8083,
+      0.8201,
+      0.8007
+     ]
+    },
+    "transfer-v4/test": {
+     "mean": 0.6239,
+     "per_seed": [
+      0.6361,
+      0.6257,
+      0.6099
+     ]
+    },
+    "transfer-v9/test": {
+     "mean": 0.5488,
+     "per_seed": [
+      0.5546,
+      0.5483,
+      0.5435
+     ]
+    }
+   },
+   "tino-distil-a1 · 0.6B": {
+    "runs": [
+     "20261024-222253-tino-distil-a1",
+     "20261025-083634-tino-distil-a1-s1",
+     "20261030-094408-tino-distil-a1-s2"
+    ],
+    "decision-v7/test": {
+     "mean": 0.7597,
+     "per_seed": [
+      0.75,
+      0.766,
+      0.7632
+     ]
+    },
+    "transfer-v4/test": {
+     "mean": 0.6396,
+     "per_seed": [
+      0.6715,
+      0.6257,
+      0.6217
+     ]
+    },
+    "transfer-v9/test": {
+     "mean": 0.5525,
+     "per_seed": [
+      0.5767,
+      0.5427,
+      0.538
+     ]
+    }
+   },
+   "adapter · 1.7B": {
+    "runs": [
+     "20261102-235454-tino-adapter-1.7b",
+     "20261103-060255-tino-adapter-1.7b-s1",
+     "20261103-121132-tino-adapter-1.7b-s2"
+    ],
+    "decision-v7/test": {
+     "mean": 0.8412,
+     "per_seed": [
+      0.8451,
+      0.8361,
+      0.8424
+     ]
+    },
+    "transfer-v4/test": {
+     "mean": 0.6706,
+     "per_seed": [
+      0.6545,
+      0.6688,
+      0.6885
+     ]
+    },
+    "transfer-v9/test": {
+     "mean": 0.5936,
+     "per_seed": [
+      0.5799,
+      0.5918,
+      0.6092
+     ]
+    }
+   }
+  },
+  "teacher": {
+   "run": "20261023-140510-teacher-qwen3-4b",
+   "decision-v7/test": {
+    "acc": 0.7749,
+    "n": 1324
+   },
+   "transfer-v4/test": {
+    "acc": 0.7448,
+    "n": 764
+   },
+   "transfer-v9/test": {
+    "acc": 0.6717,
+    "n": 1264
+   }
+  },
+  "kev_0.6b_reference": {
+   "decision-v7/test": 0.808,
+   "transfer-v4/test": 0.642
+  },
+  "kev_source": "Kev-0.6B model card (reference line, as in paper/figures/fig2-accuracy)",
+  "seeds": "every finished full-data seed of each recipe"
+ },
+ "calibration": {
+  "split": "transfer-v4/test",
+  "probabilities": "raw softmax over the options, no temperature",
+  "binning": "10 equal-width bins of the chosen option's confidence; bins with fewer than 25 questions (pooled over seeds) are not drawn",
+  "models": {
+   "tino-adapter": {
+    "label": "tino-adapter: gold labels",
+    "runs": [
+     "20261023-085627-tino-adapter",
+     "20261024-110527-tino-adapter-s1",
+     "20261030-031703-tino-adapter-s2"
+    ],
+    "questions_pooled": 2292,
+    "ece_raw_mean": 0.1282,
+    "ece_raw_per_seed": [
+     0.1516,
+     0.111,
+     0.1219
+    ],
+    "fitted_temperature_per_seed": [
+     2.009,
+     1.959,
+     1.882
+    ],
+    "fitted_temperature_mean": 1.95,
+    "accuracy_pooled": 0.6366,
+    "mean_confidence_pooled": 0.76,
+    "bins": [
+     {
+      "confidence": 0.3539,
+      "accuracy": 0.3,
+      "n": 60
+     },
+     {
+      "confidence": 0.4533,
+      "accuracy": 0.33,
+      "n": 100
+     },
+     {
+      "confidence": 0.5494,
+      "accuracy": 0.5056,
+      "n": 447
+     },
+     {
+      "confidence": 0.6493,
+      "accuracy": 0.5727,
+      "n": 330
+     },
+     {
+      "confidence": 0.746,
+      "accuracy": 0.5302,
+      "n": 281
+     },
+     {
+      "confidence": 0.8496,
+      "accuracy": 0.6442,
+      "n": 267
+     },
+     {
+      "confidence": 0.9748,
+      "accuracy": 0.8405,
+      "n": 796
+     }
+    ]
+   },
+   "tino-distil": {
+    "label": "tino-distil: half gold, half teacher",
+    "runs": [
+     "20261023-153602-tino-distil",
+     "20261025-014322-tino-distil-s1",
+     "20261029-232613-tino-distil-s2"
+    ],
+    "questions_pooled": 2292,
+    "ece_raw_mean": 0.0451,
+    "ece_raw_per_seed": [
+     0.0488,
+     0.0402,
+     0.0463
+    ],
+    "fitted_temperature_per_seed": [
+     0.951,
+     0.843,
+     0.818
+    ],
+    "fitted_temperature_mean": 0.87,
+    "accuracy_pooled": 0.6239,
+    "mean_confidence_pooled": 0.6275,
+    "bins": [
+     {
+      "confidence": 0.2658,
+      "accuracy": 0.2706,
+      "n": 85
+     },
+     {
+      "confidence": 0.3513,
+      "accuracy": 0.4145,
+      "n": 234
+     },
+     {
+      "confidence": 0.4456,
+      "accuracy": 0.4779,
+      "n": 226
+     },
+     {
+      "confidence": 0.5458,
+      "accuracy": 0.5346,
+      "n": 578
+     },
+     {
+      "confidence": 0.6452,
+      "accuracy": 0.593,
+      "n": 371
+     },
+     {
+      "confidence": 0.7487,
+      "accuracy": 0.7208,
+      "n": 265
+     },
+     {
+      "confidence": 0.853,
+      "accuracy": 0.8789,
+      "n": 256
+     },
+     {
+      "confidence": 0.9485,
+      "accuracy": 0.9345,
+      "n": 275
+     }
+    ]
+   }
+  }
+ },
+ "speed": {
+  "split": "decision-v7/test",
+  "points": {
+   "decision · 0.6B": {
+    "acc": 0.8107,
+    "sec_per_question": 0.084,
+    "per_seed": [
+     {
+      "run": "20261023-085627-tino-adapter",
+      "seed": 0,
+      "acc": 0.8104,
+      "sec": 0.085
+     },
+     {
+      "run": "20261024-110527-tino-adapter-s1",
+      "seed": 1,
+      "acc": 0.8181,
+      "sec": 0.084
+     },
+     {
+      "run": "20261030-031703-tino-adapter-s2",
+      "seed": 2,
+      "acc": 0.8035,
+      "sec": 0.083
+     }
+    ],
+    "runs": [
+     "20261023-085627-tino-adapter",
+     "20261024-110527-tino-adapter-s1",
+     "20261030-031703-tino-adapter-s2"
+    ]
+   },
+   "decision · 1.7B": {
+    "acc": 0.8412,
+    "sec_per_question": 0.1793,
+    "per_seed": [
+     {
+      "run": "20261102-235454-tino-adapter-1.7b",
+      "seed": 0,
+      "acc": 0.8451,
+      "sec": 0.179
+     },
+     {
+      "run": "20261103-060255-tino-adapter-1.7b-s1",
+      "seed": 1,
+      "acc": 0.8361,
+      "sec": 0.18
+     },
+     {
+      "run": "20261103-121132-tino-adapter-1.7b-s2",
+      "seed": 2,
+      "acc": 0.8424,
+      "sec": 0.179
+     }
+    ],
+    "runs": [
+     "20261102-235454-tino-adapter-1.7b",
+     "20261103-060255-tino-adapter-1.7b-s1",
+     "20261103-121132-tino-adapter-1.7b-s2"
+    ]
+   },
+   "generative · 0.6B": {
+    "acc": 0.791,
+    "sec_per_question": 0.282,
+    "per_seed": [
+     {
+      "run": "20261101-011215-tino-gen",
+      "seed": 0,
+      "acc": 0.791,
+      "sec": 0.277
+     },
+     {
+      "run": "20261101-052416-tino-gen-s1",
+      "seed": 1,
+      "acc": 0.791,
+      "sec": 0.287
+     }
+    ],
+    "runs": [
+     "20261101-011215-tino-gen",
+     "20261101-052416-tino-gen-s1"
+    ]
+   },
+   "generative · 1.7B, 2 seeds": {
+    "acc": 0.7777,
+    "sec_per_question": 0.471,
+    "per_seed": [
+     {
+      "run": "20261104-102646-tino-gen-1.7b",
+      "seed": 0,
+      "acc": 0.8208,
+      "sec": 0.465
+     },
+     {
+      "run": "20261104-190036-tino-gen-1.7b-s1",
+      "seed": 1,
+      "acc": 0.7347,
+      "sec": 0.477
+     }
+    ],
+    "runs": [
+     "20261104-102646-tino-gen-1.7b",
+     "20261104-190036-tino-gen-1.7b-s1"
+    ]
+   }
+  },
+  "generative_1.7b_stable_seed": {
+   "acc": 0.8208,
+   "sec_per_question": 0.465,
+   "run": "20261104-102646-tino-gen-1.7b"
+  },
+  "generative_1.7b_diverged_seeds": [
+   {
+    "run": "20261104-190036-tino-gen-1.7b-s1",
+    "seed": 1,
+    "acc": 0.7347,
+    "sec": 0.477
+   }
+  ],
+  "teacher": {
+   "acc": 0.7749,
+   "acc_run": "20261023-140510-teacher-qwen3-4b",
+   "acc_n": 1324,
+   "sec_per_question": 0.3314,
+   "sec_run": "20261023-185358-think-eval",
+   "sec_note": "measured on the 200-question development subset of the zero-shot evaluation (direct answering); the labelling run records no per-question time"
+  },
+  "speedup_writing_to_deciding": {
+   "0.6B": 3.36,
+   "1.7B": 2.63
+  },
+  "lead_points_deciding_over_writing": {
+   "0.6B": 1.97,
+   "1.7B": 6.35,
+   "1.7B_vs_stable_seed": 2.04
+  },
+  "generative_accuracy": "the written answer, parsed back to an option; an answer naming no option is wrong",
+  "runs": [
+   "20261023-085627-tino-adapter",
+   "20261023-140510-teacher-qwen3-4b",
+   "20261023-185358-think-eval",
+   "20261024-110527-tino-adapter-s1",
+   "20261030-031703-tino-adapter-s2",
+   "20261101-011215-tino-gen",
+   "20261101-052416-tino-gen-s1",
+   "20261102-235454-tino-adapter-1.7b",
+   "20261103-060255-tino-adapter-1.7b-s1",
+   "20261103-121132-tino-adapter-1.7b-s2",
+   "20261104-102646-tino-gen-1.7b",
+   "20261104-190036-tino-gen-1.7b-s1"
+  ]
+ },
+ "_about": {
+  "generated_by": "scripts/readme_figures.py",
+  "from": "docs/results.json and runs/",
+  "results_generated": "2026-11-05"
+ }
+}

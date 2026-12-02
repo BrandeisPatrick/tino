@@ -1,77 +1,331 @@
-# tino
+<div align="center">
 
-Turning small decoder LMs into [Jev](https://openrouter.ai/blog/insights/what-is-jev/)-style decision models: a state plus typed questions in (choice, score, yes/no), calibrated probabilities out, one forward pass, no generated text.
+![tino: train your own decision model on a Mac mini](./images/banner.svg)
 
-The research questions and their answers are in [RESEARCH.md](RESEARCH.md); the nine lessons they add up to are in [LESSONS.md](LESSONS.md).
+</div>
 
-## Repository map
+<div align="center">
+
+[![GitHub Repo stars](https://img.shields.io/github/stars/BrandeisPatrick/tino?style=social)](https://github.com/BrandeisPatrick/tino/stargazers)
+[![GitHub Code License](https://img.shields.io/github/license/BrandeisPatrick/tino)](LICENSE)
+[![GitHub last commit](https://img.shields.io/github/last-commit/BrandeisPatrick/tino)](https://github.com/BrandeisPatrick/tino/commits/main)
+[![GitHub pull request](https://img.shields.io/badge/PRs-welcome-blue)](https://github.com/BrandeisPatrick/tino/pulls)
+[![Models](https://img.shields.io/badge/🤗-tino%20models-blue)](https://huggingface.co/BrandeisPatrick)
+
+</div>
+
+<div align="center">
+  <h3>"Decide, don't generate."</h3>
+</div>
+
+<div align="center">
+
+English | [中文](./README_zh.md)
+
+</div>
+
+* tino trains a **decision model** on one Mac in about **3 hours**, using **4 GB** of memory. The result is a **43 MB** adapter that answers in about **50 ms**. No cloud GPU is needed.
+* A decision model takes a state and typed questions (choice, score, yes/no) and returns a calibrated probability for every option in one forward pass. It writes no text, so there is nothing to parse.
+* The whole pipeline is here: checksummed data loading, LoRA and full fine-tuning, distillation from a larger LLM, calibration, evaluation, and a memory guard that keeps the Mac usable while it trains. The library is about 1,000 lines of [MLX](https://github.com/ml-explore/mlx) code.
+* Five trained models and the teacher labels are public on Hugging Face. All 86 runs behind the numbers are in this repository, including the ones that failed.
+* tino is also a research record: four questions, hypotheses written before the runs, paired significance tests, and nine lessons.
+
+> Note: every number here was measured on an Apple M4 with 16 GB of unified memory, the chip and memory of the base Mac mini. "3 hours" is two epochs of the `tino-adapter` recipe on Qwen3-0.6B.
+
+---
+
+<div align="center">
+
+![How a decision model works](./images/how-it-works.svg)
+
+</div>
+
+---
+
+# 📌 Introduction
+
+Many calls to a large language model are decisions: route this ticket, approve this refund, flag this message. A chat model answers them by writing text that you then parse. A decision model reads the options and returns their probabilities directly, which is faster and gives you a number to set a threshold on.
+
+tino builds one from a small open decoder, [Qwen3-0.6B](https://huggingface.co/Qwen/Qwen3-0.6B-Base), following the design of [Jev](https://openrouter.ai/blog/insights/what-is-jev/) and its open reimplementation [Kev](https://github.com/jaredpalmer/kev). It then asks which way of training works best on a 16 GB Mac.
+
+#### 🎉 This project includes
+
+- The library [`tino/`](tino/): input format, model and pointer head, data loading, metrics, distillation loss, memory guard and an inference API.
+- Three recipes in [`configs/`](configs/): a LoRA adapter, a full fine-tune, and distillation from an LLM teacher.
+- A generative counterpart of the same model that writes its answer ([`scripts/train_gen.py`](scripts/train_gen.py)), for a fair comparison.
+- A job queue and a memory guard built for one 16 GB machine.
+- Every run's config, logs and per-question predictions in [`runs/`](runs/INDEX.md).
+- The write-ups: [RESEARCH.md](RESEARCH.md), [LESSONS.md](LESSONS.md) and the [article draft](paper/article.md).
+
+#### 🎉 Released models
+
+| Model | Recipe | File | Trained sources | New sources |
+|---|---|---|---|---|
+| [`tino-distil`](https://huggingface.co/BrandeisPatrick/tino-distil) ⭐ | LoRA, half gold labels and half Qwen3-4B teacher | 43 MB | 0.808 | 0.636 |
+| [`tino-adapter`](https://huggingface.co/BrandeisPatrick/tino-adapter) | LoRA, gold labels | 43 MB | 0.810 | 0.613 |
+| [`tino-finetuned`](https://huggingface.co/BrandeisPatrick/tino-finetuned) | full fine-tune | 2.1 GB | 0.810 | 0.618 |
+| [`tino-adapter-post`](https://huggingface.co/BrandeisPatrick/tino-adapter-post) | LoRA on post-trained Qwen3-0.6B | 43 MB | 0.810 | 0.615 |
+| [`tino-distil-a1`](https://huggingface.co/BrandeisPatrick/tino-distil-a1) | LoRA, teacher labels only | 43 MB | 0.750 | 0.671 |
+
+Test accuracy of the released weights (seed 0). For reference, Kev-0.6B scores 0.808 and 0.642. ⭐ `tino-distil` is the default pick: its probabilities are calibrated with no temperature fix. Exact Hub revisions are in [docs/MODELS.md](docs/MODELS.md).
+
+# 📌 Quick Start
+
+<details>
+<summary>Hardware and software used (for reference)</summary>
+
+* Apple M4, 16 GB unified memory. Training needs an Apple silicon Mac.
+* macOS 27.0.1
+* Python 3.12, [uv](https://docs.astral.sh/uv/)
+* mlx 0.32.3, mlx-lm 0.32.0
+
+</details>
+
+## Step 0
+
+```bash
+git clone https://github.com/BrandeisPatrick/tino && cd tino
+uv sync
+```
+
+## Ⅰ 🚀 Use a released model
+
+```python
+from tino.api import Decider
+
+d = Decider.load("BrandeisPatrick/tino-distil")
+print(d.decide({
+    "state": "Customer message: I was charged twice for the same order. "
+             "Please reverse one of the charges today.",
+    "questions": {
+        "topic": {"type": "choice", "instructions": "What is this message about?",
+                  "criteria": {"billing": None, "shipping": None, "account": None, "technical": None}},
+        "urgent": {"type": "noul", "instructions": "Does the customer ask for action today?"},
+        "mood": {"type": "score", "instructions": "How satisfied is the customer?",
+                 "criteria": ["very dissatisfied", "dissatisfied", "neutral", "satisfied", "very satisfied"]},
+    },
+}))
+```
+
+Save it as `demo.py` and run `uv run python demo.py`. The first call downloads the base model (1.2 GB) and the adapter (43 MB). The real output, reformatted:
+
+```python
+{'answers': {
+    'topic': {'type': 'choice', 'choice': 'billing', 'confidence': 0.5829,
+              'probabilities': {'billing': 0.6871, 'shipping': 0.0601, 'account': 0.0491, 'technical': 0.2036}},
+    'urgent': {'type': 'noul', 'noul': 0.9503},
+    'mood': {'type': 'score', 'score': 1.1692, 'confidence': 0.4563,
+             'legend': {'0': 'very dissatisfied', '1': 'dissatisfied', '2': 'neutral',
+                        '3': 'satisfied', '4': 'very satisfied'},
+             'probabilities': {'0': 0.2416, '1': 0.4865, '2': 0.1742, '3': 0.0566, '4': 0.0412}}},
+ 'state_truncated': False}
+```
+
+| Question type | You give | You get back |
+|---|---|---|
+| `choice` | named options, each with an optional description | the top option, a probability per option, a confidence |
+| `noul` | a yes/no question | the probability of yes |
+| `score` | an ordered list of levels | the expected level, a probability per level, a confidence |
+
+## Ⅱ 🛠️ Train your own
+
+### 1' Smoke test
+
+```bash
+uv run python scripts/train.py --config configs/tino-adapter.json --smoke
+```
+
+This runs the whole pipeline on 240 questions in about ten minutes. The data and the base model download on first use.
+
+### 2' Train
+
+```bash
+caffeinate -i nice -n 10 uv run python scripts/train.py --config configs/tino-adapter.json --no-sync
+```
+
+| Recipe | Config | Time | Peak memory | File |
+|---|---|---|---|---|
+| LoRA adapter, gold labels | `configs/tino-adapter.json` | 3.2 h | 4.05 GB | 43 MB |
+| Distilled adapter ⭐ | `configs/tino-distil.json` | 3.3 h | 4.04 GB | 43 MB |
+| Full fine-tune | `configs/tino-finetuned.json` | 3.0 h | 6.90 GB | 2.1 GB |
+
+Time and memory are means over three seeds each.
+
+<details>
+<summary>Notes: tracking, overrides, a 1.7B model</summary>
+
+* By default each run commits its record under `runs/` and pushes it at every evaluation. `--no-sync` keeps the record local.
+* Training refuses to start from uncommitted code, so a run can always be traced to a commit. `--allow-dirty` skips the check.
+* Any config key can be overridden: `--set seed=1 epochs=1`.
+* The same recipe on Qwen3-1.7B takes 5.9 hours and 4.90 GB:
+
+```bash
+uv run python scripts/train.py --config configs/tino-adapter.json --no-sync --set name=tino-adapter-1.7b \
+  base_model=Qwen/Qwen3-1.7B-Base base_revision=ea980cb0a6c2ae4b936e82123acc929f1cec04c1 \
+  dtype=bfloat16 eval_token_budget=2048
+```
+
+* For several jobs, put one command per line in `queue/pending.txt` and run `caffeinate -i nice -n 10 bash scripts/queue_run.sh`. One job runs at a time.
+
+</details>
+
+### 3' Use your model
+
+```python
+d = Decider.load("checkpoints/<run-id>/publish")
+```
+
+# 📌 Data
+
+Training and evaluation use [`jaredpalmer/kev-suites`](https://huggingface.co/datasets/jaredpalmer/kev-suites), pinned to one revision. Every file is checked against its manifest checksum on load.
+
+| Suite | What it holds | Questions |
+|---|---|---|
+| `decision-v7` | ten public datasets plus generated policy and rule records ("trained sources") | 15,576 train, 1,468 development, 1,148 calibration, 1,440 test |
+| `transfer-v4` | sources never trained on ("new sources") | 764 development, 764 test |
+| `transfer-v9` | `transfer-v4` plus MMLU-Pro, buried evidence and unknowable records ("hardest") | 1,264 test |
+
+One record is a state and its questions:
+
+```json
+{"state": "Order placed 9 days ago, delivered 2 days later. Returns accepted within 14 days of delivery.",
+ "questions": {"returnable": {"type": "noul", "instructions": "Can this order still be returned?", "label": true}}}
+```
+
+<details>
+<summary>Teacher labels and your own data</summary>
+
+* **Teacher labels.** Distillation reads [`BrandeisPatrick/tino-teacher-labels`](https://huggingface.co/datasets/BrandeisPatrick/tino-teacher-labels): the option log-probabilities of Qwen3-1.7B, 4B and 8B teachers for every question. To label with another teacher, copy `configs/teacher-qwen3-4b.json`, point `labels_repo` at your own dataset, and run `scripts/label_teacher.py`.
+* **Your own data.** The loader in [`tino/data.py`](tino/data.py) reads `kev-suites` only. To train on your own questions, write them as JSONL in the record format above and point `load_records` at your files.
+
+</details>
+
+# 📌 Model
+
+The backbone reads one row per question:
+
+```text
+<STATE> state  <Q> question  (<OPT> option </OPT>) × K  <DECIDE>
+```
+
+A pointer head scores the hidden state at each `</OPT>` against the one at `<DECIDE>`. A softmax over those K scores gives the probabilities, so the model handles any number of options. The delimiters reuse rarely used Qwen special tokens, so no embedding rows are added. A temperature fitted on a calibration split corrects over-confidence.
+
+| | tino 0.6B | tino 1.7B |
+|---|---|---|
+| Base | `Qwen/Qwen3-0.6B-Base` | `Qwen/Qwen3-1.7B-Base` |
+| Layers, hidden size | 28, 1,024 | 28, 2,048 |
+| Trained weights, LoRA rank 16 plus head | 10.6M | 18.5M |
+| Trained weights, full fine-tune | 441M | not run |
+| Pointer head width | 256 | 256 |
+
+# 📌 Experiments
+
+## Ⅰ Training cost
+
+![Training cost of each recipe](./images/cost.svg)
+
+Every recipe fits in 16 GB with room to spare. The adapter needs 4 GB, so the Mac stays usable while it trains.
+
+## Ⅱ One training run
+
+![Loss, development accuracy and free memory during one run](./images/training.svg)
+
+Two epochs take 2,881 steps. Free memory never fell under 58%, far above the guard's limits.
+
+<details>
+<summary>Recipe details</summary>
+
+| | |
+|---|---|
+| Adapter | LoRA rank 16, scale 2.0, dropout 0.05, on all seven attention and MLP projections of every layer |
+| Optimizer | AdamW, peak learning rate 1e-4 (LoRA) and 2e-4 (head), 5% warmup, cosine decay to 10% |
+| Batches | grouped by length, at most 2,048 padded tokens per step |
+| Selection | best development accuracy, checked four times per epoch |
+| Distillation | loss = α · KL(teacher ‖ student) + (1 − α) · cross-entropy on gold labels, α = 0.5 |
+| Full fine-tune | every transformer layer with Adafactor, embeddings frozen |
+
+</details>
+
+# 📌 Evaluation
+
+## Ⅰ Accuracy
+
+![Test accuracy of every recipe, one dot per seed](./images/accuracy.svg)
+
+* On trained sources, the full fine-tune, the adapter and the half-teacher adapter all land at about 0.81.
+* On new sources the same recipe moves by up to 5 points between seeds, more than any gap between recipes.
+* Size is what moves accuracy: the 1.7B adapter gains 3 to 4 points on every test set.
+
+## Ⅱ Calibration
+
+<div align="center">
+<img src="./images/calibration.svg" alt="Reliability diagram: distilled model against gold-label adapter" width="460">
+</div>
+
+A model trained on gold labels alone is over-confident. Training half on a teacher's probabilities fixes that at the same in-domain accuracy: raw calibration error on new sources falls from 0.128 to 0.045.
+
+## Ⅲ Deciding against writing
+
+![Accuracy against seconds per question for decision and generative models](./images/speed.svg)
+
+The same backbone, data and adapter were also trained to write the answer. At 0.6B, deciding in one pass is 2.0 points more accurate and 3.4 times faster. One generative run diverged in training; no decision run did.
+
+## Ⅳ Nine lessons
+
+1. The training method is a wash. Choose on cost.
+2. Seed luck is larger than any method difference.
+3. Out of domain, model size is the ceiling, not the recipe.
+4. Distillation transfers calibration, not knowledge.
+5. The teacher weight is a dial between in-domain and out-of-domain skill.
+6. With little data, LoRA is fragile, and the failure has a fingerprint.
+7. Thinking is the wrong tool for a decision model.
+8. Score questions are everyone's weak spot.
+9. On a 16 GB machine, memory bugs decide feasibility, not hyperparameters.
+
+Each lesson and the table behind it is in [LESSONS.md](LESSONS.md). The research questions and significance tests are in [RESEARCH.md](RESEARCH.md).
+
+# 📌 Others
+
+## 🛡️ Machine safety
+
+[`tino/guard.py`](tino/guard.py) checks memory before every step and caps MLX at 10 GB. It pauses the run under 25% free memory. It stops the run cleanly, keeping the best checkpoint, under 12% free, on 6 GB of swap growth, or after 30 minutes paused.
+
+## 🗂️ Repository map
+
+<details>
+<summary>Where everything lives</summary>
 
 | Path | What it holds |
 |---|---|
-| [RESEARCH.md](RESEARCH.md) | The four research questions, the protocol, every experiment, and the answers with paired significance tests |
-| [LESSONS.md](LESSONS.md) | The nine lessons, each with the table behind it |
-| [docs/PHASE2.md](docs/PHASE2.md) | The Phase 2 plan: gaps a reviewer would raise, pre-registered hypotheses, and every planned run priced in hours |
-| [paper/article.md](paper/article.md) | The research article draft: short text, nine figures rendered from the tracked runs by `scripts/figures.py` |
-| [JOURNAL.md](JOURNAL.md) | What we are doing now and why, the next steps, and one entry per working day from October 30 |
-| [docs/TIMELINE.md](docs/TIMELINE.md) | Day-by-day narrative of the project, plus a generated event log of every run start and commit |
-| [runs/INDEX.md](runs/INDEX.md) | Every run: kind, how it ended, key numbers, where its weights are. One directory per run under `runs/` with config, provenance, logs, evals, final results and per-question predictions |
-| [docs/MODELS.md](docs/MODELS.md) | Registry of the published models and datasets, with Hub revisions and how to load them |
-| [docs/TRACKING.md](docs/TRACKING.md) | How the repository is organized, what each run file means, where everything lives, and how to add an experiment |
-| [docs/ENGINEERING.md](docs/ENGINEERING.md) | What broke, the symptom, the fix, and the commit |
-| [docs/pages/](docs/pages/) | The four published pages (plan, findings, lessons, article) as self-contained HTML |
-| [docs/results.json](docs/results.json) | Every run's parsed config, provenance and metrics, for scripts and pages |
-| `configs/`, `scripts/`, `tino/` | Recipes, the training and evaluation scripts and queues that ran, and the library |
+| [RESEARCH.md](RESEARCH.md) | The research questions, the protocol, every experiment and the answers |
+| [LESSONS.md](LESSONS.md) | The nine lessons, each with its table |
+| [docs/PHASE2.md](docs/PHASE2.md) | The Phase 2 plan and the hypotheses written before the runs |
+| [paper/article.md](paper/article.md) | The article draft and its figures |
+| [JOURNAL.md](JOURNAL.md) | Current state, next steps, one entry per working day |
+| [runs/INDEX.md](runs/INDEX.md) | Every run: kind, how it ended, key numbers, where its weights are |
+| [docs/MODELS.md](docs/MODELS.md) | Published models and datasets with Hub revisions |
+| [docs/TRACKING.md](docs/TRACKING.md) | How the repository is organized and how to add an experiment |
+| [docs/ENGINEERING.md](docs/ENGINEERING.md) | What broke, the symptom, the fix and the commit |
+| [images/](images/) | The figures on this page, rebuilt from the run records by `scripts/readme_figures.py` |
+| `configs/`, `scripts/`, `tino/` | Recipes, training and evaluation scripts, and the library |
 
-`runs/INDEX.md`, `docs/MODELS.md`, `docs/results.json` and the event log in `docs/TIMELINE.md` are generated by `scripts/collect_results.py`; run it after any run finishes and commit the output with the run.
+</details>
 
-Five released models, all on the same 0.6B base family, data, and evaluation:
+## ⚠️ Limits
 
-| Model | Approach | Trained sources | New sources |
-|---|---|---|---|
-| [`tino-finetuned`](https://huggingface.co/BrandeisPatrick/tino-finetuned) | Full fine-tune of every transformer layer plus a pointer head (Adafactor, embeddings frozen) | 0.810 | 0.618 |
-| [`tino-adapter`](https://huggingface.co/BrandeisPatrick/tino-adapter) | Rank-16 LoRA on a frozen base plus a pointer head (Kev's LoRA recipe) | 0.810 | 0.613 |
-| [`tino-adapter-post`](https://huggingface.co/BrandeisPatrick/tino-adapter-post) | Same adapter, starting from post-trained Qwen3-0.6B instead of the base | 0.810 | 0.615 |
-| [`tino-distil`](https://huggingface.co/BrandeisPatrick/tino-distil) | Same adapter, trained half on gold labels and half on an autoregressive Qwen3-4B teacher's option probabilities; calibrated without temperature scaling; the recommended model | 0.808 | 0.636 |
-| [`tino-distil-a1`](https://huggingface.co/BrandeisPatrick/tino-distil-a1) | Same adapter, trained on the Qwen3-4B teacher only, no gold labels (seed 0; seed 1 scored 0.766 / 0.626) | 0.750 | 0.671 |
+* These are 0.6B models. Accuracy on questions unlike the training data is much lower than on trained sources.
+* They do not do arithmetic. Asked whether an order placed 40 days ago was still inside a 14-day return window, `tino-distil` answered yes at 0.87. Held-out deadline rules score 0.25.
+* Score questions reach only about 50% exact-level accuracy.
+* The training data is English.
+* The 1.7B weights are not on the Hub yet.
 
-Test accuracy on `decision-v7` (trained sources) and `transfer-v4` (new sources). For reference, Kev-0.6B scores 0.808 / 0.642 and Jev 0.857 on new-source development data.
+# 📌 Acknowledgments
 
-## Setup
+* [Kev](https://github.com/jaredpalmer/kev) (Apache-2.0): the input layout, delimiter tokens, rendering rules and pointer head, reimplemented here for MLX, and the `kev-suites` data.
+* [Jev](https://openrouter.ai/blog/insights/what-is-jev/) by TypeSafe: the decision-model idea and the answer shapes.
+* [Qwen3](https://github.com/QwenLM/Qwen3), [MLX](https://github.com/ml-explore/mlx) and [mlx-lm](https://github.com/ml-explore/mlx-lm).
+* [MiniMind](https://github.com/jingyaogong/minimind): the layout of this page.
 
-- **Base**: `Qwen/Qwen3-0.6B-Base`, pinned revision in each config.
-- **Data**: [`jaredpalmer/kev-suites`](https://huggingface.co/datasets/jaredpalmer/kev-suites) pinned to one revision; every file is checked against its manifest checksum. Train on `decision-v7` (ten public datasets plus generated policy and rule records), select on its development split, fit temperature on its calibration split.
-- **Evaluation**: `decision-v7` test (trained sources), `transfer-v4` dev and test (sources never trained on), `transfer-v9` test (adds MMLU-Pro, buried evidence, unknowable records). Test splits are read once per released model.
-- **Reference point**: [Kev-0.6B](https://huggingface.co/jaredpalmer/kev-0.6b), a LoRA adapter on the same base and data: 0.808 trained-source and 0.642 new-source accuracy on its locked tests.
-- **Hardware**: Apple M4, 16 GB unified memory, MLX. A resource guard (`tino/guard.py`) caps MLX memory and pauses or stops training when the Mac runs low, so a run never takes the machine down. Full fine-tuning with AdamW peaked at 10.1 GB, so the backbone uses Adafactor, whose optimizer state is a few MB instead of ~3.5 GB.
+# License
 
-## Results
-
-[RESEARCH.md](RESEARCH.md) holds the four research questions, every experiment, and the answers, with paired significance tests and two seeds where it mattered. In short:
-
-- **Recipe (RQ1):** training stability dominates at small data; keep lr ≤ 1e-4 and alpha fixed, and run 2+ seeds. Teacher soft labels mainly improve calibration.
-- **Full fine-tune vs adapter (RQ2):** same accuracy; the adapter is 40x fewer trained weights, a 43 MB file, and 4 GB of training memory.
-- **Base vs thinking Qwen (RQ3):** thinking adds about 3 points as a zero-shot decider (not significant) at 95x the latency; the student's starting point does not matter.
-- **Distillation (RQ4):** an autoregressive Qwen3-4B teacher can be distilled into a 0.6B decision model. Half teacher, half gold matches gold-label accuracy and comes out calibrated; teacher only works without gold labels but costs 5.6 points in domain, and its out-of-domain gain is not significant over two seeds.
-
-All runs, including the ones that failed or were stopped, are listed in [runs/INDEX.md](runs/INDEX.md).
-
-## Tracking
-
-Nothing lives only on the laptop. [docs/TRACKING.md](docs/TRACKING.md) has the full account; the short version:
-
-- Every run directory is committed and pushed at every evaluation, with the git commit it ran from, data revisions and checksums, library versions, logs, and per-question predictions. Training refuses to start from uncommitted code.
-- Weights go to private Hugging Face repos; each run's `checkpoint.json` and [docs/MODELS.md](docs/MODELS.md) record the exact revision. Every published model was re-downloaded and re-scored.
-- Data is pinned to one revision of `kev-suites` with checksums verified on load, and teacher labels to one revision of a private dataset whose manifest records the prompt and temperature.
-- Weights & Biases is used automatically when the machine is logged in.
-
-## Usage
-
-```bash
-uv sync
-uv run python scripts/train.py --config configs/tino-finetuned.json --smoke   # end-to-end check on a tiny subset
-uv run python scripts/train.py --config configs/tino-finetuned.json
-```
-
-## Credits
-
-The input layout, delimiter tokens, rendering rules, and pointer head follow [Kev](https://github.com/jaredpalmer/kev) (Apache-2.0), reimplemented for MLX.
+This repository is licensed under the [Apache-2.0 License](LICENSE).

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'WenQuanYi Zen Hei', Helvetica, Arial, sans-serif" role="img" aria-label="tino: 在 Mac mini 上训练你自己的决策模型">
+<rect width="1200" height="360" fill="#ffffff"/>
+<text x="60" y="122" font-size="96" font-weight="700" fill="#1b1b1b" letter-spacing="-2">tino</text>
+<text x="62" y="168" font-size="30" font-weight="600" fill="#1b1b1b">在 Mac mini 上训练你自己的决策模型</text>
+<text x="62" y="200" font-size="17" fill="#5c5b57">决策模型：输入状态与问题，一次前向计算，输出每个选项的校准概率</text>
+<text x="930" y="57" font-size="15" fill="#5c5b57" text-anchor="end">billing</text>
+<rect x="940" y="44" width="160" height="16" rx="4" fill="#f3f2ee"/>
+<rect x="940" y="44" width="109.9" height="16" rx="4" fill="#2a78d6"/>
+<text x="1110" y="57" font-size="15" fill="#5c5b57">0.69</text>
+<text x="930" y="85" font-size="15" fill="#5c5b57" text-anchor="end">shipping</text>
+<rect x="940" y="72" width="160" height="16" rx="4" fill="#f3f2ee"/>
+<rect x="940" y="72" width="9.6" height="16" rx="4" fill="#2a78d6"/>
+<text x="1110" y="85" font-size="15" fill="#5c5b57">0.06</text>
+<text x="930" y="113" font-size="15" fill="#5c5b57" text-anchor="end">account</text>
+<rect x="940" y="100" width="160" height="16" rx="4" fill="#f3f2ee"/>
+<rect x="940" y="100" width="7.9" height="16" rx="4" fill="#2a78d6"/>
+<text x="1110" y="113" font-size="15" fill="#5c5b57">0.05</text>
+<text x="930" y="141" font-size="15" fill="#5c5b57" text-anchor="end">technical</text>
+<rect x="940" y="128" width="160" height="16" rx="4" fill="#f3f2ee"/>
+<rect x="940" y="128" width="32.6" height="16" rx="4" fill="#2a78d6"/>
+<text x="1110" y="141" font-size="15" fill="#5c5b57">0.20</text>
+<rect x="60" y="228" width="255" height="92" rx="12" fill="#f3f2ee"/>
+<rect x="60" y="246" width="4" height="56" rx="2" fill="#2a78d6"/>
+<text x="84" y="278" fill="#1b1b1b"><tspan font-size="40" font-weight="700">3.2</tspan><tspan font-size="22" font-weight="600" fill="#5c5b57" dx="6">h</tspan></text>
+<text x="84" y="306" font-size="17" fill="#5c5b57">训练时间</text>
+<rect x="335" y="228" width="255" height="92" rx="12" fill="#f3f2ee"/>
+<rect x="335" y="246" width="4" height="56" rx="2" fill="#2a78d6"/>
+<text x="359" y="278" fill="#1b1b1b"><tspan font-size="40" font-weight="700">4.0</tspan><tspan font-size="22" font-weight="600" fill="#5c5b57" dx="6">GB</tspan></text>
+<text x="359" y="306" font-size="17" fill="#5c5b57">训练峰值内存</text>
+<rect x="610" y="228" width="255" height="92" rx="12" fill="#f3f2ee"/>
+<rect x="610" y="246" width="4" height="56" rx="2" fill="#2a78d6"/>
+<text x="634" y="278" fill="#1b1b1b"><tspan font-size="40" font-weight="700">43</tspan><tspan font-size="22" font-weight="600" fill="#5c5b57" dx="6">MB</tspan></text>
+<text x="634" y="306" font-size="17" fill="#5c5b57">适配器大小</text>
+<rect x="885" y="228" width="255" height="92" rx="12" fill="#f3f2ee"/>
+<rect x="885" y="246" width="4" height="56" rx="2" fill="#2a78d6"/>
+<text x="909" y="278" fill="#1b1b1b"><tspan font-size="40" font-weight="700">52</tspan><tspan font-size="22" font-weight="600" fill="#5c5b57" dx="6">ms</tspan></text>
+<text x="909" y="306" font-size="17" fill="#5c5b57">单次决策耗时</text>
+<text x="60" y="350" font-size="15" fill="#8a8882">Apple M4 · 16 GB 统一内存 · MLX</text>
+</svg>

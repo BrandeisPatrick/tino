@@ -2,15 +2,22 @@
 
 What we are doing, why, and what comes next, one entry per working day. **Now** is kept current, and new entries go at the end. Earlier days (October 21–29) are told in [docs/TIMELINE.md](docs/TIMELINE.md). Per-run facts are in [runs/INDEX.md](runs/INDEX.md). Results and their significance tests are in [RESEARCH.md](RESEARCH.md) and [docs/PHASE2.md](docs/PHASE2.md).
 
-## Now (November 5)
+## Now (December 2)
 
 - **Nothing is running.** The Phase 2 queue and the generative arm finished on November 5 at 03:46. Every job exited cleanly, the queue runner has stopped, and `queue/pending.txt` is empty. The queue's own log is archived in [docs/queue/](docs/queue/).
-- **Next, when Patrick asks** (on November 5 he said "not now"):
-  1. The final Phase 2 write-up. It resolves H1–H6 in docs/PHASE2.md, using the never-seen-suite evaluation of 23 models ([run](runs/20261104-064327-suite-eval-phase2)) for H6. It also updates LESSONS.md, the figures (`scripts/figures.py`), the article (`scripts/build_article.py`) and the published pages.
-  2. Optional, for the parameter-efficiency question: a 4B point at the 4,000-question scale, and a third 1.7B generative seed.
-  3. Optional engineering: make `scripts/think_eval.py` resumable. An abort lost 3.6 hours on October 31.
+- **The project is public.** Since December 2 the five released models and the teacher-labels dataset are public on the Hugging Face Hub, at the same revisions as before. The repository carries an Apache-2.0 [LICENSE](LICENSE). The README is rewritten as "train your own decision model on a Mac mini", in English ([README.md](README.md)) and Chinese ([README_zh.md](README_zh.md)), with figures built from the run records by `scripts/readme_figures.py`. Keep the two READMEs in step.
+- **Next, when Patrick asks:**
+  1. The final Phase 2 write-up (on November 5 he said "not now"). It resolves H1–H6 in docs/PHASE2.md, using the never-seen-suite evaluation of 23 models ([run](runs/20261104-064327-suite-eval-phase2)) for H6. It also updates LESSONS.md, the figures (`scripts/figures.py`), the article (`scripts/build_article.py`) and the published pages. LESSONS.md and the article still quote two-seed means; the README figures use all three seeds.
+  2. Open items from going public, none started:
+     - The usage example on the five model cards (a refund on a 40-day-old order under a 30-day policy) is answered wrong by `tino-distil`: "refund" at 0.83. The README uses a support-ticket example the model answers sensibly. Changing the cards means editing `scripts/publish.py` and re-uploading each card.
+     - "Train your own" still means the `kev-suites` data: `tino/data.py` has no option for a local JSONL file.
+     - The 1.7B weights are only on the Mac.
+     - The GitHub "About" text still describes the old framing.
+  3. Optional, for the parameter-efficiency question: a 4B point at the 4,000-question scale, and a third 1.7B generative seed.
+  4. Optional engineering: make `scripts/think_eval.py` resumable. An abort lost 3.6 hours on October 31.
 - **Weights.** Only the five released models are on the Hugging Face Hub (see [docs/MODELS.md](docs/MODELS.md)). The other 58 runs' weights (15.3 GB) sit in `checkpoints/` on the Mac only; whether to upload them is still Patrick's decision. Every run's per-question predictions are in git, so every reported number and the final write-up can be rebuilt without them. Re-scoring a model on new data, or using it, needs its weights.
-- **Teacher labels** for the 1.7B, 4B and 8B teachers are on the Hub (`BrandeisPatrick/tino-teacher-labels`, revisions in each teacher run's `final.json`).
+- **Teacher labels** for the 1.7B, 4B and 8B teachers are on the Hub (`BrandeisPatrick/tino-teacher-labels`, public, with a dataset card; revisions in each teacher run's `final.json`). `configs/tino-distil.json` now pins the 4B labels revision, so it runs as it stands.
+- **Cloud sessions.** A personal cloud environment named `tino` holds a Hugging Face token as a network secret for `huggingface.co` (Patrick entered it) and allows the download host `us.aws.cdn.hf.co`. Inference runs there on Linux after `uv sync --frozen` plus `uv pip install mlx-cpu==0.32.3`; training does not, because the memory guard reads macOS counters. `scripts/collect_results.py` reads local checkpoint sizes and local time, so run it on the Mac only.
 
 ## October 30
 
@@ -61,3 +68,14 @@ What we are doing, why, and what comes next, one entry per working day. **Now** 
   - the queue logs;
   - 15.3 GB of weights that exist only on the Mac.
 - The first four gaps are closed by this journal (Patrick: "we should have a journal.md record what we are doing"), by [`CLAUDE.md`](CLAUDE.md) with the working rules, and by [docs/queue/](docs/queue/).
+
+## December 2
+
+- Patrick asked to make the models public and to rewrite the README in the style of MiniMind's, as "train your decision model in a Mac mini", in Chinese and English, with graphs and concise wording. The work ran in a cloud session, not on the Mac.
+- **Public.** The five model repos were private and the session had no Hugging Face login. Patrick entered a token in a secure form, and the repos were switched to public after their cards and config files were checked. He then chose to make the teacher-labels dataset public too (it holds indices, labels and log-probabilities, no question text; a dataset card was added first) and to license the repository under Apache-2.0, as the model cards already said.
+- **Checked from the public Hub.** `Decider.load("BrandeisPatrick/tino-distil")` loads and answers in the cloud session. The README's example output is that real output.
+- **Two findings while writing.**
+  - The released model does not do date arithmetic. It answered "returnable" at 0.87 for an order placed 40 days ago under a 14-day window, and it gets the model cards' own refund example wrong. The README says so under Limits, and its figures use a support-ticket example with the model's real probabilities.
+  - RESEARCH.md said the 0.6B decision model answers "about nine times faster" than the 1.7B generative one. That compared times from two different test sets. On one test set the ratio is 5.6 (decision-v7) to 7.9 (transfer-v4). A dated correction is in RESEARCH.md, and the README quotes same-size, same-test-set ratios.
+- **README.** Seven figures in [images/](images/), every number in `images/stats.json`. Wording about the machine: the runs were measured on an Apple M4 with 16 GB, the chip and memory of the base Mac mini.
+- `docs/MODELS.md` and the generator text in `scripts/collect_results.py` were changed by hand to say "public"; the generator itself was not run (see **Now**).
