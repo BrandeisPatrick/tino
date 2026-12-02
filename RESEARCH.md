@@ -28,7 +28,7 @@ Every experiment follows these rules, so results stay comparable.
 | Primary metric | accuracy on new sources (`transfer-v4`), because that is closest to a user's own questions |
 | Other metrics | trained-source accuracy, Brier, ECE raw and calibrated, confident-error rate, ms per question, peak memory, training time, artifact size |
 | Noise | 95% confidence half-width is about ±3.5 points on `transfer-v4` (764 questions) and ±2.1 on `decision-v7/test` (1,440). Smaller gaps are not claimed without paired tests or extra seeds. |
-| Tracking | each run's config, provenance, logs and per-question predictions in `runs/` on GitHub; weights and teacher labels on private Hugging Face repos |
+| Tracking | each run's config, provenance, logs and per-question predictions in `runs/` on GitHub; weights and teacher labels on Hugging Face repos (public since December 2) |
 | Machine safety | `tino/guard.py` caps memory and pauses or stops a run before the Mac runs low |
 
 ## Research questions
@@ -191,7 +191,7 @@ Pooled over both seeds, against the gold-label adapter:
 
 ## Model objectives
 
-Released models live on private Hugging Face repos; each Hub copy was downloaded and re-scored, and reproduces its run's test accuracy exactly. Ablation runs stay as tracked runs only.
+Released models live on public Hugging Face repos; each Hub copy was downloaded and re-scored, and reproduces its run's test accuracy exactly. Ablation runs stay as tracked runs only.
 
 | Model | Answers | Recipe | Trained sources | New sources | Calibrated ECE, new | ms per question | Meets bar |
 |---|---|---|---|---|---|---|---|
@@ -251,5 +251,7 @@ Raised by Patrick on October 30. The generative arm ran from October 31 to Novem
 - **The 0.6B decision model against the 1.7B generative one:** it leads by 3.3 points in domain. That is a lean, not a claim, because generative seed 0 is 1.0 point ahead of decision seed 0. Out of domain the differences are +1.6 and −0.9 points, not shown. With about a third of the parameters, the decision model is as accurate, and it answers about nine times faster.
 - **Writing almost never fails.** Between 0.1% and 3.2% of written answers name no option, most of them on transfer-v9. Written and scored accuracy differ by under half a point. The cost of writing is accuracy, time and stability, not invalid output.
 - **Run times:** about 4.2 hours per 0.6B run and 8.6 hours per 1.7B run, with every development check written out.
+
+**Correction (December 2).** The seconds-per-question column above does not use one test set throughout: 0.05 s is the 0.6B decision model's time on transfer-v4, while 0.18 s and 0.47 s are decision-v7 times. Measured on one test set, the 0.6B decision model is 5.6 times faster than the 1.7B generative one on decision-v7 (0.084 s against 0.47 s) and 7.9 times faster on transfer-v4 (0.052 s against 0.41 s), not about nine. At the same size, deciding is 3.4 to 4.7 times faster at 0.6B and 2.6 to 3.8 times faster at 1.7B. The accuracy numbers are unaffected.
 
 **Reading.** In practice, the decision format is the more parameter-efficient one: a 0.6B decision model matches a generative model three times its size, and it trains more stably. The test written down on October 30 does not confirm the proposed mechanism, though. The lead did not shrink from 0.6B to 1.7B: 2.0 points in domain at 0.6B, against 2.4 for the stable 1.7B seed. A lead that holds across sizes points to the training signal or the output format, not to capacity spent on grammar. This evidence covers two sizes with two seeds each, and one of those runs diverged. Before the shape of the curve counts as a finding, it needs a third size (4B, at the 4,000-question scale on this machine) and a third generative seed at 1.7B.

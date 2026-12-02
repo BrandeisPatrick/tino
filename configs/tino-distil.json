@@ -9,7 +9,7 @@
   "distil": {
     "labels_repo": "BrandeisPatrick/tino-teacher-labels",
     "labels_prefix": "qwen3-4b-instruct-2507",
-    "labels_revision": "PENDING",
+    "labels_revision": "31e5bfd7100cb600f8272437c33a7ab755a1cfbe",
     "alpha": 0.5,
     "teacher_temperature": "manifest"
   },
