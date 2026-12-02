@@ -867,8 +867,8 @@
     "file_size": "two squares, area proportional to file size (side ~ square root)"
    },
    "square_side_px": {
-    "adapter": 54.6,
-    "full fine-tune": 379
+    "adapter": 50.4,
+    "full fine-tune": 350
    },
    "square_area_ratio": 48.26,
    "checked_not_shown": "decision-v7/test accuracy: checked with transfer-v4/test before the word 'matches' is used, not drawn",

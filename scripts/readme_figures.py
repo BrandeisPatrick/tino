@@ -1068,40 +1068,60 @@ def slide_adapter():
 
     with plt.rc_context(SLIDE_RC):
         fig, top, bottom = slide("A 43 MB adapter matches\nfull fine-tuning", take, wrap=60)
-        # Top: accuracy on new questions, two bars on one scale from 0. Bottom: file size as two squares
-        # with AREA proportional to the published file size (sides scale with the square root).
-        from matplotlib.patches import Rectangle
+        # Two rounded panels in the cover's tile style. Top: accuracy on new questions as two tracks on a
+        # 0-to-1 scale, like the cover's probability motif. Bottom: file size as two squares with AREA
+        # proportional to the published file size (sides scale with the square root), centred as one group.
+        from matplotlib.patches import FancyBboxPatch
+        from matplotlib.transforms import IdentityTransform
+        px = IdentityTransform()          # at 72 dpi, display units are image pixels (origin bottom left)
 
-        def rect(x0, y_top, w_, h_, c):
-            fig.patches.append(Rectangle((x0 / SQ, 1 - (y_top + h_) / SQ), w_ / SQ, h_ / SQ,
-                                         transform=fig.transFigure, facecolor=c, edgecolor="none"))
+        def box(x0, y_top, w_, h_, c, r):
+            fig.patches.append(FancyBboxPatch((x0, SQ - y_top - h_), w_, h_, boxstyle=f"round,pad=0,rounding_size={r}",
+                                              transform=px, facecolor=c, edgecolor="none"))
 
-        def label(x, y, text, size, weight="normal", color=INK, va="baseline", ha="left"):
+        def label(x, y, text, size, weight="normal", color=INK, va="center_baseline", ha="left"):
             fig.text(x / SQ, _fy(y), text, fontsize=size, fontweight=weight, va=va, ha=ha, color=color)
 
-        y = top
-        label(MG, y + 36, "accuracy", 38, "bold")
-        label(MG + 200, y + 36, "on new questions", 32, color=INK2)
-        bar_scale, bar_h, y = 820, 58, y + 62
+        head_bottom, take_top, gap, pad = 224, 998, 38, 32     # visual edges of the headline and takeaway
+        w_panel = SQ - 2 * MG
+        h_acc = 236
+        h_size = take_top - head_bottom - 3 * gap - h_acc
+        y_acc = head_bottom + gap
+        y_size = y_acc + h_acc + gap
+
+        # accuracy panel
+        box(MG, y_acc, w_panel, h_acc, TINT, 16)
+        label(MG + pad, y_acc + pad + 14, "accuracy on new questions", 30, color=INK2)
+        name_w, val_w, track_h = 230, 120, 40
+        tx0 = MG + pad + name_w
+        tw = w_panel - 2 * pad - name_w - val_w
         shown_acc = acc["transfer-v4/test"]
-        for (nm, c), v in zip((("adapter", C["adapter"]), ("full fine-tune", C["finetuned"])), shown_acc):
-            rect(MG, y, v * bar_scale, bar_h, c)
-            label(MG + 20, y + bar_h / 2, nm, 34, "semibold", SURFACE, va="center_baseline")
-            label(MG + v * bar_scale + 18, y + bar_h / 2, f"{v:.3f}", 38, va="center_baseline")
-            y += bar_h + 14
-        y += 22
-        label(MG, y + 36, "file size", 38, "bold")
-        sq_top = y + 62
-        big = bottom - sq_top
+        for i, ((nm, c), v) in enumerate(zip((("adapter", C["adapter"]), ("full fine-tune", C["finetuned"])),
+                                             shown_acc)):
+            yc = y_acc + 112 + i * 66
+            label(MG + pad, yc, nm, 34)
+            box(tx0, yc - track_h / 2, tw, track_h, SURFACE, 10)
+            box(tx0, yc - track_h / 2, tw * v, track_h, c, 10)
+            label(MG + w_panel - pad, yc, f"{v:.3f}", 36, "bold", ha="right")
+
+        # file-size panel
+        box(MG, y_size, w_panel, h_size, TINT, 16)
+        label(MG + pad, y_size + pad + 14, "file size", 30, color=INK2)
+        big = h_size - 2 * pad - 10
         small = big * (size[0] / size[1]) ** 0.5
-        base = bottom
-        bx = SQ - MG - big
-        rect(MG, base - small, small, small, C["adapter"])
-        rect(bx, base - big, big, big, C["finetuned"])
-        label(MG + small + 22, base - 46, "adapter", 36, "bold")
-        label(MG + small + 22, base - 4, fmt_mb(size[0]), 36)
-        label(bx + 30, base - big + 30, "full fine-tune", 38, "bold", SURFACE, va="top")
-        label(bx + 30, base - big + 82, fmt_mb(size[1]), 38, "normal", SURFACE, va="top")
+        lab_w, g_lab, g_sq = 150, 20, 36
+        group = lab_w + g_lab + small + g_sq + big
+        gx = MG + (w_panel - group) / 2
+        base = y_size + h_size - pad - 5
+        sx = gx + lab_w + g_lab
+        bx = sx + small + g_sq
+        r_big = big * 0.035
+        box(sx, base - small, small, small, C["adapter"], r_big * small / big)
+        box(bx, base - big, big, big, C["finetuned"], r_big)
+        label(sx - g_lab, base - 46, "adapter", 34, ha="right", va="baseline")
+        label(sx - g_lab, base - 4, fmt_mb(size[0]), 36, "bold", ha="right", va="baseline")
+        label(bx + 30, base - big + 30, "full fine-tune", 34, color=SURFACE, va="top")
+        label(bx + 30, base - big + 78, fmt_mb(size[1]), 38, "bold", SURFACE, va="top")
         save_slide(fig, "03-adapter")
     box_px = {"adapter": round(small, 1), "full fine-tune": round(big, 1)}
     SOC_STATS["03-adapter"] = {
