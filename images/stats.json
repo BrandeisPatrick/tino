@@ -801,18 +801,47 @@
   ]
  },
  "social": {
-  "images": [
+  "post_images": [
    "01-cover.png",
-   "02-seeds.png",
-   "03-calibration.png",
+   "02-training.png",
+   "03-seeds.png",
    "04-speed.png"
+  ],
+  "extra_images": [
+   "extra-calibration.png"
   ],
   "size_px": [
    1200,
    1200
   ],
   "01-cover": "same image as images/social-square.png",
-  "02-seeds": {
+  "02-training": {
+   "run": "20261023-085627-tino-adapter",
+   "subtitle": "3.2 hours, 2 epochs · Qwen3-0.6B with a LoRA adapter",
+   "train_minutes": 193,
+   "hours_shown": 3.2,
+   "loss_smoothing": "100-step average; per-20-step line faint",
+   "loss_lines_left_out": [
+    2881
+   ],
+   "dev_first": {
+    "step": 360,
+    "acc": 0.6928
+   },
+   "dev_kept": {
+    "step": 2881,
+    "acc": 0.7875
+   },
+   "min_free_pct": 58,
+   "guard_pause_free_pct": 25,
+   "guard_abort_free_pct": 12,
+   "mlx_peak_gb": 4.04,
+   "machine_memory_gb": 16,
+   "runs": [
+    "20261023-085627-tino-adapter"
+   ]
+  },
+  "03-seeds": {
    "takeaway": "Seeds of one recipe differ by up to 5.0 points; the recipe means differ by at most 2.8.",
    "split": "transfer-v4/test",
    "per_seed": {
@@ -874,27 +903,6 @@
      "20261024-222253-tino-distil-a1",
      "20261025-083634-tino-distil-a1-s1",
      "20261030-094408-tino-distil-a1-s2"
-    ]
-   }
-  },
-  "03-calibration": {
-   "takeaway": "Raw calibration error on new sources: 0.128 with gold labels, 0.045 with half teacher labels.",
-   "split": "transfer-v4/test",
-   "from": "the calibration figure's numbers",
-   "ece_raw_mean": {
-    "tino-adapter": 0.1282,
-    "tino-distil": 0.0451
-   },
-   "runs": {
-    "tino-adapter": [
-     "20261023-085627-tino-adapter",
-     "20261024-110527-tino-adapter-s1",
-     "20261030-031703-tino-adapter-s2"
-    ],
-    "tino-distil": [
-     "20261023-153602-tino-distil",
-     "20261025-014322-tino-distil-s1",
-     "20261029-232613-tino-distil-s2"
     ]
    }
   },
@@ -1013,6 +1021,27 @@
    },
    "lead_points_0.6B": 1.97,
    "times_faster_0.6B": 3.36
+  },
+  "extra-calibration": {
+   "takeaway": "Raw calibration error on new sources: 0.128 with gold labels, 0.045 with half teacher labels.",
+   "split": "transfer-v4/test",
+   "from": "the calibration figure's numbers",
+   "ece_raw_mean": {
+    "tino-adapter": 0.1282,
+    "tino-distil": 0.0451
+   },
+   "runs": {
+    "tino-adapter": [
+     "20261023-085627-tino-adapter",
+     "20261024-110527-tino-adapter-s1",
+     "20261030-031703-tino-adapter-s2"
+    ],
+    "tino-distil": [
+     "20261023-153602-tino-distil",
+     "20261025-014322-tino-distil-s1",
+     "20261029-232613-tino-distil-s2"
+    ]
+   }
   }
  },
  "_about": {

@@ -944,20 +944,24 @@ def _wrap(text, width):
     return "\n".join(textwrap.wrap(text, width))
 
 
-def slide(headline, takeaway, wrap=52):
-    """A blank slide with headline, takeaway and footer. Returns (fig, top, bottom) of the free middle."""
+def slide(headline, takeaway, wrap=52, subtitle=None):
+    """A blank slide with headline, takeaway (or none) and footer. Returns (fig, top, bottom) of the free middle."""
     fig = plt.figure(figsize=(SQ / 72, SQ / 72), dpi=72)
     lines = headline.split("\n")
     fig.text(MG / SQ, _fy(MG), headline, fontsize=60, fontweight="bold", va="top", ha="left", color=INK,
              linespacing=1.12)
-    take = _wrap(takeaway, wrap)
-    nt = take.count("\n") + 1
     take_bottom = SQ - MG - 28 - 46
-    fig.text(MG / SQ, _fy(take_bottom), take, fontsize=34, va="bottom", ha="left", color=INK, linespacing=1.3)
+    nt = 0
+    if takeaway:
+        take = _wrap(takeaway, wrap)
+        nt = take.count("\n") + 1
+        fig.text(MG / SQ, _fy(take_bottom), take, fontsize=34, va="bottom", ha="left", color=INK, linespacing=1.3)
+    if subtitle:
+        fig.text(MG / SQ, _fy(MG + len(lines) * 68 + 16), subtitle, fontsize=32, va="top", ha="left", color=INK2)
     fig.text(MG / SQ, _fy(SQ - MG), "tino", fontsize=28, fontweight="bold", va="baseline", ha="left", color=INK)
     fig.text(1 - MG / SQ, _fy(SQ - MG), REPO, fontsize=28, va="baseline", ha="right", color=INK2)
-    top = MG + len(lines) * 68 + 60
-    bottom = take_bottom - nt * 45 - 56
+    top = MG + len(lines) * 68 + (100 if subtitle else 60)
+    bottom = take_bottom - nt * 45 - 56 if takeaway else SQ - MG - 28 - 40
     return fig, top, bottom
 
 
@@ -966,6 +970,105 @@ def save_slide(fig, name):
     fig.savefig(SOC / f"{name}.png", dpi=72, facecolor=SURFACE)
     plt.close(fig)
     print("wrote social/" + name)
+
+
+def slide_training():
+    """The README training figure as a square: loss, development accuracy and free memory, one time axis."""
+    run = BY_ID[RELEASED_ID]
+    d = ROOT / run["dir"]
+    cfg = json.load(open(d / "config.json"))
+    mem = json.load(open(d / "provenance.json"))["environment"]["memory_gb"]
+    log_every = cfg["log_every"]
+    pause, abort = cfg["guard"]["pause_free_pct"], cfg["guard"]["abort_free_pct"]
+    log = jsonl(d / "train_log.jsonl")
+    evals = jsonl(d / "evals.jsonl")
+    res = jsonl(d / "resources.jsonl")
+    step_min = {r["step"]: r["elapsed_min"] for r in log}
+    full, prev = [], 0
+    for r in log:                       # the last line covers one leftover step, not a full window
+        if r["step"] - prev == log_every:
+            full.append(r)
+        prev = r["step"]
+    x = np.array([r["elapsed_min"] for r in full])
+    loss = np.array([r["loss"] for r in full])
+    k = 5
+    sm = np.convolve(loss, np.ones(k) / k, mode="valid")
+    ex = [step_min[e["step"]] for e in evals]
+    ey = [e["accuracy"] for e in evals]
+    best = max(evals, key=lambda e: (e["accuracy"], e["step"]))
+    rx = np.array([step_min[r["step"]] for r in res])
+    free = np.array([r["free_pct"] for r in res])
+    peak = max(r["mlx_peak_gb"] for r in res)
+    hours = run["train_minutes"] / 60
+    sub = f"{hours:.1f} hours, 2 epochs · Qwen3-0.6B with a LoRA adapter"
+    rc = dict(SLIDE_RC, **{"xtick.labelsize": 26, "ytick.labelsize": 26})
+    with plt.rc_context(rc):
+        fig, top, bottom = slide("One training run on a Mac mini", None, subtitle=sub)
+        left, w = MG + 100, SQ - 2 * MG - 100
+        title_h, gap = 40, 28
+        avail = bottom - top - 3 * title_h - 2 * gap - 70          # 70: x tick labels and axis label
+        hs = [avail * 0.28, avail * 0.22, avail * 0.50]
+        axes, y = [], top
+        for h in hs:
+            axes.append(_ax(fig, left, y + title_h, w, h))
+            y += title_h + h + gap
+        a, b, c = axes
+        a.plot(x, loss, color=C["adapter"], lw=1.5, alpha=0.3)
+        a.plot(x[k - 1:], sm, color=C["adapter"], lw=4, solid_capstyle="round")
+        a.set_ylim(0, 1.8)
+        a.set_yticks([0, 0.5, 1.0, 1.5])
+        a.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+        a.text(1, 0.97, f"faint: every {log_every} steps · bold: {k * log_every}-step average", transform=a.transAxes,
+               ha="right", va="top", fontsize=28, color=MUTED)
+
+        b.plot(ex, ey, color=C["adapter"], lw=4, marker="o", ms=13, mec=SURFACE, mew=3, zorder=3)
+        bx, by = step_min[best["step"]], best["accuracy"]
+        b.scatter([bx], [by], s=800, facecolors="none", edgecolors=INK, lw=2.5, zorder=4)
+        b.annotate(f"kept: {by:.3f}", (bx, by), xytext=(-26, -14), textcoords="offset points", ha="right",
+                   va="top", fontsize=28, color=INK)
+        b.annotate(f"first check {ey[0]:.3f}", (ex[0], ey[0]), xytext=(18, -4), textcoords="offset points",
+                   ha="left", va="center", fontsize=28, color=INK2)
+        b.set_ylim(0.66, 0.82)
+        b.set_yticks([0.70, 0.75, 0.80])
+        b.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.2f}"))
+
+        c.axhline(pause, color="#d68a00", lw=2)
+        c.axhline(abort, color="#c8463c", lw=2)
+        c.axhspan(0, pause, color=TINT, lw=0, zorder=0)
+        c.text(0.01, pause + 1.5, f"guard pauses the run: {pause}% free", transform=c.get_yaxis_transform(),
+               ha="left", va="bottom", fontsize=28, color=INK2)
+        c.text(0.01, abort - 1.5, f"guard aborts: {abort}% free", transform=c.get_yaxis_transform(), ha="left",
+               va="top", fontsize=28, color=INK2)
+        c.step(rx, free, where="post", color=C["adapter"], lw=3)
+        i = int(free.argmin())
+        c.annotate(f"lowest: {free.min()}% free", (rx[i], free[i]), xytext=(12, -6), textcoords="offset points",
+                   ha="left", va="top", fontsize=28, color=INK2)
+        c.text(1, 1.0, f"the job's own MLX peak: {peak:.2f} of {mem} GB", transform=c.transAxes,
+               ha="right", va="bottom", fontsize=28, color=INK2)
+        c.set_ylim(0, 100)
+        c.set_yticks([0, 50, 100])
+        c.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}%"))
+        for ax, title in zip(axes, ["Training loss", "Development accuracy", "Free memory on the Mac"]):
+            ax.text(0, 1.0, title, transform=ax.transAxes, fontsize=30, fontweight="bold", va="bottom",
+                    ha="left", color=INK)
+            ax.set_xlim(0, run["train_minutes"])
+            ax.set_xticks([0, 60, 120, 180])
+            ax.grid(axis="y")
+            ax.set_axisbelow(True)
+            ax.spines["left"].set_visible(False)
+            ax.tick_params(axis="y", length=0)
+        a.set_xticklabels([])
+        b.set_xticklabels([])
+        c.set_xlabel("minutes since the run started", fontsize=28, color=INK2)
+        save_slide(fig, "02-training")
+    SOC_STATS["02-training"] = {
+        "run": run["id"], "subtitle": sub, "train_minutes": run["train_minutes"], "hours_shown": round(hours, 1),
+        "loss_smoothing": f"{k * log_every}-step average; per-{log_every}-step line faint",
+        "loss_lines_left_out": [r["step"] for r in log if r not in full],
+        "dev_first": {"step": evals[0]["step"], "acc": rnd(ey[0])},
+        "dev_kept": {"step": best["step"], "acc": rnd(by)},
+        "min_free_pct": int(free.min()), "guard_pause_free_pct": pause, "guard_abort_free_pct": abort,
+        "mlx_peak_gb": rnd(peak, 2), "machine_memory_gb": mem, "runs": [run["id"]]}
 
 
 def slide_seeds():
@@ -1002,8 +1105,8 @@ def slide_seeds():
         dot_axis(ax)
         ax.text(0, 1.03, "Accuracy on new sources, one dot per seed", transform=ax.transAxes, fontsize=30,
                 color=INK2, va="bottom", ha="left")
-        save_slide(fig, "02-seeds")
-    SOC_STATS["02-seeds"] = {"takeaway": take, "split": split,
+        save_slide(fig, "03-seeds")
+    SOC_STATS["03-seeds"] = {"takeaway": take, "split": split,
                              "per_seed": {names[k]: per[k] for k in keys},
                              "mean": {names[k]: rnd(means[k]) for k in keys},
                              "seed_spread_points": {names[k]: rnd(spreads[k], 2) for k in keys},
@@ -1042,8 +1145,8 @@ def slide_calibration():
         ax.set_axisbelow(True)
         ax.set_xlabel("confidence", fontsize=28, color=INK2)
         ax.set_ylabel("share correct", fontsize=28, color=INK2)
-        save_slide(fig, "03-calibration")
-    SOC_STATS["03-calibration"] = {
+        save_slide(fig, "extra-calibration")
+    SOC_STATS["extra-calibration"] = {
         "takeaway": take, "split": STATS["calibration"]["split"], "from": "the calibration figure's numbers",
         "ece_raw_mean": {"tino-adapter": a_["ece_raw_mean"], "tino-distil": d_["ece_raw_mean"]},
         "runs": {"tino-adapter": a_["runs"], "tino-distil": d_["runs"]}}
@@ -1110,10 +1213,12 @@ def social_post():
     SOC.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(OUT / "social-square.png", SOC / "01-cover.png")   # the cover is the same image
     print("wrote social/01-cover")
+    slide_training()
     slide_seeds()
-    slide_calibration()
     slide_speed()
-    STATS["social"] = {"images": sorted(p_.name for p_ in SOC.glob("[0-9][0-9]-*.png")), "size_px": [SQ, SQ],
+    slide_calibration()
+    STATS["social"] = {"post_images": sorted(p_.name for p_ in SOC.glob("[0-9][0-9]-*.png")),
+                       "extra_images": sorted(p_.name for p_ in SOC.glob("extra-*.png")), "size_px": [SQ, SQ],
                        "01-cover": "same image as images/social-square.png", **SOC_STATS}
 
 
