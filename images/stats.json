@@ -809,6 +809,7 @@
   ],
   "extra_images": [
    "extra-calibration.png",
+   "extra-model-size.png",
    "extra-seeds.png"
   ],
   "size_px": [
@@ -855,7 +856,10 @@
      "adapter_minus_finetune_points": 2.49
     }
    },
-   "accuracy_scale": "both accuracy rows on one scale from 0 to 1",
+   "shown": [
+    "published file size, one scale"
+   ],
+   "checked_not_shown": "accuracy on decision-v7/test and transfer-v4/test: checked before the word 'matches' is used, not drawn; the line under the chart states it",
    "published_file_mb": {
     "adapter": 43.0,
     "full fine-tune": 2075.0,
@@ -1065,6 +1069,49 @@
      "20261024-222253-tino-distil-a1",
      "20261025-083634-tino-distil-a1-s1",
      "20261030-094408-tino-distil-a1-s2"
+    ]
+   }
+  },
+  "extra-model-size": {
+   "takeaway": "3 to 4 points more accurate, on the same Mac mini.",
+   "scale": "accuracy from 0 to 1",
+   "rows": {
+    "trained": {
+     "split": "decision-v7/test",
+     "0.6B_mean": 0.8107,
+     "1.7B_mean": 0.8412,
+     "gain_points": 3.05
+    },
+    "new": {
+     "split": "transfer-v4/test",
+     "0.6B_mean": 0.6366,
+     "1.7B_mean": 0.6706,
+     "gain_points": 3.4
+    },
+    "hardest": {
+     "split": "transfer-v9/test",
+     "0.6B_mean": 0.5567,
+     "1.7B_mean": 0.5936,
+     "gain_points": 3.69
+    }
+   },
+   "same_machine_in_provenance": true,
+   "machines": [
+    [
+     "Apple M4",
+     16
+    ]
+   ],
+   "runs": {
+    "adapter 0.6B": [
+     "20261023-085627-tino-adapter",
+     "20261024-110527-tino-adapter-s1",
+     "20261030-031703-tino-adapter-s2"
+    ],
+    "adapter 1.7B": [
+     "20261102-235454-tino-adapter-1.7b",
+     "20261103-060255-tino-adapter-1.7b-s1",
+     "20261103-121132-tino-adapter-1.7b-s2"
     ]
    }
   },
