@@ -25,6 +25,8 @@ import time
 
 os.environ.setdefault("HF_HUB_DISABLE_XET", "1")  # plain HTTPS downloads; the xet host is not on the allow list
 os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
+os.environ["TZ"] = "America/New_York"  # run ids are in the Mac's local time; this machine's clock is UTC
+time.tzset()
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import numpy as np
@@ -407,6 +409,7 @@ def main():
 
     if not state:
         save_state()
+    first = step
     model.train()
     try:
         for e, idx in todo[step:]:
@@ -457,6 +460,10 @@ def main():
                 print(f"[stop] state saved at step {step}/{total}", flush=True)
                 sys.exit(75)
     except MemoryAbort as err:
+        if step >= first + 2 * args.save_every:  # memory this process built up: a fresh one continues from the last saved state
+            print(f"[guard] {err} at step {step}/{total}; to be restarted", flush=True)
+            run.log("restarts.jsonl", {"step": step, "reason": str(err)} | guard.snapshot())
+            sys.exit(75)
         run.write("aborted.json", {"reason": str(err), "step": step, "resources": guard.snapshot(), "best_dev_accuracy": best["accuracy"]})
         run.sync(f"aborted by memory guard at step {step}: {err}")
         sys.exit(3)

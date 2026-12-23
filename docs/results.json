@@ -1,7 +1,7 @@
 {
  "summary": {
-  "generated": "2026-11-05",
-  "runs_total": 86,
+  "generated": "2026-12-23",
+  "runs_total": 87,
   "runs_finished_nonsmoke": 69,
   "train_hours_nonsmoke": 163.2,
   "published_models": [
@@ -11,7 +11,7 @@
    "BrandeisPatrick/tino-adapter-post",
    "BrandeisPatrick/tino-distil-a1"
   ],
-  "timeline_events": 156
+  "timeline_events": 165
  },
  "runs": [
   {
@@ -9314,6 +9314,99 @@
    "collapsed": false,
    "peak_gb": 5.16,
    "min_free_pct": 43,
+   "has_predictions": true
+  },
+  {
+   "id": "20261223-194403-tino-adapter-cloud-smoke",
+   "name": "tino-adapter-cloud-smoke",
+   "started": "20261223-194403",
+   "smoke": true,
+   "dir": "runs/20261223-194403-tino-adapter-cloud-smoke",
+   "code_commit": "90bb0c31",
+   "code_dirty": false,
+   "kind": "training",
+   "method": "lora",
+   "base_model": "Qwen/Qwen3-0.6B-Base",
+   "base_revision": "da87bfb6",
+   "seed": 0,
+   "epochs": 2,
+   "train_limit": null,
+   "lora": {
+    "rank": 16,
+    "scale": 2.0,
+    "dropout": 0.05
+   },
+   "alpha": null,
+   "backbone_lr": 0.0001,
+   "brier_weight": null,
+   "status": "finished",
+   "metrics": {
+    "decision-v7/development": {
+     "acc": 0.11,
+     "brier": 0.8928,
+     "ece_raw": 0.0188,
+     "ece_cal": 0.0184,
+     "ms": 746,
+     "n": 100
+    },
+    "decision-v7/test": {
+     "acc": 0.09,
+     "brier": 0.891,
+     "ece_raw": 0.0293,
+     "ece_cal": 0.0579,
+     "ms": 648,
+     "n": 100
+    },
+    "transfer-v4/development": {
+     "acc": 0.22,
+     "brier": 0.7672,
+     "ece_raw": 0.0393,
+     "ece_cal": 0.0674,
+     "ms": 102,
+     "n": 100
+    },
+    "transfer-v4/test": {
+     "acc": 0.22,
+     "brier": 0.7669,
+     "ece_raw": 0.0702,
+     "ece_cal": 0.1112,
+     "ms": 145,
+     "n": 100
+    },
+    "transfer-v9/test": {
+     "acc": 0.22,
+     "brier": 0.7669,
+     "ece_raw": 0.0702,
+     "ece_cal": 0.1112,
+     "ms": 120,
+     "n": 100
+    }
+   },
+   "temperature": 0.602,
+   "best_step": 24,
+   "train_minutes": 4,
+   "trainable_params": 10617344,
+   "by_type_test": {
+    "choice": 0.0125,
+    "noul": 0.4
+   },
+   "dev_curve": [
+    [
+     12,
+     0.3583
+    ],
+    [
+     24,
+     0.3667
+    ],
+    [
+     25,
+     0.3333
+    ]
+   ],
+   "collapsed": false,
+   "peak_gb": 11.05,
+   "min_free_pct": 34.3,
    "has_predictions": true
   }
  ]

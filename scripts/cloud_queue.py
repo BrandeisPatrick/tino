@@ -16,6 +16,10 @@ import sys
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# jemalloc (apt-get install libjemalloc2), told to keep freed memory: 332 against 257 training tokens per second with the
+# default allocator, and 8.1 against 9.8 GB at the peak. It does not change results.
+JEMALLOC = "/usr/lib/x86_64-linux-gnu/libjemalloc.so.2"
+FAST = {"LD_PRELOAD": JEMALLOC, "MALLOC_CONF": "thp:always,metadata_thp:auto,dirty_decay_ms:-1,muzzy_decay_ms:-1,oversize_threshold:0"}
 
 
 def jobs():
@@ -47,7 +51,8 @@ def main():
             return print("[queue] every job is done", flush=True)
         what = ["--resume", open_runs[0]] if open_runs else ["--config", todo[0][0], "--set", *todo[0][1:]]
         print(f"[queue] {time.strftime('%F %T')} {' '.join(what)}", flush=True)
-        rc = subprocess.run([sys.executable, "-W", "ignore", f"{ROOT}/scripts/train_torch.py", *what, "--max-minutes", str(left)], cwd=ROOT).returncode
+        rc = subprocess.run([sys.executable, "-W", "ignore", f"{ROOT}/scripts/train_torch.py", *what, "--max-minutes", str(left)],
+                            cwd=ROOT, env=os.environ | (FAST if os.path.exists(JEMALLOC) else {})).returncode
         print(f"[queue] {time.strftime('%F %T')} exit {rc}", flush=True)
         if rc not in (0, 75):
             sys.exit(rc)

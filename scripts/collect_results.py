@@ -15,9 +15,11 @@ import glob
 import json
 import os
 import subprocess
+import sys
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+KNOWN_MB = {}  # run id -> weights size from the last docs/results.json, filled in main()
 SPLITS = ["decision-v7/development", "decision-v7/test", "transfer-v4/development", "transfer-v4/test", "transfer-v9/test"]
 SHORT = {"decision-v7/development": "d7 dev", "decision-v7/test": "d7 test", "transfer-v4/development": "t4 dev", "transfer-v4/test": "t4 test", "transfer-v9/test": "t9 test"}
 
@@ -105,11 +107,12 @@ def parse_run(d):
     res = os.path.join(d, "resources.jsonl")
     if os.path.exists(res):
         rs = [json.loads(l) for l in open(res)]
-        if rs: r["peak_gb"] = max(x["mlx_peak_gb"] for x in rs); r["min_free_pct"] = min(x["free_pct"] for x in rs)
+        if rs: r["peak_gb"] = max(x["mlx_peak_gb"] if "mlx_peak_gb" in x else x["rss_gb"] for x in rs); r["min_free_pct"] = min(x["free_pct"] for x in rs)
     if ck and ck.get("published"):
         r["published"] = ck["published"]
         local = os.path.join(ROOT, ck["local_dir"], "model.safetensors")
         if os.path.exists(local): r["weights_mb"] = round(os.path.getsize(local) / 1e6)
+        elif r["id"] in KNOWN_MB: r["weights_mb"] = KNOWN_MB[r["id"]]
     r["has_predictions"] = os.path.isdir(os.path.join(d, "predictions"))
     return r
 
@@ -203,6 +206,13 @@ def timeline_md(runs):
 
 
 def main():
+    if sys.platform == "linux":  # the cloud machine's clock is UTC; the record is in the Mac's local time
+        os.environ["TZ"] = "America/New_York"
+        time.tzset()
+        if subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT, capture_output=True, text=True).stdout.strip() == "true":
+            subprocess.run(["git", "fetch", "-q", "--unshallow", "origin"], cwd=ROOT, check=True)  # the event log lists every commit
+    old = load(os.path.join(ROOT, "docs", "results.json")) or {"runs": []}
+    KNOWN_MB.update({r["id"]: r["weights_mb"] for r in old["runs"] if "weights_mb" in r})  # weights that are on another machine
     runs = [parse_run(d) for d in sorted(glob.glob(os.path.join(ROOT, "runs", "*"))) if os.path.isdir(d)]
     os.makedirs(os.path.join(ROOT, "docs"), exist_ok=True)
     open(os.path.join(ROOT, "runs", "INDEX.md"), "w").write(index_md(runs))
