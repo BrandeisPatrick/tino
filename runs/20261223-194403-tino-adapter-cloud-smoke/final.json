@@ -1,0 +1,368 @@
+{
+ "run_id": "20261223-194403-tino-adapter-cloud-smoke",
+ "best_step": 24,
+ "temperature": 0.602082832729643,
+ "calibration_data": {
+  "repo": "jaredpalmer/kev-suites",
+  "revision": "cc4bac803e73112689ec327ffa481c519cbc7a05",
+  "file": "v7/decision-v7/calibration.jsonl",
+  "sha256": "12c2029a07d24828f5f8cc48f09f572c81457de96f3d5d16180be4c090abd5ca",
+  "manifest_checked": true,
+  "records": 968
+ },
+ "train_minutes": 3.747623674074809,
+ "trainable_params": 10617344,
+ "evals": {
+  "decision-v7/development": {
+   "raw": {
+    "n": 100,
+    "accuracy": 0.11,
+    "nll": 3.709557949814203,
+    "brier": 0.8928000893801871,
+    "ece": 0.018821678032987257,
+    "confident_error": 0.0,
+    "mean_confidence": 0.119751555146581,
+    "macro_source_accuracy": 0.23750000000000002,
+    "by_source": {
+     "banking77": {
+      "n": 80,
+      "accuracy": 0.025
+     },
+     "boolq": {
+      "n": 20,
+      "accuracy": 0.45
+     }
+    },
+    "by_type": {
+     "choice": {
+      "n": 80,
+      "accuracy": 0.025
+     },
+     "noul": {
+      "n": 20,
+      "accuracy": 0.45
+     }
+    }
+   },
+   "calibrated": {
+    "n": 100,
+    "accuracy": 0.11,
+    "nll": 3.830434799692233,
+    "brier": 0.8953390785030078,
+    "ece": 0.018370437292174913,
+    "confident_error": 0.0,
+    "mean_confidence": 0.12583263306288614,
+    "macro_source_accuracy": 0.23750000000000002,
+    "by_source": {
+     "banking77": {
+      "n": 80,
+      "accuracy": 0.025
+     },
+     "boolq": {
+      "n": 20,
+      "accuracy": 0.45
+     }
+    },
+    "by_type": {
+     "choice": {
+      "n": 80,
+      "accuracy": 0.025
+     },
+     "noul": {
+      "n": 20,
+      "accuracy": 0.45
+     }
+    }
+   },
+   "sec_per_question": 0.7456090593338013,
+   "data": {
+    "repo": "jaredpalmer/kev-suites",
+    "revision": "cc4bac803e73112689ec327ffa481c519cbc7a05",
+    "file": "v7/decision-v7/development.jsonl",
+    "sha256": "8d5765d7aec4d08c61854f4664ca79ec2ba44ed092e9b967eaf61ed86c496d9c",
+    "manifest_checked": true,
+    "records": 1204,
+    "skipped": {
+     "no_label": 0,
+     "too_long": 0
+    }
+   }
+  },
+  "decision-v7/test": {
+   "raw": {
+    "n": 100,
+    "accuracy": 0.09,
+    "nll": 3.6457963856501716,
+    "brier": 0.8910164286383372,
+    "ece": 0.02927448397253888,
+    "confident_error": 0.0,
+    "mean_confidence": 0.11927448397253888,
+    "macro_source_accuracy": 0.20625000000000002,
+    "by_source": {
+     "banking77": {
+      "n": 80,
+      "accuracy": 0.0125
+     },
+     "boolq": {
+      "n": 20,
+      "accuracy": 0.4
+     }
+    },
+    "by_type": {
+     "choice": {
+      "n": 80,
+      "accuracy": 0.0125
+     },
+     "noul": {
+      "n": 20,
+      "accuracy": 0.4
+     }
+    }
+   },
+   "calibrated": {
+    "n": 100,
+    "accuracy": 0.09,
+    "nll": 3.723344631997073,
+    "brier": 0.8927916480577,
+    "ece": 0.057915082282599305,
+    "confident_error": 0.0,
+    "mean_confidence": 0.12499158116715935,
+    "macro_source_accuracy": 0.20625000000000002,
+    "by_source": {
+     "banking77": {
+      "n": 80,
+      "accuracy": 0.0125
+     },
+     "boolq": {
+      "n": 20,
+      "accuracy": 0.4
+     }
+    },
+    "by_type": {
+     "choice": {
+      "n": 80,
+      "accuracy": 0.0125
+     },
+     "noul": {
+      "n": 20,
+      "accuracy": 0.4
+     }
+    }
+   },
+   "sec_per_question": 0.6484631156921387,
+   "data": {
+    "repo": "jaredpalmer/kev-suites",
+    "revision": "cc4bac803e73112689ec327ffa481c519cbc7a05",
+    "file": "v7/decision-v7/test.jsonl",
+    "sha256": "cd7d129a84232e0c7a4e92b4840a6dfe14c8bb93c5d1904b526fa8c085325d2d",
+    "manifest_checked": true,
+    "records": 1176,
+    "skipped": {
+     "no_label": 0,
+     "too_long": 0
+    }
+   }
+  },
+  "transfer-v4/development": {
+   "raw": {
+    "n": 100,
+    "accuracy": 0.22,
+    "nll": 1.4659721081062582,
+    "brier": 0.7671647831845828,
+    "ece": 0.03934701562017742,
+    "confident_error": 0.0,
+    "mean_confidence": 0.2593470156201774,
+    "macro_source_accuracy": 0.19374999999999998,
+    "by_source": {
+     "emotion": {
+      "n": 20,
+      "accuracy": 0.15
+     },
+     "mmlu": {
+      "n": 80,
+      "accuracy": 0.2375
+     }
+    },
+    "by_type": {
+     "choice": {
+      "n": 100,
+      "accuracy": 0.22
+     }
+    }
+   },
+   "calibrated": {
+    "n": 100,
+    "accuracy": 0.22,
+    "nll": 1.4693019467688238,
+    "brier": 0.7694373194172482,
+    "ece": 0.06735511726805213,
+    "confident_error": 0.0,
+    "mean_confidence": 0.2773219730211752,
+    "macro_source_accuracy": 0.19374999999999998,
+    "by_source": {
+     "emotion": {
+      "n": 20,
+      "accuracy": 0.15
+     },
+     "mmlu": {
+      "n": 80,
+      "accuracy": 0.2375
+     }
+    },
+    "by_type": {
+     "choice": {
+      "n": 100,
+      "accuracy": 0.22
+     }
+    }
+   },
+   "sec_per_question": 0.10205495119094848,
+   "data": {
+    "repo": "jaredpalmer/kev-suites",
+    "revision": "cc4bac803e73112689ec327ffa481c519cbc7a05",
+    "file": "v4/transfer-v4/development.jsonl",
+    "sha256": "ff374c49c6c9f15f8a56fb274b4a4857d20497eb8dd1ac07ce01560e682a5f2e",
+    "manifest_checked": true,
+    "records": 764,
+    "skipped": {
+     "no_label": 0,
+     "too_long": 0
+    }
+   }
+  },
+  "transfer-v4/test": {
+   "raw": {
+    "n": 100,
+    "accuracy": 0.22,
+    "nll": 1.463811071525419,
+    "brier": 0.7668834565953346,
+    "ece": 0.07021587160088447,
+    "confident_error": 0.0,
+    "mean_confidence": 0.2646929540436828,
+    "macro_source_accuracy": 0.23125,
+    "by_source": {
+     "emotion": {
+      "n": 20,
+      "accuracy": 0.25
+     },
+     "mmlu": {
+      "n": 80,
+      "accuracy": 0.2125
+     }
+    },
+    "by_type": {
+     "choice": {
+      "n": 100,
+      "accuracy": 0.22
+     }
+    }
+   },
+   "calibrated": {
+    "n": 100,
+    "accuracy": 0.22,
+    "nll": 1.4676144258359332,
+    "brier": 0.7701262816727374,
+    "ece": 0.11115204698171209,
+    "confident_error": 0.0,
+    "mean_confidence": 0.286500350855543,
+    "macro_source_accuracy": 0.23125,
+    "by_source": {
+     "emotion": {
+      "n": 20,
+      "accuracy": 0.25
+     },
+     "mmlu": {
+      "n": 80,
+      "accuracy": 0.2125
+     }
+    },
+    "by_type": {
+     "choice": {
+      "n": 100,
+      "accuracy": 0.22
+     }
+    }
+   },
+   "sec_per_question": 0.1451191473007202,
+   "data": {
+    "repo": "jaredpalmer/kev-suites",
+    "revision": "cc4bac803e73112689ec327ffa481c519cbc7a05",
+    "file": "v4/transfer-v4/test.jsonl",
+    "sha256": "c30a91274f9b483aac9e4f02ada5dea953b3f1a2829456e0bc07806c4e73b517",
+    "manifest_checked": true,
+    "records": 764,
+    "skipped": {
+     "no_label": 0,
+     "too_long": 0
+    }
+   }
+  },
+  "transfer-v9/test": {
+   "raw": {
+    "n": 100,
+    "accuracy": 0.22,
+    "nll": 1.463811071525419,
+    "brier": 0.7668834565953346,
+    "ece": 0.07021587160088447,
+    "confident_error": 0.0,
+    "mean_confidence": 0.2646929540436828,
+    "macro_source_accuracy": 0.23125,
+    "by_source": {
+     "emotion": {
+      "n": 20,
+      "accuracy": 0.25
+     },
+     "mmlu": {
+      "n": 80,
+      "accuracy": 0.2125
+     }
+    },
+    "by_type": {
+     "choice": {
+      "n": 100,
+      "accuracy": 0.22
+     }
+    }
+   },
+   "calibrated": {
+    "n": 100,
+    "accuracy": 0.22,
+    "nll": 1.4676144258359332,
+    "brier": 0.7701262816727374,
+    "ece": 0.11115204698171209,
+    "confident_error": 0.0,
+    "mean_confidence": 0.286500350855543,
+    "macro_source_accuracy": 0.23125,
+    "by_source": {
+     "emotion": {
+      "n": 20,
+      "accuracy": 0.25
+     },
+     "mmlu": {
+      "n": 80,
+      "accuracy": 0.2125
+     }
+    },
+    "by_type": {
+     "choice": {
+      "n": 100,
+      "accuracy": 0.22
+     }
+    }
+   },
+   "sec_per_question": 0.11975024938583374,
+   "data": {
+    "repo": "jaredpalmer/kev-suites",
+    "revision": "cc4bac803e73112689ec327ffa481c519cbc7a05",
+    "file": "v9/transfer-v9/test.jsonl",
+    "sha256": "048abea5e12c73c3a622ce5836898c00fa43766e0bf48fb2459e77ee9873497f",
+    "manifest_checked": true,
+    "records": 1264,
+    "skipped": {
+     "no_label": 0,
+     "too_long": 0
+    }
+   }
+  }
+ }
+}
