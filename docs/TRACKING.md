@@ -22,7 +22,7 @@ The rule: nothing about an experiment lives only on a laptop or in a chat. Every
 | [`docs/ENGINEERING.md`](ENGINEERING.md) | What broke, the symptom, the fix, the commit | by hand |
 | [`docs/pages/`](pages/) | The four published pages (plan, findings, lessons, article) as self-contained HTML snapshots | plan, findings and lessons saved from the published artifacts; the article built by `scripts/build_article.py` |
 | [`configs/`](../configs/) | One JSON per recipe or evaluation; a run's `config.json` is the config plus any `--set` overrides | by hand |
-| [`scripts/`](../scripts/) | Training, labeling, evaluation, publishing, reporting, the experiment queues that ran (`queue_run.sh` with the `phase2_*.jobs` lists for Phase 2), the figure and article builders, the never-seen-suite evaluation with its probes (`eval_suites.py`) the Kev port (`kev_port.py`), and the generative arm (`train_gen.py`, its CPU checks `check_generative.py`, and `gen_arm.jobs`), and the cross-seed comparison (`seed_compare.py`) | by hand |
+| [`scripts/`](../scripts/) | Training, labeling, evaluation, publishing, reporting, the experiment queues that ran (`queue_run.sh` with the `phase2_*.jobs` lists for Phase 2), the figure and article builders, the never-seen-suite evaluation with its probes (`eval_suites.py`) the Kev port (`kev_port.py`), and the cloud machine's trainer and job runner (`train_torch.py`, `cloud_queue.py`, `cloud.jobs`), the generative arm (`train_gen.py`, its CPU checks `check_generative.py`, and `gen_arm.jobs`), and the cross-seed comparison (`seed_compare.py`) | by hand |
 | [`tino/`](../tino/) | The library: input format, model and pointer head, data loading with checksums, metrics, teacher, distillation loss, the generative counterpart (`generative.py`), memory guard, tracking, inference API | by hand |
 | [`docs/queue/`](queue/) | The queue's start and end log and every job's exit code, copied from `queue/` (ignored by git) when the queue finished | copied by hand |
 | `checkpoints/` | Local weights, ignored by git. Only the five released models are on the Hub (public); for the other runs, the per-question predictions in `runs/` are the record | `scripts/train.py` |
@@ -69,6 +69,10 @@ The training script commits and pushes the run directory at every evaluation, so
 6. Compare runs question by question with `scripts/report.py --pair <runA> <runB> --split transfer-v4/test` (McNemar test and a bootstrap interval).
 7. Regenerate the index, registry, results file and timeline event log: `uv run python scripts/collect_results.py`, then commit them with the run. Add a line to the narrative in `docs/TIMELINE.md` when a day's work changes the story. If the run changes a figure, rerun `uv run python scripts/figures.py` and `uv run python scripts/build_article.py` as well.
 8. Write the conclusion into `RESEARCH.md` next to the run links, and into `LESSONS.md` if it changes a lesson.
+
+### On the cloud machine
+
+`scripts/train_torch.py` takes the same configs and `--set` overrides for adapter recipes and writes the same run directory, plus `resumes.jsonl` when a run was continued. Add jobs to `scripts/cloud.jobs`, commit, and start legs with `uv run --no-sync python scripts/cloud_queue.py`; a job counts as done once a run with its name has a `final.json`. Steps 4 and 6 to 8 above apply unchanged.
 
 ## Reading results honestly
 
