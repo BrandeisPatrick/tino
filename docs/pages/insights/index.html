@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What tino's runs say</title>
+<meta name="claude:search" content="A visual findings report on tino, a set of small decision models trained on a Mac. Bar, dot and line charts show what improves accuracy on new kinds of questions, how models behave when a fact is missing, what a cloud container can run, and which experiments to do next. White page with black type and one red accent.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f4f4f4);--ink2:light-dark(#555,#b5b5b5);--mute:light-dark(#a3a3a3,#777);--rule:light-dark(#dcdcdc,#333);--red:light-dark(#e4002b,#ff4a5f);--soft:light-dark(#f3f3f3,#1a1a1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,Helvetica,Arial,sans-serif;overflow-x:clip}
+main{max-width:1160px;margin:auto;padding:0 max(16px,4vw) 56px}
+section{border-top:4px solid var(--ink);padding:18px 0 44px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px 40px}
+section.top{border-top-width:10px;padding-top:24px}
+h1,h2{font-stretch:112%;font-weight:800;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,50px)}h2{font-size:clamp(23px,2.5vw,29px)}
+p{margin:12px 0 0;color:var(--ink2);max-width:60ch}
+small{display:block;font-size:13px;line-height:1.45;color:var(--ink2);margin-top:14px;max-width:80ch}
+.big{font-size:clamp(56px,8vw,92px);font-weight:800;font-stretch:112%;line-height:1;color:var(--red);margin-top:22px;letter-spacing:-.02em}
+.big+p{margin-top:6px}
+.row{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:4px 16px;align-items:center;padding:7px 0;border-radius:4px;outline-offset:2px}
+.row:hover,.row:focus-visible{background:var(--soft)}
+.track{display:flex;align-items:center;gap:8px;position:relative}
+.bar{height:20px;background:var(--mute);border-radius:0 4px 4px 0;flex:none}
+.hot .bar{background:var(--red)}.hot{font-weight:700}
+.v{font-variant-numeric:tabular-nums;white-space:nowrap}
+.neg{height:20px;background:var(--mute);border-radius:4px 0 0 4px;display:block;margin-left:auto}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;color:var(--ink2);margin-bottom:6px}.key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;background:var(--mute)}.key .r{background:var(--red)}
+svg{display:block;width:100%;overflow:visible}svg text{fill:var(--ink);font:14px Archivo,Helvetica,Arial,sans-serif}svg .m{fill:var(--ink2);font-size:13px}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:7px 10px;border-radius:4px;max-width:270px;display:none}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:start;padding:10px 14px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}th{font-size:13px;color:var(--ink2);font-weight:500}td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+td b{display:block}td.first b{color:var(--red)}
+.scroll{overflow-x:auto}details{margin-top:8px}summary{cursor:pointer;font-weight:600;padding:12px 0}
+.wide{grid-column:1/-1}
+@media(max-width:760px){section{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:2px 0}.stack td[data-l]:not(:first-child)::before{content:attr(data-l) ": ";color:var(--ink2)}}
+</style></head><body><main>
+
+<section class="top"><div>
+<h1>A bigger helper beats a better recipe</h1>
+<div class="big">+8.6</div>
+<p>points on unfamiliar questions when a 0.6B model gets a 4B model's help on its unsure answers. Familiar questions stay at 83%.</p>
+</div><div>
+<div class="key">Change in accuracy on new sources, in points</div>
+<div id="lever"></div>
+<small>Test split of transfer-v4, except more data (development split). Across five small models the helper adds 4.7 to 10.3 points, and two of them lose about 1.5 on familiar questions. Hover or tap a row for the interval. All of this was analysed after the runs finished, so treat it as leads to confirm.</small>
+</div></section>
+
+<section><div><h2>Size counts for more than the main test showed</h2>
+<p>On five suites nobody tuned on, 1.7B gains 8 points on average.</p></div>
+<div><div class="key"><span><i></i>0.6B</span><span><i class="r"></i>1.7B</span></div><svg id="size" role="img" aria-label="Accuracy of 0.6B and 1.7B models on six test suites"></svg></div></section>
+
+<section><div><h2>More of the same data has stopped helping</h2>
+<p>15 times the questions: +12 points on familiar sources, +2 on new ones.</p></div>
+<div><svg id="data" role="img" aria-label="Accuracy against number of training questions"></svg><small>Full fine-tune, development splits, runs that trained. The 1,000 point is one run; a second seed failed to train.</small></div></section>
+
+<section><div><h2>Take away the key fact and models still sound sure</h2>
+<p>Learning from a teacher's probabilities makes this much better.</p></div>
+<div><div class="key">Unanswerable questions answered with over 80% confidence</div><div id="miss"></div><small>110 questions with the deciding sentence removed.</small></div></section>
+
+<section><div><h2>A rule it never trained on stays broken</h2>
+<p>Doing the date arithmetic in code rescues a trained rule for one of two models, but not a new rule.</p></div>
+<div><div class="key"><span><i></i>As written</span><span><i class="r"></i>Day count added</span></div><svg id="days" role="img" aria-label="Accuracy on date rules before and after adding the day count"></svg><small>New experiment, run today on the two released 0.6B adapter models. 64 return and 80 deadline questions.</small></div></section>
+
+<section><div><h2>Yes, I can run more</h2>
+<p>This cloud container nearly keeps up with the Mac, and leaves the Mac free.</p></div>
+<div><div class="key"><span><i></i>Mac M4</span><span><i class="r"></i>Cloud container, 4 CPU cores</span></div><div id="mach"></div>
+<small>The cloud training time is estimated from a 10-step benchmark. Real training here first needs a PyTorch trainer checked against a Mac run.</small></div></section>
+
+<section><div><h2>What I would run next</h2></div>
+<div><table class="stack"><thead><tr><th>Experiment</th><th>Mac time</th><th>Settles</th></tr></thead><tbody id="next"></tbody></table></div>
+<div class="wide"><details><summary>All numbers</summary><div class="scroll"><table><thead><tr><th>Chart</th><th>Item</th><th>Values</th><th>95% interval of the difference</th></tr></thead><tbody id="all"></tbody></table></div></details></div></section>
+</main><div id="tip" role="status"></div>
+<script>{
+const $=i=>document.getElementById(i),C={red:'var(--red)',g:'var(--mute)'};
+const lever=[['Ask the 4B model when unsure',8.57,'+5.9 to +11.2. The 4B is asked on 64% of new-source questions and 25% of familiar ones.',1],['Train a 1.7B model instead',3.4,'+1.1 to +5.6. Three seeds each.'],['Adapter instead of full fine-tune',2.5,'+0.6 to +4.4. One of three seeds disagrees.'],['15 times more training questions',2.0,'Development split, no interval: one run at 1,000 questions, three at 15,576.'],['Average three seeds',1.0,'−0.6 to +2.6. Not shown to differ from zero.'],['Learn from a teacher (half weight)',-1.3,'−3.4 to +0.9. Not shown to differ from zero; its benefit is calibration.']];
+const size=[['SemIf',60.1,72.6,'+7.9 to +16.9',12.6],['Public trio',52.3,64.3,'+7.7 to +16.2',12.0],['Binding',64.2,73.8,'+6.9 to +12.4',9.6],['transfer-r3',65.8,69.4,'+1.7 to +5.4',3.6],['Scienthoon',52.4,55.4,'+0.9 to +5.2',3.1],['transfer-v4 (main test)',63.7,67.1,'+1.1 to +5.6',3.4]];
+const data=[[1000,67.3,57.2],[4000,75.9,57.8],[15576,79.2,59.2]];
+const miss=[['1.7B, gold labels',50,'Three seeds.'],['1.7B, half teacher',18,'Two seeds.',1],['0.6B, gold labels',35,'Three seeds.'],['0.6B, half teacher',20,'Three seeds.',1]];
+const days=[['Return window, tino-adapter',75.0,96.9,'+12.5 to +32.8',21.9],['Return window, tino-distil',76.6,84.4,'−6.2 to +21.9',7.8],['Deadline, tino-adapter',26.3,27.5,'+0.0 to +3.8',1.2],['Deadline, tino-distil',28.8,37.5,'+2.5 to +16.2',8.8]];
+const mach=[['Answer one question',.05,.09,' s','0.6B model, new-source questions'],['Train one full 0.6B model',2.6,3.4,' h','Mac measured; cloud estimated']];
+const next=[['Many rule templates, not eight','about 8 h','Can a small model learn to follow a rule it has never seen?'],['Same data size, many more sources','about 8 h','Is variety what new-source accuracy needs?'],['Train on "the fact is missing"','about 8 h','Can it learn to say it cannot tell?'],['Test the 4B helper on the unseen suites','20 min','Does the +8.6 hold on fresh questions?'],['Two more 0.6B control runs','5.3 h','Is the size gain on the main test real?']];
+const row=(n,t,inner,hot)=>`<div class="row ${hot?'hot':''}" tabindex="0" data-t="${t}"><span>${n}</span><div class="track">${inner}</div></div>`;
+const sg=v=>(v<0?'−':'+')+Math.abs(v).toFixed(1);
+$('lever').innerHTML=lever.map(([n,v,t,h])=>row(n,t,v<0?`<span style="width:12%;flex:none"><span class="neg" style="width:${-v/8.57*70/12*100}%"></span></span><span class="v">${sg(v)}</span>`:`<span style="width:12%;flex:none"></span><span class="bar" style="width:${v/8.57*70}%;margin-left:-8px"></span><span class="v">${sg(v)}</span>`,h)).join('');
+$('miss').innerHTML=miss.map(([n,v,t,h])=>row(n,t,`<span class="bar" style="width:${v*1.6}%"></span><span class="v">${v}%</span>`,h)).join('');
+$('mach').innerHTML=mach.map(([n,a,b,u,t])=>row(n,t,`<div style="flex:1;display:grid;gap:2px"><div class="track"><span class="bar" style="width:${a/b*75}%"></span><span class="v">${a}${u}</span></div><div class="track"><span class="bar" style="width:75%;background:var(--red)"></span><span class="v">${b}${u}</span></div></div>`)).join('');
+$('next').innerHTML=next.map(([a,b,c],i)=>`<tr><td class="${i?'':'first'}"><b>${a}</b></td><td class="n" data-l="Mac time">${b}</td><td data-l="Settles">${c}</td></tr>`).join('');
+const dumb=(id,D,lo,hi,tip)=>{const s=$(id),W=s.clientWidth,nar=W<520,L=nar?0:210,R=46,h=nar?56:40,x=v=>L+8+(v-lo)/(hi-lo)*(W-L-R-8);s.setAttribute('height',D.length*h+26);
+let o='';for(let t=lo;t<=hi;t+=nar?20:10)o+=`<line x1="${x(t)}" x2="${x(t)}" y1="0" y2="${D.length*h}" stroke="var(--rule)"/><text class="m" x="${x(t)}" y="${D.length*h+18}" text-anchor="middle">${t}%</text>`;
+D.forEach((d,i)=>{const y=i*h+(nar?38:20);o+=`<g tabindex="0" data-t="${tip(d)}"><rect x="0" y="${i*h}" width="${W}" height="${h}" fill="transparent"/><text x="0" y="${nar?i*h+18:y+5}">${d[0]}</text><line x1="${x(d[1])}" x2="${x(d[2])}" y1="${y}" y2="${y}" stroke="var(--mute)" stroke-width="2"/><circle cx="${x(d[1])}" cy="${y}" r="6" fill="var(--mute)" stroke="var(--bg)" stroke-width="2"/><circle cx="${x(d[2])}" cy="${y}" r="7" fill="var(--red)" stroke="var(--bg)" stroke-width="2"/><text x="${x(d[2])+12}" y="${y+5}">${sg(d[4])}</text></g>`});s.innerHTML=o};
+const line=()=>{const s=$('data'),W=s.clientWidth,H=270,L=40,R=118,x=v=>L+14+(Math.log(v/1000)/Math.log(15.576))*(W-L-R-14),y=v=>H-34-(v-50)/35*(H-50);s.setAttribute('height',H);
+let o='';for(const t of[50,60,70,80])o+=`<line x1="${L}" x2="${W-R+10}" y1="${y(t)}" y2="${y(t)}" stroke="var(--rule)"/><text class="m" x="${L-8}" y="${y(t)+4}" text-anchor="end">${t}%</text>`;
+for(const d of data)o+=`<text class="m" x="${x(d[0])}" y="${H-10}" text-anchor="middle">${d[0].toLocaleString('en-US')}</text>`;
+[[1,'var(--mute)','Familiar'],[2,'var(--red)','New sources']].forEach(([k,c,n])=>{o+=`<polyline points="${data.map(d=>x(d[0])+','+y(d[k])).join(' ')}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"/>`+data.map(d=>`<g tabindex="0" data-t="${d[0].toLocaleString('en-US')} questions, ${n.toLowerCase()}: ${d[k]}%"><circle cx="${x(d[0])}" cy="${y(d[k])}" r="14" fill="transparent"/><circle cx="${x(d[0])}" cy="${y(d[k])}" r="5.5" fill="${c}" stroke="var(--bg)" stroke-width="2"/></g>`).join('')+`<text x="${W-R+12}" y="${y(data[2][k])-2}">${n}</text><text x="${W-R+12}" y="${y(data[2][k])+16}" style="font-weight:700">${data[2][k]}%</text><text x="${x(1000)}" y="${y(data[0][k])+22}" text-anchor="middle" style="font-weight:700">${data[0][k]}%</text>`});s.innerHTML=o};
+const draw=()=>{dumb('size',size,40,80,d=>`${d[1]}% to ${d[2]}%. Interval of the gain: ${d[3]} points.`);dumb('days',days,20,100,d=>`${d[1]}% to ${d[2]}%. Interval of the change: ${d[3]} points.`);line()};
+const ro=new ResizeObserver(draw);ro.observe($('size'));draw();
+$('all').innerHTML=[...lever.map(d=>['New sources, points',d[0],sg(d[1]),d[2]]),...size.map(d=>['Size',d[0],`${d[1]}% / ${d[2]}%`,d[3]]),...data.map(d=>['Data',d[0].toLocaleString('en-US')+' questions',`familiar ${d[1]}%, new ${d[2]}%`,'']),...miss.map(d=>['Missing fact',d[0],d[1]+'%','']),...days.map(d=>['Date rules',d[0],`${d[1]}% / ${d[2]}%`,d[3]]),...mach.map(d=>['Machine',d[0],`${d[1]}${d[3]} / ${d[2]}${d[3]}`,''])].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+const tip=$('tip'),show=(e,x,y)=>{const t=e.target.closest?.('[data-t]');if(!t){tip.style.display='none';return}tip.textContent=t.dataset.t;tip.style.display='block';const r=tip.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(x+14,innerWidth-r.width-8))+'px';tip.style.top=(y+18+r.height>innerHeight?y-r.height-10:y+18)+'px'};
+addEventListener('pointermove',e=>show(e,e.clientX,e.clientY));addEventListener('pointerdown',e=>show(e,e.clientX,e.clientY));addEventListener('focusin',e=>{const b=e.target.getBoundingClientRect();show(e,b.left+40,b.bottom-10)});addEventListener('focusout',()=>tip.style.display='none');
+}</script></body></html>

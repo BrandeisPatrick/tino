@@ -2,10 +2,11 @@
 
 What we are doing, why, and what comes next, one entry per working day. **Now** is kept current, and new entries go at the end. Earlier days (October 21–29) are told in [docs/TIMELINE.md](docs/TIMELINE.md). Per-run facts are in [runs/INDEX.md](runs/INDEX.md). Results and their significance tests are in [RESEARCH.md](RESEARCH.md) and [docs/PHASE2.md](docs/PHASE2.md).
 
-## Now (December 2)
+## Now (December 23)
 
 - **Nothing is running.** The Phase 2 queue and the generative arm finished on November 5 at 03:46. Every job exited cleanly, the queue runner has stopped, and `queue/pending.txt` is empty. The queue's own log is archived in [docs/queue/](docs/queue/).
 - **The project is public.** Since December 2 the five released models and the teacher-labels dataset are public on the Hugging Face Hub, at the same revisions as before. The repository carries an Apache-2.0 [LICENSE](LICENSE). The README is rewritten as "train your own decision model on a Mac mini", in English ([README.md](README.md)) and Chinese ([README_zh.md](README_zh.md)), with figures built from the run records by `scripts/readme_figures.py`. Keep the two READMEs in step.
+- **New analysis, December 23:** [docs/insights/](docs/insights/README.md) holds what the finished runs say beyond the planned tests, a verdict on H1–H6, two new inference probes, and a priced list of next experiments. It is exploratory. The final write-up below can start from it.
 - **Next, when Patrick asks:**
   1. The final Phase 2 write-up (on November 5 he said "not now"). It resolves H1–H6 in docs/PHASE2.md, using the never-seen-suite evaluation of 23 models ([run](runs/20261104-064327-suite-eval-phase2)) for H6. It also updates LESSONS.md, the figures (`scripts/figures.py`), the article (`scripts/build_article.py`) and the published pages. LESSONS.md and the article still quote two-seed means; the README figures use all three seeds.
   2. Open items from going public, none started:
@@ -18,7 +19,7 @@ What we are doing, why, and what comes next, one entry per working day. **Now** 
   4. Optional engineering: make `scripts/think_eval.py` resumable. An abort lost 3.6 hours on October 31.
 - **Weights.** Only the five released models are on the Hugging Face Hub (see [docs/MODELS.md](docs/MODELS.md)). The other 58 runs' weights (15.3 GB) sit in `checkpoints/` on the Mac only; whether to upload them is still Patrick's decision. Every run's per-question predictions are in git, so every reported number and the final write-up can be rebuilt without them. Re-scoring a model on new data, or using it, needs its weights.
 - **Teacher labels** for the 1.7B, 4B and 8B teachers are on the Hub (`BrandeisPatrick/tino-teacher-labels`, public, with a dataset card; revisions in each teacher run's `final.json`). `configs/tino-distil.json` now pins the 4B labels revision, so it runs as it stands.
-- **Cloud sessions.** A personal cloud environment named `tino` holds a Hugging Face token as a network secret for `huggingface.co` (Patrick entered it) and allows the download host `us.aws.cdn.hf.co`. Inference runs there on Linux after `uv sync --frozen` plus `uv pip install mlx-cpu==0.32.3`; training does not, because the memory guard reads macOS counters. `scripts/collect_results.py` reads local checkpoint sizes and local time, so run it on the Mac only.
+- **Cloud sessions.** A personal cloud environment named `tino` holds a Hugging Face token as a network secret for `huggingface.co` (Patrick entered it) and allows the download host `us.aws.cdn.hf.co`. Inference runs there on Linux after `uv sync --frozen` plus `uv pip install mlx-cpu==0.32.3`; training does not, because the memory guard reads macOS counters. MLX is slow there; [`scripts/torch_probes.py`](scripts/torch_probes.py) runs the released adapter models in PyTorch at 0.09 s per question and matches the Mac's logits. A LoRA step benchmarked at 4.3 s against the Mac's 3.2 s, so training there is possible once a PyTorch trainer exists. Downloads need `HF_HUB_DISABLE_XET=1`. `scripts/collect_results.py` reads local checkpoint sizes and local time, so run it on the Mac only.
 
 ## October 30
 
@@ -81,3 +82,16 @@ What we are doing, why, and what comes next, one entry per working day. **Now** 
 - **README.** Seven figures in [images/](images/), every number in `images/stats.json`. The figures, the Chinese version and an independent check of every number, command and link against the run records were done by subagents. The check caught a false sentence ("no decision run diverged": six small-data LoRA runs collapsed), a smoke command that would have committed into a reader's clone, and two timings from different test sets shown as one; all were fixed. At 4,000 questions, 6 of 21 LoRA runs have now failed across both phases (LESSONS.md says 5 of 15, the Phase 1 count). Wording about the machine: the runs were measured on an Apple M4 with 16 GB, the chip and memory of the base Mac mini.
 - `docs/MODELS.md` and the generator text in `scripts/collect_results.py` were changed by hand to say "public"; the generator itself was not run (see **Now**).
 - Patrick: "Push merge to main." The work branch (`claude/modest-goldberg-iqs7zf`, four commits plus this note) was fast-forwarded into `main`, so the new README is the repository's front page.
+
+## December 23
+
+- Patrick asked for a summary of what we have, future directions, whether this machine can run more experiments, and what insights the results hold. The work ran in a cloud session. No training was run and nothing on the Mac was touched.
+- **Re-read the saved predictions** ([`scripts/insights.py`](scripts/insights.py), [write-up](docs/insights/README.md), [page](docs/pages/insights/index.html)). The main findings:
+  - A small model that asks the zero-shot 4B only when unsure gains 4.7 to 10.3 points on new sources. Three of five recipes keep their in-domain accuracy.
+  - 1.7B beats 0.6B by 3 to 13 points on the five never-seen suites, against 3.4 on transfer-v4.
+  - Going from 1,000 to 15,576 questions adds 11.9 points in domain and 2.0 on new sources.
+  - With the deciding fact removed, the 1.7B adapter is still over 80% confident on half the questions; its distilled twin on 18%.
+- **Two new inference probes** on `tino-adapter` and `tino-distil`. Adding the day count to date questions lifts the trained return-window rule clearly for `tino-adapter` only, and hardly moves the untrained deadline rule. Averaging four option orders does not help.
+- **A correction to carry into the write-up.** RESEARCH.md and LESSONS.md say 1,000 questions is below the data floor. The second full fine-tune seed at that size did train (0.673 / 0.572 on development).
+- **H1–H6** have verdicts in the write-up: H2 and most of H3 refuted; H1, H4 and H5 partly hold; H6 mixed.
+- Next: Patrick picks from the experiment list. First suggestion: many rule templates instead of eight.
