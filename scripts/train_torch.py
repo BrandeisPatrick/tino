@@ -16,6 +16,7 @@ a list of jobs this way, in legs.
     uv run --no-sync python scripts/train_torch.py --resume <run id>
 """
 import argparse
+import ctypes
 import json
 import math
 import os
@@ -48,12 +49,21 @@ class MemoryAbort(RuntimeError):
     pass
 
 
+def release_memory():
+    """Return the freed memory that the allocator keeps to the system: jemalloc's when it is preloaded, else glibc's."""
+    lib = ctypes.CDLL(None)
+    if hasattr(lib, "mallctl"):
+        return lib.mallctl(b"arena.4096.purge", None, None, None, ctypes.c_size_t(0))  # 4096: every arena
+    return lib.malloc_trim(0)
+
+
 class MemoryGuard:
-    """The free-memory limits of tino/guard.py, read from /proc/meminfo. There is no swap here to watch."""
+    """The free-memory limits of tino/guard.py, read from /proc/meminfo. There is no swap here to watch. Ten points above
+    the pause level this process first hands back the memory it has freed but still holds: waiting cannot free that."""
 
     def __init__(self, pause_free_pct=25, abort_free_pct=12, max_pause_min=30, **_):
         self.pause, self.abort, self.max_pause = pause_free_pct, abort_free_pct, max_pause_min * 60
-        self.paused = 0.0
+        self.paused, self.released = 0.0, 0
 
     @staticmethod
     def free_pct():
@@ -62,12 +72,18 @@ class MemoryGuard:
 
     def snapshot(self):
         rss = next(int(x.split()[1]) for x in open("/proc/self/status") if x.startswith("VmRSS"))
-        return {"free_pct": round(self.free_pct(), 1), "rss_gb": round(rss / 2**20, 2), "paused_sec": round(self.paused)}
+        return {"free_pct": round(self.free_pct(), 1), "rss_gb": round(rss / 2**20, 2), "paused_sec": round(self.paused), "released": self.released}
 
     def check(self):
         f = self.free_pct()
+        if f < self.pause + 10:
+            release_memory()
+            self.released += 1
+            f = self.free_pct()
         if f < self.abort:
             raise MemoryAbort(f"free memory at {f:.0f}% (abort below {self.abort}%)")
+        if f < self.pause:
+            print(f"[guard] {f:.0f}% free, pausing", flush=True)
         while f < self.pause:
             if self.paused > self.max_pause:
                 raise MemoryAbort(f"paused for more than {self.max_pause / 60:.0f} min waiting for memory")

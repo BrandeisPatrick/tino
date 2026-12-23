@@ -1,0 +1,2 @@
+{"step": 111, "reason": "paused for more than 30 min waiting for memory", "free_pct": 24.9, "rss_gb": 12.63, "paused_sec": 1810}
+{"step": 222, "reason": "paused for more than 30 min waiting for memory", "free_pct": 24.9, "rss_gb": 12.64, "paused_sec": 1810}
