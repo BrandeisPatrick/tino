@@ -23,10 +23,17 @@ def code_state():
 
 
 def environment():
+    info = {"python": platform.python_version(), "machine": platform.machine(), "os": platform.platform()}
+    if platform.system() == "Linux":  # scripts/train_torch.py
+        import torch
+        import transformers
+        cpu = [line.split(":", 1)[1].strip() for line in open("/proc/cpuinfo") if line.startswith("model name")]
+        mem = next(int(line.split()[1]) for line in open("/proc/meminfo") if line.startswith("MemTotal"))
+        return info | {"torch": torch.__version__, "transformers": transformers.__version__, "chip": cpu[0], "cores": len(cpu),
+                       "memory_gb": round(mem / 2**20)}
     import mlx.core as mx
     import mlx_lm
-    info = {"python": platform.python_version(), "mlx": mx.__version__, "mlx_lm": mlx_lm.__version__,
-            "machine": platform.machine(), "os": platform.platform()}
+    info |= {"mlx": mx.__version__, "mlx_lm": mlx_lm.__version__}
     try:
         info["chip"] = subprocess.run(["sysctl", "-n", "machdep.cpu.brand_string"], capture_output=True, text=True).stdout.strip()
         info["memory_gb"] = round(int(subprocess.run(["sysctl", "-n", "hw.memsize"], capture_output=True, text=True).stdout) / 2**30)
@@ -57,6 +64,23 @@ class Run:
                     self.wandb = wandb.init(project="tino", name=self.id, config=config, dir=os.path.join(REPO_ROOT, ".wandb"))
             except Exception:
                 self.wandb = None
+
+    @classmethod
+    def reopen(cls, run_id, sync=True):
+        """An interrupted run's directory, to continue its record. The code version of the restart is logged."""
+        self = cls.__new__(cls)
+        self.id, self.dir, self.rel = run_id, os.path.join(REPO_ROOT, "runs", run_id), os.path.join("runs", run_id)
+        self.sync_enabled, self.wandb = sync, None
+        self.log("resumes.jsonl", {"at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "code": code_state(), "environment": environment()})
+        return self
+
+    def trim(self, step):
+        """Drop log lines past `step`: a resumed run repeats the steps after its last saved state."""
+        for name in ("train_log.jsonl", "evals.jsonl", "resources.jsonl"):
+            path = os.path.join(self.dir, name)
+            if os.path.exists(path):
+                keep = [line for line in open(path) if json.loads(line)["step"] <= step]
+                open(path, "w").writelines(keep)
 
     def write(self, name, obj):
         with open(os.path.join(self.dir, name), "w") as f:
