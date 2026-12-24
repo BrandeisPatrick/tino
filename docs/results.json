@@ -1,9 +1,9 @@
 {
  "summary": {
   "generated": "2026-12-23",
-  "runs_total": 87,
-  "runs_finished_nonsmoke": 69,
-  "train_hours_nonsmoke": 163.2,
+  "runs_total": 89,
+  "runs_finished_nonsmoke": 70,
+  "train_hours_nonsmoke": 167.7,
   "published_models": [
    "BrandeisPatrick/tino-finetuned",
    "BrandeisPatrick/tino-adapter",
@@ -11,7 +11,7 @@
    "BrandeisPatrick/tino-adapter-post",
    "BrandeisPatrick/tino-distil-a1"
   ],
-  "timeline_events": 165
+  "timeline_events": 174
  },
  "runs": [
   {
@@ -9317,6 +9317,124 @@
    "has_predictions": true
   },
   {
+   "id": "20261223-145614-tino-adapter-cloud",
+   "name": "tino-adapter-cloud",
+   "started": "20261223-145614",
+   "smoke": false,
+   "dir": "runs/20261223-145614-tino-adapter-cloud",
+   "code_commit": "1253c4d2",
+   "code_dirty": false,
+   "kind": "training",
+   "method": "lora",
+   "base_model": "Qwen/Qwen3-0.6B-Base",
+   "base_revision": "da87bfb6",
+   "seed": 0,
+   "epochs": 2,
+   "train_limit": null,
+   "lora": {
+    "rank": 16,
+    "scale": 2.0,
+    "dropout": 0.05
+   },
+   "alpha": null,
+   "backbone_lr": 0.0001,
+   "brier_weight": null,
+   "status": "finished",
+   "metrics": {
+    "decision-v7/development": {
+     "acc": 0.7909,
+     "brier": 0.3135,
+     "ece_raw": 0.0947,
+     "ece_cal": 0.0474,
+     "ms": 107,
+     "n": 1468
+    },
+    "decision-v7/test": {
+     "acc": 0.8097,
+     "brier": 0.2839,
+     "ece_raw": 0.0998,
+     "ece_cal": 0.0269,
+     "ms": 106,
+     "n": 1440
+    },
+    "transfer-v4/development": {
+     "acc": 0.5877,
+     "brier": 0.5719,
+     "ece_raw": 0.213,
+     "ece_cal": 0.098,
+     "ms": 60,
+     "n": 764
+    },
+    "transfer-v4/test": {
+     "acc": 0.623,
+     "brier": 0.5435,
+     "ece_raw": 0.1828,
+     "ece_cal": 0.0766,
+     "ms": 64,
+     "n": 764
+    },
+    "transfer-v9/test": {
+     "acc": 0.5419,
+     "brier": 0.6519,
+     "ece_raw": 0.2271,
+     "ece_cal": 0.101,
+     "ms": 70,
+     "n": 1264
+    }
+   },
+   "temperature": 2.052,
+   "best_step": 2881,
+   "train_minutes": 268,
+   "trainable_params": 10617344,
+   "by_type_test": {
+    "choice": 0.8635,
+    "noul": 0.8631,
+    "score": 0.5417
+   },
+   "dev_curve": [
+    [
+     360,
+     0.6676
+    ],
+    [
+     720,
+     0.7282
+    ],
+    [
+     1080,
+     0.7759
+    ],
+    [
+     1440,
+     0.7766
+    ],
+    [
+     1800,
+     0.7834
+    ],
+    [
+     2160,
+     0.7881
+    ],
+    [
+     2520,
+     0.7861
+    ],
+    [
+     2880,
+     0.7881
+    ],
+    [
+     2881,
+     0.7909
+    ]
+   ],
+   "collapsed": false,
+   "peak_gb": 11.55,
+   "min_free_pct": 24.5,
+   "has_predictions": true
+  },
+  {
    "id": "20261223-194403-tino-adapter-cloud-smoke",
    "name": "tino-adapter-cloud-smoke",
    "started": "20261223-194403",
@@ -9408,6 +9526,33 @@
    "peak_gb": 11.05,
    "min_free_pct": 34.3,
    "has_predictions": true
+  },
+  {
+   "id": "20261223-204236-tino-distil-cloud",
+   "name": "tino-distil-cloud",
+   "started": "20261223-204236",
+   "smoke": false,
+   "dir": "runs/20261223-204236-tino-distil-cloud",
+   "code_commit": "32c15e49",
+   "code_dirty": false,
+   "kind": "training",
+   "method": "lora + distillation",
+   "base_model": "Qwen/Qwen3-0.6B-Base",
+   "base_revision": "da87bfb6",
+   "seed": 0,
+   "epochs": 2,
+   "train_limit": null,
+   "lora": {
+    "rank": 16,
+    "scale": 2.0,
+    "dropout": 0.05
+   },
+   "alpha": 0.5,
+   "backbone_lr": 0.0001,
+   "brier_weight": null,
+   "status": "incomplete",
+   "metrics": {},
+   "has_predictions": false
   }
  ]
 }

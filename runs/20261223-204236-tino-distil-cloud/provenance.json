@@ -1,0 +1,19 @@
+{
+ "run_id": "20261223-204236-tino-distil-cloud",
+ "code": {
+  "commit": "32c15e490ccb8d76a3a727fefdcc04ac020fdedc",
+  "dirty": false,
+  "dirty_files": []
+ },
+ "environment": {
+  "python": "3.12.3",
+  "machine": "x86_64",
+  "os": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "torch": "2.16.0+cu132",
+  "transformers": "5.20.2",
+  "chip": "Intel(R) Xeon(R) Processor",
+  "cores": 4,
+  "memory_gb": 16
+ },
+ "started": "2026-12-23T20:42:37-0500"
+}

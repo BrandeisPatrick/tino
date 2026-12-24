@@ -62,9 +62,9 @@ td b{display:block}td.first b{color:var(--red)}
 <div><div class="key"><span><i></i>As written</span><span><i class="r"></i>Day count added</span></div><svg id="days" role="img" aria-label="Accuracy on date rules before and after adding the day count"></svg><small>New experiment, run today on the two released 0.6B adapter models. 64 return and 80 deadline questions.</small></div></section>
 
 <section><div><h2>Yes, I can run more</h2>
-<p>This cloud container nearly keeps up with the Mac, and leaves the Mac free.</p></div>
+<p>This cloud container trains at a little over half the Mac's speed, and leaves the Mac free.</p></div>
 <div><div class="key"><span><i></i>Mac M4</span><span><i class="r"></i>Cloud container, 4 CPU cores</span></div><div id="mach"></div>
-<small>The cloud training time is estimated from a 10-step benchmark. Real training here first needs a PyTorch trainer checked against a Mac run.</small></div></section>
+<small>The cloud training time is from the first full run here, December 23. It scored 81.0% on familiar questions and 62.3% on new sources, inside the range of the Mac's four runs.</small></div></section>
 
 <section><div><h2>What I would run next</h2></div>
 <div><table class="stack"><thead><tr><th>Experiment</th><th>Mac time</th><th>Settles</th></tr></thead><tbody id="next"></tbody></table></div>
@@ -77,7 +77,7 @@ const size=[['SemIf',60.1,72.6,'+7.9 to +16.9',12.6],['Public trio',52.3,64.3,'+
 const data=[[1000,67.3,57.2],[4000,75.9,57.8],[15576,79.2,59.2]];
 const miss=[['1.7B, gold labels',50,'Three seeds.'],['1.7B, half teacher',18,'Two seeds.',1],['0.6B, gold labels',35,'Three seeds.'],['0.6B, half teacher',20,'Three seeds.',1]];
 const days=[['Return window, tino-adapter',75.0,96.9,'+12.5 to +32.8',21.9],['Return window, tino-distil',76.6,84.4,'−6.2 to +21.9',7.8],['Deadline, tino-adapter',26.3,27.5,'+0.0 to +3.8',1.2],['Deadline, tino-distil',28.8,37.5,'+2.5 to +16.2',8.8]];
-const mach=[['Answer one question',.05,.09,' s','0.6B model, new-source questions'],['Train one full 0.6B model',2.6,3.4,' h','Mac measured; cloud estimated']];
+const mach=[['Answer one question',.05,.09,' s','0.6B model, new-source questions'],['Train one full 0.6B model',2.6,4.5,' h','Both measured']];
 const next=[['Many rule templates, not eight','about 8 h','Can a small model learn to follow a rule it has never seen?'],['Same data size, many more sources','about 8 h','Is variety what new-source accuracy needs?'],['Train on "the fact is missing"','about 8 h','Can it learn to say it cannot tell?'],['Test the 4B helper on the unseen suites','20 min','Does the +8.6 hold on fresh questions?'],['Two more 0.6B control runs','5.3 h','Is the size gain on the main test real?']];
 const row=(n,t,inner,hot)=>`<div class="row ${hot?'hot':''}" tabindex="0" data-t="${t}"><span>${n}</span><div class="track">${inner}</div></div>`;
 const sg=v=>(v<0?'−':'+')+Math.abs(v).toFixed(1);

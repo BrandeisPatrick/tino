@@ -108,9 +108,17 @@ Four Xeon cores, 16 GB, no GPU. MLX is very slow here, so `scripts/torch_probes.
 | Fidelity, `tino-distil`, 110 questions, fp32 | reference | largest logit difference 0.0001, no answer changed |
 | 0.6B inference, transfer-v4, per question | 0.05 s | 0.09 s in bf16 (one answer in 110 changed) |
 | 0.6B adapter training, bf16, per step | 3.2 s | 4.3 s (10-step benchmark) |
-| Full-data 0.6B run | 2.6 h measured | about 3.4 h, estimated from the benchmark |
+| Full-data 0.6B run | 2.6 h measured | 4.5 h measured (the 10-step benchmark had suggested 3.4) |
 
-Training here needs a PyTorch trainer, which does not exist yet. It would have to reproduce one Mac run first, and to push checkpoints to the Hub as it goes, because the container is temporary.
+The PyTorch trainer now exists ([`scripts/train_torch.py`](../../scripts/train_torch.py)), and its [first full run](../../runs/20261223-145614-tino-adapter-cloud) finished on December 23. Against the Mac's four runs of the same recipe:
+
+| Test accuracy | Cloud | Mac, four runs |
+|---|---|---|
+| decision-v7 | 0.810 | 0.804 to 0.818 |
+| transfer-v4 | 0.623 | 0.613 to 0.661 |
+| transfer-v9 | 0.542 | 0.548 to 0.574 |
+
+It is inside the Mac's range on the first two and 0.6 points under the lowest on the third. It disagrees with each Mac run on as many questions (8%, 18 to 24% and 17 to 21%) as they do with each other (8 to 9%, 14 to 22% and 15 to 20%). One run cannot rule out a small shortfall; seeds 1 and 2 are queued.
 
 ## Suggested next experiments
 
@@ -120,4 +128,4 @@ Times are Mac hours from measured runs, for three seeds unless stated.
 2. **Same number of questions from many more sources** (about 8 h plus data work). Finding 3 says volume from the same sources is spent.
 3. **Train on "the fact is missing"** (about 8 h). Remove the deciding sentence from training records and use an even target. The 110 pairs from finding 4 are the test.
 4. **Build the 4B fallback into `tino/api.py`** (no training). Confirm finding 1 on the never-seen suites, which needs 4B labels for them (about 20 minutes).
-5. **Two more bf16 seeds at 0.6B** (5.3 h). Settles whether the size gain on transfer-v4 is real.
+5. **Two more bf16 seeds at 0.6B** (5.3 h). Settles whether the size gain on transfer-v4 is real. The cloud rerun's three label-trained seeds are bf16 and serve this purpose.
