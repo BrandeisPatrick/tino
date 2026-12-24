@@ -1,10 +1,13 @@
 # The rerun on the cloud machine, in the order the jobs run (scripts/cloud_queue.py). bf16 backbone, as in the Mac's
-# tino-adapter-bf16. The first job is the check of the trainer: its Mac counterpart is runs/20261102-210717-tino-adapter-bf16.
-# Seed 0 of both recipes ran with standard dropout. From seed 1 on, torch_grad_checkpoint=true redraws the dropout masks in
-# the backward pass, as MLX did on the Mac (names with -ck; see scripts/train_torch.py and JOURNAL.md, December 24).
+# tino-adapter-bf16. The options are explained in scripts/train_torch.py, the reasons in JOURNAL.md, December 24.
+# Seed 0 of both recipes: standard dropout, starting weights drawn by PyTorch.
 configs/tino-adapter.json name=tino-adapter-cloud    seed=0 dtype=bfloat16 eval_token_budget=2048
 configs/tino-distil.json  name=tino-distil-cloud     seed=0 dtype=bfloat16 eval_token_budget=2048
+# -ck: dropout masks redrawn in the backward pass, as MLX did on the Mac.
 configs/tino-adapter.json name=tino-adapter-cloud-ck-s1 seed=1 dtype=bfloat16 eval_token_budget=2048 torch_grad_checkpoint=true
-configs/tino-distil.json  name=tino-distil-cloud-ck-s1 seed=1 dtype=bfloat16 eval_token_budget=2048 torch_grad_checkpoint=true
-configs/tino-adapter.json name=tino-adapter-cloud-ck-s2 seed=2 dtype=bfloat16 eval_token_budget=2048 torch_grad_checkpoint=true
-configs/tino-distil.json  name=tino-distil-cloud-ck-s2 seed=2 dtype=bfloat16 eval_token_budget=2048 torch_grad_checkpoint=true
+# -macstart: that, and the starting weights of the Mac's run with the same seed. The first one repeats the job above, to tell
+# an unlucky start from a fault in the trainer.
+configs/tino-adapter.json name=tino-adapter-cloud-macstart-s1 seed=1 dtype=bfloat16 eval_token_budget=2048 torch_grad_checkpoint=true mlx_start=true
+configs/tino-distil.json  name=tino-distil-cloud-macstart-s1  seed=1 dtype=bfloat16 eval_token_budget=2048 torch_grad_checkpoint=true mlx_start=true
+configs/tino-adapter.json name=tino-adapter-cloud-macstart-s2 seed=2 dtype=bfloat16 eval_token_budget=2048 torch_grad_checkpoint=true mlx_start=true
+configs/tino-distil.json  name=tino-distil-cloud-macstart-s2  seed=2 dtype=bfloat16 eval_token_budget=2048 torch_grad_checkpoint=true mlx_start=true

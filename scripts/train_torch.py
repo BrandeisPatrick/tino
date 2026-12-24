@@ -10,6 +10,10 @@ Set torch_grad_checkpoint=true to train as the Mac did. There every layer is rec
 new dropout masks for it, so the gradients use other masks than the loss. The recomputation here does the same, 30% slower.
 Without it the masks are the same in both, which is standard dropout.
 
+Set mlx_start=true to begin from the weights the Mac draws for the same seed: MLX's generator gives the same numbers on
+both machines. The question order already depends on the seed alone, so such a run differs from the Mac's run of that seed
+only in its dropout masks and in rounding. Without it PyTorch draws the starting weights, which makes it another seed.
+
 `--check` tests the optimizer, the schedule and the loss against MLX; scripts/check_torch.py tests the whole model.
 
 Checkpoints use the same format, so tino/api.py loads them on the Mac. The training state is saved every
@@ -27,6 +31,7 @@ import math
 import os
 import random
 import sys
+import tempfile
 import time
 
 os.environ.setdefault("HF_HUB_DISABLE_XET", "1")  # plain HTTPS downloads; the xet host is not on the allow list
@@ -259,6 +264,17 @@ def load_model(cfg):
     return model, AutoTokenizer.from_pretrained(path), json.load(open(f"{path}/config.json"))
 
 
+def mlx_start(cfg, out_dir):
+    """Write the LoRA and head weights that scripts/train.py starts from with this seed. The backbone is never read."""
+    import mlx.core as mx
+    from mlx.utils import tree_flatten
+
+    from tino.model import apply_lora, load_base
+    mx.random.seed(cfg["seed"])
+    model = apply_lora(load_base(cfg["base_model"], cfg["base_revision"], cfg["pointer_dim"])[0], cfg["lora"])
+    mx.save_safetensors(f"{out_dir}/model.safetensors", dict(tree_flatten(model.trainable_parameters())))
+
+
 def save_checkpoint(model, out_dir, tok, base_config, meta):
     from safetensors.torch import save_file
     os.makedirs(out_dir, exist_ok=True)
@@ -370,6 +386,10 @@ def main():
     MASKS.bit_generator.state = np.random.SFC64(cfg["seed"]).state
     guard = MemoryGuard(**cfg.get("guard", {}))
     model, tok, base_config = load_model(cfg)
+    if cfg.get("mlx_start") and not state:
+        with tempfile.TemporaryDirectory() as d:
+            mlx_start(cfg, d)
+            load_weights(model, d)
     params = model.trainable()
     enc = Encoder(tok, cfg["max_state"], cfg["max_row"])
 
