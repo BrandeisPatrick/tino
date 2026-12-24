@@ -121,3 +121,6 @@
 {"step": 2420, "free_pct": 29.9, "rss_gb": 11.35, "paused_sec": 0, "released": 669}
 {"step": 2440, "free_pct": 35.9, "rss_gb": 10.36, "paused_sec": 0, "released": 686}
 {"step": 2460, "free_pct": 53.1, "rss_gb": 8.08, "paused_sec": 0, "released": 0}
+{"step": 2480, "free_pct": 49.2, "rss_gb": 8.72, "paused_sec": 0, "released": 0}
+{"step": 2500, "free_pct": 47.4, "rss_gb": 9.05, "paused_sec": 0, "released": 0}
+{"step": 2520, "free_pct": 45.0, "rss_gb": 9.46, "paused_sec": 0, "released": 0}
