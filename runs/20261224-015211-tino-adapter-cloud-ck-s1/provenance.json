@@ -1,0 +1,19 @@
+{
+ "run_id": "20261224-015211-tino-adapter-cloud-ck-s1",
+ "code": {
+  "commit": "084d4fd06d45ab35dcff3562329c94a99f78657f",
+  "dirty": false,
+  "dirty_files": []
+ },
+ "environment": {
+  "python": "3.12.3",
+  "machine": "x86_64",
+  "os": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "torch": "2.16.0+cu132",
+  "transformers": "5.20.2",
+  "chip": "Intel(R) Xeon(R) Processor",
+  "cores": 4,
+  "memory_gb": 16
+ },
+ "started": "2026-12-24T01:52:12-0500"
+}

@@ -1,7 +1,7 @@
 {
  "summary": {
   "generated": "2026-12-24",
-  "runs_total": 90,
+  "runs_total": 92,
   "runs_finished_nonsmoke": 71,
   "train_hours_nonsmoke": 172.0,
   "published_models": [
@@ -11,7 +11,7 @@
    "BrandeisPatrick/tino-adapter-post",
    "BrandeisPatrick/tino-distil-a1"
   ],
-  "timeline_events": 180
+  "timeline_events": 184
  },
  "runs": [
   {
@@ -9652,6 +9652,129 @@
    "smoke": false,
    "dir": "runs/20261224-011140-tino-adapter-cloud-s1",
    "code_commit": "dc04404b",
+   "code_dirty": false,
+   "kind": "training",
+   "method": "lora",
+   "base_model": "Qwen/Qwen3-0.6B-Base",
+   "base_revision": "da87bfb6",
+   "seed": 1,
+   "epochs": 2,
+   "train_limit": null,
+   "lora": {
+    "rank": 16,
+    "scale": 2.0,
+    "dropout": 0.05
+   },
+   "alpha": null,
+   "backbone_lr": 0.0001,
+   "brier_weight": null,
+   "status": "stopped",
+   "stopped_reason": "stopped by hand two minutes in, before the first evaluation, to match the Mac's dropout under gradient checkpointing (JOURNAL.md, December 24); replaced by tino-adapter-cloud-ck-s1",
+   "metrics": {},
+   "peak_gb": 8.97,
+   "min_free_pct": 46.6,
+   "has_predictions": false
+  },
+  {
+   "id": "20261224-014646-tino-adapter-cloud-ck-smoke",
+   "name": "tino-adapter-cloud-ck-smoke",
+   "started": "20261224-014646",
+   "smoke": true,
+   "dir": "runs/20261224-014646-tino-adapter-cloud-ck-smoke",
+   "code_commit": "0d6043da",
+   "code_dirty": true,
+   "kind": "training",
+   "method": "lora",
+   "base_model": "Qwen/Qwen3-0.6B-Base",
+   "base_revision": "da87bfb6",
+   "seed": 0,
+   "epochs": 2,
+   "train_limit": null,
+   "lora": {
+    "rank": 16,
+    "scale": 2.0,
+    "dropout": 0.05
+   },
+   "alpha": null,
+   "backbone_lr": 0.0001,
+   "brier_weight": null,
+   "status": "finished",
+   "metrics": {
+    "decision-v7/development": {
+     "acc": 0.05,
+     "brier": 0.9967,
+     "ece_raw": 0.2238,
+     "ece_cal": 0.0659,
+     "ms": 385,
+     "n": 100
+    },
+    "decision-v7/test": {
+     "acc": 0.09,
+     "brier": 0.9921,
+     "ece_raw": 0.1959,
+     "ece_cal": 0.026,
+     "ms": 400,
+     "n": 100
+    },
+    "transfer-v4/development": {
+     "acc": 0.22,
+     "brier": 0.7705,
+     "ece_raw": 0.0714,
+     "ece_cal": 0.0312,
+     "ms": 62,
+     "n": 100
+    },
+    "transfer-v4/test": {
+     "acc": 0.2,
+     "brier": 0.7707,
+     "ece_raw": 0.112,
+     "ece_cal": 0.0368,
+     "ms": 77,
+     "n": 100
+    },
+    "transfer-v9/test": {
+     "acc": 0.2,
+     "brier": 0.7707,
+     "ece_raw": 0.112,
+     "ece_cal": 0.0368,
+     "ms": 71,
+     "n": 100
+    }
+   },
+   "temperature": 16.258,
+   "best_step": 12,
+   "train_minutes": 3,
+   "trainable_params": 10617344,
+   "by_type_test": {
+    "choice": 0.0,
+    "noul": 0.45
+   },
+   "dev_curve": [
+    [
+     12,
+     0.35
+    ],
+    [
+     24,
+     0.3417
+    ],
+    [
+     25,
+     0.35
+    ]
+   ],
+   "collapsed": false,
+   "peak_gb": 3.45,
+   "min_free_pct": 82.9,
+   "has_predictions": true
+  },
+  {
+   "id": "20261224-015211-tino-adapter-cloud-ck-s1",
+   "name": "tino-adapter-cloud-ck-s1",
+   "started": "20261224-015211",
+   "smoke": false,
+   "dir": "runs/20261224-015211-tino-adapter-cloud-ck-s1",
+   "code_commit": "084d4fd0",
    "code_dirty": false,
    "kind": "training",
    "method": "lora",

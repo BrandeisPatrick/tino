@@ -118,7 +118,7 @@ The PyTorch trainer now exists ([`scripts/train_torch.py`](../../scripts/train_t
 | transfer-v4 | 0.623 | 0.613 to 0.661 |
 | transfer-v9 | 0.542 | 0.548 to 0.574 |
 
-It is inside the Mac's range on the first two and 0.6 points under the lowest on the third. It disagrees with each Mac run on as many questions (8%, 18 to 24% and 17 to 21%) as they do with each other (8 to 9%, 14 to 22% and 15 to 20%). One run cannot rule out a small shortfall; seeds 1 and 2 are queued.
+It is inside the Mac's range on the first two and 0.6 points under the lowest on the third. It disagrees with each Mac run on as many questions (8%, 18 to 24% and 17 to 21%) as they do with each other (8 to 9%, 14 to 22% and 15 to 20%). One run cannot rule out a small shortfall. This run also used standard dropout, while the Mac's runs redrew the dropout masks in the backward pass (see the journal, December 24); seeds 1 and 2 follow the Mac, which takes about 6 hours per run instead of 4.5.
 
 ## Suggested next experiments
 
