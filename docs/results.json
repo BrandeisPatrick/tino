@@ -1,9 +1,9 @@
 {
  "summary": {
-  "generated": "2026-12-23",
-  "runs_total": 89,
-  "runs_finished_nonsmoke": 70,
-  "train_hours_nonsmoke": 167.7,
+  "generated": "2026-12-24",
+  "runs_total": 90,
+  "runs_finished_nonsmoke": 71,
+  "train_hours_nonsmoke": 172.0,
   "published_models": [
    "BrandeisPatrick/tino-finetuned",
    "BrandeisPatrick/tino-adapter",
@@ -11,7 +11,7 @@
    "BrandeisPatrick/tino-adapter-post",
    "BrandeisPatrick/tino-distil-a1"
   ],
-  "timeline_events": 174
+  "timeline_events": 180
  },
  "runs": [
   {
@@ -9548,6 +9548,124 @@
     "dropout": 0.05
    },
    "alpha": 0.5,
+   "backbone_lr": 0.0001,
+   "brier_weight": null,
+   "status": "finished",
+   "metrics": {
+    "decision-v7/development": {
+     "acc": 0.7909,
+     "brier": 0.2854,
+     "ece_raw": 0.0428,
+     "ece_cal": 0.0486,
+     "ms": 111,
+     "n": 1468
+    },
+    "decision-v7/test": {
+     "acc": 0.8167,
+     "brier": 0.2707,
+     "ece_raw": 0.0485,
+     "ece_cal": 0.0342,
+     "ms": 114,
+     "n": 1440
+    },
+    "transfer-v4/development": {
+     "acc": 0.5942,
+     "brier": 0.4834,
+     "ece_raw": 0.0509,
+     "ece_cal": 0.0701,
+     "ms": 61,
+     "n": 764
+    },
+    "transfer-v4/test": {
+     "acc": 0.6086,
+     "brier": 0.4689,
+     "ece_raw": 0.0534,
+     "ece_cal": 0.0724,
+     "ms": 64,
+     "n": 764
+    },
+    "transfer-v9/test": {
+     "acc": 0.5356,
+     "brier": 0.5447,
+     "ece_raw": 0.0573,
+     "ece_cal": 0.0785,
+     "ms": 73,
+     "n": 1264
+    }
+   },
+   "temperature": 0.822,
+   "best_step": 2881,
+   "train_minutes": 257,
+   "trainable_params": 10617344,
+   "by_type_test": {
+    "choice": 0.8549,
+    "noul": 0.871,
+    "score": 0.5917
+   },
+   "dev_curve": [
+    [
+     360,
+     0.6989
+    ],
+    [
+     720,
+     0.7595
+    ],
+    [
+     1080,
+     0.767
+    ],
+    [
+     1440,
+     0.7793
+    ],
+    [
+     1800,
+     0.7875
+    ],
+    [
+     2160,
+     0.7902
+    ],
+    [
+     2520,
+     0.7875
+    ],
+    [
+     2880,
+     0.7868
+    ],
+    [
+     2881,
+     0.7909
+    ]
+   ],
+   "collapsed": false,
+   "peak_gb": 11.4,
+   "min_free_pct": 24.7,
+   "has_predictions": true
+  },
+  {
+   "id": "20261224-011140-tino-adapter-cloud-s1",
+   "name": "tino-adapter-cloud-s1",
+   "started": "20261224-011140",
+   "smoke": false,
+   "dir": "runs/20261224-011140-tino-adapter-cloud-s1",
+   "code_commit": "dc04404b",
+   "code_dirty": false,
+   "kind": "training",
+   "method": "lora",
+   "base_model": "Qwen/Qwen3-0.6B-Base",
+   "base_revision": "da87bfb6",
+   "seed": 1,
+   "epochs": 2,
+   "train_limit": null,
+   "lora": {
+    "rank": 16,
+    "scale": 2.0,
+    "dropout": 0.05
+   },
+   "alpha": null,
    "backbone_lr": 0.0001,
    "brier_weight": null,
    "status": "incomplete",
