@@ -1,8 +1,10 @@
 # The rerun on the cloud machine, in the order the jobs run (scripts/cloud_queue.py). bf16 backbone, as in the Mac's
 # tino-adapter-bf16. The first job is the check of the trainer: its Mac counterpart is runs/20261102-210717-tino-adapter-bf16.
+# Seed 0 of both recipes ran with standard dropout. From seed 1 on, torch_grad_checkpoint=true redraws the dropout masks in
+# the backward pass, as MLX did on the Mac (names with -ck; see scripts/train_torch.py and JOURNAL.md, December 24).
 configs/tino-adapter.json name=tino-adapter-cloud    seed=0 dtype=bfloat16 eval_token_budget=2048
 configs/tino-distil.json  name=tino-distil-cloud     seed=0 dtype=bfloat16 eval_token_budget=2048
-configs/tino-adapter.json name=tino-adapter-cloud-s1 seed=1 dtype=bfloat16 eval_token_budget=2048
-configs/tino-distil.json  name=tino-distil-cloud-s1  seed=1 dtype=bfloat16 eval_token_budget=2048
-configs/tino-adapter.json name=tino-adapter-cloud-s2 seed=2 dtype=bfloat16 eval_token_budget=2048
-configs/tino-distil.json  name=tino-distil-cloud-s2  seed=2 dtype=bfloat16 eval_token_budget=2048
+configs/tino-adapter.json name=tino-adapter-cloud-ck-s1 seed=1 dtype=bfloat16 eval_token_budget=2048 torch_grad_checkpoint=true
+configs/tino-distil.json  name=tino-distil-cloud-ck-s1 seed=1 dtype=bfloat16 eval_token_budget=2048 torch_grad_checkpoint=true
+configs/tino-adapter.json name=tino-adapter-cloud-ck-s2 seed=2 dtype=bfloat16 eval_token_budget=2048 torch_grad_checkpoint=true
+configs/tino-distil.json  name=tino-distil-cloud-ck-s2 seed=2 dtype=bfloat16 eval_token_budget=2048 torch_grad_checkpoint=true

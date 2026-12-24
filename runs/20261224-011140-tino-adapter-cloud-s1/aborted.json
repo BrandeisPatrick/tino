@@ -1,0 +1,5 @@
+{
+ "reason": "stopped by hand two minutes in, before the first evaluation, to match the Mac's dropout under gradient checkpointing (JOURNAL.md, December 24); replaced by tino-adapter-cloud-ck-s1",
+ "step": 20,
+ "recorded_by": "hand"
+}

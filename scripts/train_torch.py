@@ -5,7 +5,12 @@ where PyTorch's defaults differ from MLX's are written out here to match MLX: Ad
 learning rate read before the step count advances (so the first step has rate 0), uniform initialisation of the LoRA A
 matrices and of the head with its biases, LoRA arithmetic in fp32 over a bf16 base, and clipping by the global norm.
 Random draws differ between the two frameworks, so a run here is another seed of the recipe, not a copy of a Mac run.
-`--check` tests the optimizer, the schedule and the gradients against MLX.
+
+Set torch_grad_checkpoint=true to train as the Mac did. There every layer is recomputed in the backward pass, and MLX draws
+new dropout masks for it, so the gradients use other masks than the loss. The recomputation here does the same, 30% slower.
+Without it the masks are the same in both, which is standard dropout.
+
+`--check` tests the optimizer, the schedule and the loss against MLX; scripts/check_torch.py tests the whole model.
 
 Checkpoints use the same format, so tino/api.py loads them on the Mac. The training state is saved every
 `--save-every` steps to checkpoints/<run id>/state.pt; `--resume <run id>` continues from it. scripts/cloud_queue.py runs
