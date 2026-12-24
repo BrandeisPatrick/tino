@@ -70,3 +70,4 @@
 {"step": 1400, "free_pct": 26.9, "rss_gb": 11.14, "paused_sec": 0, "released": 640}
 {"step": 1420, "free_pct": 27.6, "rss_gb": 11.01, "paused_sec": 0, "released": 655}
 {"step": 1440, "free_pct": 27.8, "rss_gb": 10.96, "paused_sec": 0, "released": 672}
+{"step": 1460, "free_pct": 32.5, "rss_gb": 10.25, "paused_sec": 0, "released": 690}
