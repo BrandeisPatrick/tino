@@ -1,0 +1,1152 @@
+{
+ "run_id": "20261224-015211-tino-adapter-cloud-ck-s1",
+ "best_step": 2872,
+ "temperature": 1.7240198022946038,
+ "calibration_data": {
+  "repo": "jaredpalmer/kev-suites",
+  "revision": "cc4bac803e73112689ec327ffa481c519cbc7a05",
+  "file": "v7/decision-v7/calibration.jsonl",
+  "sha256": "12c2029a07d24828f5f8cc48f09f572c81457de96f3d5d16180be4c090abd5ca",
+  "manifest_checked": true,
+  "records": 968
+ },
+ "train_minutes": 320.27380594412483,
+ "trainable_params": 10617344,
+ "evals": {
+  "decision-v7/development": {
+   "raw": {
+    "n": 1468,
+    "accuracy": 0.8079019073569482,
+    "nll": 0.6310540451232579,
+    "brier": 0.2874014531270591,
+    "ece": 0.07738419481135253,
+    "confident_error": 0.05381471389645776,
+    "mean_confidence": 0.8852861021683008,
+    "macro_source_accuracy": 0.7694501707479594,
+    "by_source": {
+     "agnews": {
+      "n": 116,
+      "accuracy": 0.8706896551724138
+     },
+     "agnews_yn": {
+      "n": 184,
+      "accuracy": 0.907608695652174
+     },
+     "amazon": {
+      "n": 80,
+      "accuracy": 0.525
+     },
+     "banking77": {
+      "n": 116,
+      "accuracy": 0.8275862068965517
+     },
+     "boolq": {
+      "n": 80,
+      "accuracy": 0.75
+     },
+     "composition_atom": {
+      "n": 16,
+      "accuracy": 1.0
+     },
+     "composition_conditional": {
+      "n": 16,
+      "accuracy": 0.375
+     },
+     "composition_conjunction": {
+      "n": 16,
+      "accuracy": 0.8125
+     },
+     "composition_disjunction": {
+      "n": 16,
+      "accuracy": 0.875
+     },
+     "composition_exception": {
+      "n": 16,
+      "accuracy": 0.625
+     },
+     "composition_negation": {
+      "n": 16,
+      "accuracy": 0.75
+     },
+     "composition_nested_and": {
+      "n": 16,
+      "accuracy": 0.375
+     },
+     "composition_nested_or": {
+      "n": 16,
+      "accuracy": 0.375
+     },
+     "contrastive_age_eligibility": {
+      "n": 24,
+      "accuracy": 1.0
+     },
+     "contrastive_quantity_limit": {
+      "n": 24,
+      "accuracy": 1.0
+     },
+     "contrastive_return_window": {
+      "n": 24,
+      "accuracy": 0.7083333333333334
+     },
+     "contrastive_spend_threshold": {
+      "n": 24,
+      "accuracy": 1.0
+     },
+     "dbpedia14": {
+      "n": 116,
+      "accuracy": 0.9310344827586207
+     },
+     "imdb": {
+      "n": 80,
+      "accuracy": 0.9125
+     },
+     "mnli": {
+      "n": 116,
+      "accuracy": 0.7241379310344828
+     },
+     "sst5": {
+      "n": 80,
+      "accuracy": 0.6
+     },
+     "trec": {
+      "n": 116,
+      "accuracy": 0.9224137931034483
+     },
+     "yelp": {
+      "n": 80,
+      "accuracy": 0.6875
+     },
+     "yelp_yn": {
+      "n": 80,
+      "accuracy": 0.9125
+     }
+    },
+    "by_type": {
+     "choice": {
+      "n": 756,
+      "accuracy": 0.8293650793650794
+     },
+     "noul": {
+      "n": 472,
+      "accuracy": 0.8771186440677966
+     },
+     "score": {
+      "n": 240,
+      "accuracy": 0.6041666666666666
+     }
+    }
+   },
+   "calibrated": {
+    "n": 1468,
+    "accuracy": 0.8079019073569482,
+    "nll": 0.5116570787883529,
+    "brier": 0.2738239419615523,
+    "ece": 0.031774908144793,
+    "confident_error": 0.02656675749318801,
+    "mean_confidence": 0.8227742276744724,
+    "macro_source_accuracy": 0.7694501707479594,
+    "by_source": {
+     "agnews": {
+      "n": 116,
+      "accuracy": 0.8706896551724138
+     },
+     "agnews_yn": {
+      "n": 184,
+      "accuracy": 0.907608695652174
+     },
+     "amazon": {
+      "n": 80,
+      "accuracy": 0.525
+     },
+     "banking77": {
+      "n": 116,
+      "accuracy": 0.8275862068965517
+     },
+     "boolq": {
+      "n": 80,
+      "accuracy": 0.75
+     },
+     "composition_atom": {
+      "n": 16,
+      "accuracy": 1.0
+     },
+     "composition_conditional": {
+      "n": 16,
+      "accuracy": 0.375
+     },
+     "composition_conjunction": {
+      "n": 16,
+      "accuracy": 0.8125
+     },
+     "composition_disjunction": {
+      "n": 16,
+      "accuracy": 0.875
+     },
+     "composition_exception": {
+      "n": 16,
+      "accuracy": 0.625
+     },
+     "composition_negation": {
+      "n": 16,
+      "accuracy": 0.75
+     },
+     "composition_nested_and": {
+      "n": 16,
+      "accuracy": 0.375
+     },
+     "composition_nested_or": {
+      "n": 16,
+      "accuracy": 0.375
+     },
+     "contrastive_age_eligibility": {
+      "n": 24,
+      "accuracy": 1.0
+     },
+     "contrastive_quantity_limit": {
+      "n": 24,
+      "accuracy": 1.0
+     },
+     "contrastive_return_window": {
+      "n": 24,
+      "accuracy": 0.7083333333333334
+     },
+     "contrastive_spend_threshold": {
+      "n": 24,
+      "accuracy": 1.0
+     },
+     "dbpedia14": {
+      "n": 116,
+      "accuracy": 0.9310344827586207
+     },
+     "imdb": {
+      "n": 80,
+      "accuracy": 0.9125
+     },
+     "mnli": {
+      "n": 116,
+      "accuracy": 0.7241379310344828
+     },
+     "sst5": {
+      "n": 80,
+      "accuracy": 0.6
+     },
+     "trec": {
+      "n": 116,
+      "accuracy": 0.9224137931034483
+     },
+     "yelp": {
+      "n": 80,
+      "accuracy": 0.6875
+     },
+     "yelp_yn": {
+      "n": 80,
+      "accuracy": 0.9125
+     }
+    },
+    "by_type": {
+     "choice": {
+      "n": 756,
+      "accuracy": 0.8293650793650794
+     },
+     "noul": {
+      "n": 472,
+      "accuracy": 0.8771186440677966
+     },
+     "score": {
+      "n": 240,
+      "accuracy": 0.6041666666666666
+     }
+    }
+   },
+   "sec_per_question": 0.17877596340647187,
+   "data": {
+    "repo": "jaredpalmer/kev-suites",
+    "revision": "cc4bac803e73112689ec327ffa481c519cbc7a05",
+    "file": "v7/decision-v7/development.jsonl",
+    "sha256": "8d5765d7aec4d08c61854f4664ca79ec2ba44ed092e9b967eaf61ed86c496d9c",
+    "manifest_checked": true,
+    "records": 1204,
+    "skipped": {
+     "no_label": 0,
+     "too_long": 0
+    }
+   }
+  },
+  "decision-v7/test": {
+   "raw": {
+    "n": 1440,
+    "accuracy": 0.8180555555555555,
+    "nll": 0.5521791119781777,
+    "brier": 0.2640818190300197,
+    "ece": 0.0755787380945717,
+    "confident_error": 0.04375,
+    "mean_confidence": 0.8936342936501275,
+    "macro_source_accuracy": 0.8107782046476761,
+    "by_source": {
+     "agnews": {
+      "n": 116,
+      "accuracy": 0.896551724137931
+     },
+     "agnews_yn": {
+      "n": 184,
+      "accuracy": 0.9293478260869565
+     },
+     "amazon": {
+      "n": 80,
+      "accuracy": 0.5125
+     },
+     "banking77": {
+      "n": 116,
+      "accuracy": 0.6724137931034483
+     },
+     "boolq": {
+      "n": 80,
+      "accuracy": 0.6125
+     },
+     "contrastive_age_eligibility": {
+      "n": 40,
+      "accuracy": 1.0
+     },
+     "contrastive_quantity_limit": {
+      "n": 40,
+      "accuracy": 0.975
+     },
+     "contrastive_return_window": {
+      "n": 40,
+      "accuracy": 0.7
+     },
+     "contrastive_spend_threshold": {
+      "n": 76,
+      "accuracy": 1.0
+     },
+     "dbpedia14": {
+      "n": 116,
+      "accuracy": 0.9741379310344828
+     },
+     "imdb": {
+      "n": 80,
+      "accuracy": 0.8875
+     },
+     "mnli": {
+      "n": 116,
+      "accuracy": 0.7844827586206896
+     },
+     "sst5": {
+      "n": 80,
+      "accuracy": 0.5625
+     },
+     "trec": {
+      "n": 116,
+      "accuracy": 0.9655172413793104
+     },
+     "yelp": {
+      "n": 80,
+      "accuracy": 0.5875
+     },
+     "yelp_yn": {
+      "n": 80,
+      "accuracy": 0.9125
+     }
+    },
+    "by_type": {
+     "choice": {
+      "n": 696,
+      "accuracy": 0.8807471264367817
+     },
+     "noul": {
+      "n": 504,
+      "accuracy": 0.8571428571428571
+     },
+     "score": {
+      "n": 240,
+      "accuracy": 0.5541666666666667
+     }
+    }
+   },
+   "calibrated": {
+    "n": 1440,
+    "accuracy": 0.8180555555555555,
+    "nll": 0.4652292347250209,
+    "brier": 0.2488241237848145,
+    "ece": 0.02204280766223547,
+    "confident_error": 0.019444444444444445,
+    "mean_confidence": 0.8296743628720862,
+    "macro_source_accuracy": 0.8107782046476761,
+    "by_source": {
+     "agnews": {
+      "n": 116,
+      "accuracy": 0.896551724137931
+     },
+     "agnews_yn": {
+      "n": 184,
+      "accuracy": 0.9293478260869565
+     },
+     "amazon": {
+      "n": 80,
+      "accuracy": 0.5125
+     },
+     "banking77": {
+      "n": 116,
+      "accuracy": 0.6724137931034483
+     },
+     "boolq": {
+      "n": 80,
+      "accuracy": 0.6125
+     },
+     "contrastive_age_eligibility": {
+      "n": 40,
+      "accuracy": 1.0
+     },
+     "contrastive_quantity_limit": {
+      "n": 40,
+      "accuracy": 0.975
+     },
+     "contrastive_return_window": {
+      "n": 40,
+      "accuracy": 0.7
+     },
+     "contrastive_spend_threshold": {
+      "n": 76,
+      "accuracy": 1.0
+     },
+     "dbpedia14": {
+      "n": 116,
+      "accuracy": 0.9741379310344828
+     },
+     "imdb": {
+      "n": 80,
+      "accuracy": 0.8875
+     },
+     "mnli": {
+      "n": 116,
+      "accuracy": 0.7844827586206896
+     },
+     "sst5": {
+      "n": 80,
+      "accuracy": 0.5625
+     },
+     "trec": {
+      "n": 116,
+      "accuracy": 0.9655172413793104
+     },
+     "yelp": {
+      "n": 80,
+      "accuracy": 0.5875
+     },
+     "yelp_yn": {
+      "n": 80,
+      "accuracy": 0.9125
+     }
+    },
+    "by_type": {
+     "choice": {
+      "n": 696,
+      "accuracy": 0.8807471264367817
+     },
+     "noul": {
+      "n": 504,
+      "accuracy": 0.8571428571428571
+     },
+     "score": {
+      "n": 240,
+      "accuracy": 0.5541666666666667
+     }
+    }
+   },
+   "sec_per_question": 0.14518963446219763,
+   "data": {
+    "repo": "jaredpalmer/kev-suites",
+    "revision": "cc4bac803e73112689ec327ffa481c519cbc7a05",
+    "file": "v7/decision-v7/test.jsonl",
+    "sha256": "cd7d129a84232e0c7a4e92b4840a6dfe14c8bb93c5d1904b526fa8c085325d2d",
+    "manifest_checked": true,
+    "records": 1176,
+    "skipped": {
+     "no_label": 0,
+     "too_long": 0
+    }
+   }
+  },
+  "transfer-v4/development": {
+   "raw": {
+    "n": 764,
+    "accuracy": 0.5536649214659686,
+    "nll": 0.9575259941350759,
+    "brier": 0.5479600338029106,
+    "ece": 0.1855641723386711,
+    "confident_error": 0.061518324607329845,
+    "mean_confidence": 0.7392290938046397,
+    "macro_source_accuracy": 0.5246277429467084,
+    "by_source": {
+     "composition_held_and_or": {
+      "n": 32,
+      "accuracy": 0.5
+     },
+     "composition_held_conditional": {
+      "n": 32,
+      "accuracy": 0.4375
+     },
+     "composition_held_or_not": {
+      "n": 32,
+      "accuracy": 0.34375
+     },
+     "contrastive_authorization": {
+      "n": 40,
+      "accuracy": 0.6
+     },
+     "contrastive_deadline": {
+      "n": 40,
+      "accuracy": 0.35
+     },
+     "emotion": {
+      "n": 116,
+      "accuracy": 0.4051724137931034
+     },
+     "mmlu": {
+      "n": 116,
+      "accuracy": 0.41379310344827586
+     },
+     "paws": {
+      "n": 80,
+      "accuracy": 0.375
+     },
+     "qnli": {
+      "n": 80,
+      "accuracy": 0.7875
+     },
+     "sciq": {
+      "n": 116,
+      "accuracy": 0.8706896551724138
+     },
+     "tweet_offensive": {
+      "n": 80,
+      "accuracy": 0.6875
+     }
+    },
+    "by_type": {
+     "choice": {
+      "n": 444,
+      "accuracy": 0.5337837837837838
+     },
+     "noul": {
+      "n": 280,
+      "accuracy": 0.6142857142857143
+     },
+     "score": {
+      "n": 40,
+      "accuracy": 0.35
+     }
+    }
+   },
+   "calibrated": {
+    "n": 764,
+    "accuracy": 0.5536649214659686,
+    "nll": 0.8389753622509466,
+    "brier": 0.5015799876471667,
+    "ece": 0.10421654046938048,
+    "confident_error": 0.002617801047120419,
+    "mean_confidence": 0.6473487805428094,
+    "macro_source_accuracy": 0.5246277429467084,
+    "by_source": {
+     "composition_held_and_or": {
+      "n": 32,
+      "accuracy": 0.5
+     },
+     "composition_held_conditional": {
+      "n": 32,
+      "accuracy": 0.4375
+     },
+     "composition_held_or_not": {
+      "n": 32,
+      "accuracy": 0.34375
+     },
+     "contrastive_authorization": {
+      "n": 40,
+      "accuracy": 0.6
+     },
+     "contrastive_deadline": {
+      "n": 40,
+      "accuracy": 0.35
+     },
+     "emotion": {
+      "n": 116,
+      "accuracy": 0.4051724137931034
+     },
+     "mmlu": {
+      "n": 116,
+      "accuracy": 0.41379310344827586
+     },
+     "paws": {
+      "n": 80,
+      "accuracy": 0.375
+     },
+     "qnli": {
+      "n": 80,
+      "accuracy": 0.7875
+     },
+     "sciq": {
+      "n": 116,
+      "accuracy": 0.8706896551724138
+     },
+     "tweet_offensive": {
+      "n": 80,
+      "accuracy": 0.6875
+     }
+    },
+    "by_type": {
+     "choice": {
+      "n": 444,
+      "accuracy": 0.5337837837837838
+     },
+     "noul": {
+      "n": 280,
+      "accuracy": 0.6142857142857143
+     },
+     "score": {
+      "n": 40,
+      "accuracy": 0.35
+     }
+    }
+   },
+   "sec_per_question": 0.0713161298741845,
+   "data": {
+    "repo": "jaredpalmer/kev-suites",
+    "revision": "cc4bac803e73112689ec327ffa481c519cbc7a05",
+    "file": "v4/transfer-v4/development.jsonl",
+    "sha256": "ff374c49c6c9f15f8a56fb274b4a4857d20497eb8dd1ac07ce01560e682a5f2e",
+    "manifest_checked": true,
+    "records": 764,
+    "skipped": {
+     "no_label": 0,
+     "too_long": 0
+    }
+   }
+  },
+  "transfer-v4/test": {
+   "raw": {
+    "n": 764,
+    "accuracy": 0.5916230366492147,
+    "nll": 0.9600257130318416,
+    "brier": 0.5181178406251573,
+    "ece": 0.13748033653012975,
+    "confident_error": 0.04450261780104712,
+    "mean_confidence": 0.7250217536652332,
+    "macro_source_accuracy": 0.5563283699059561,
+    "by_source": {
+     "composition_final_combination": {
+      "n": 32,
+      "accuracy": 0.375
+     },
+     "composition_final_exception": {
+      "n": 32,
+      "accuracy": 0.5
+     },
+     "composition_final_negation": {
+      "n": 32,
+      "accuracy": 0.53125
+     },
+     "contrastive_authorization": {
+      "n": 40,
+      "accuracy": 0.525
+     },
+     "contrastive_deadline": {
+      "n": 40,
+      "accuracy": 0.325
+     },
+     "emotion": {
+      "n": 116,
+      "accuracy": 0.5086206896551724
+     },
+     "mmlu": {
+      "n": 116,
+      "accuracy": 0.3706896551724138
+     },
+     "paws": {
+      "n": 80,
+      "accuracy": 0.4375
+     },
+     "qnli": {
+      "n": 80,
+      "accuracy": 0.825
+     },
+     "sciq": {
+      "n": 116,
+      "accuracy": 0.896551724137931
+     },
+     "tweet_offensive": {
+      "n": 80,
+      "accuracy": 0.825
+     }
+    },
+    "by_type": {
+     "choice": {
+      "n": 444,
+      "accuracy": 0.5653153153153153
+     },
+     "noul": {
+      "n": 280,
+      "accuracy": 0.6714285714285714
+     },
+     "score": {
+      "n": 40,
+      "accuracy": 0.325
+     }
+    }
+   },
+   "calibrated": {
+    "n": 764,
+    "accuracy": 0.5916230366492147,
+    "nll": 0.8538032820621152,
+    "brier": 0.4879430263693486,
+    "ece": 0.053874071725891405,
+    "confident_error": 0.003926701570680628,
+    "mean_confidence": 0.6328771172398056,
+    "macro_source_accuracy": 0.5563283699059561,
+    "by_source": {
+     "composition_final_combination": {
+      "n": 32,
+      "accuracy": 0.375
+     },
+     "composition_final_exception": {
+      "n": 32,
+      "accuracy": 0.5
+     },
+     "composition_final_negation": {
+      "n": 32,
+      "accuracy": 0.53125
+     },
+     "contrastive_authorization": {
+      "n": 40,
+      "accuracy": 0.525
+     },
+     "contrastive_deadline": {
+      "n": 40,
+      "accuracy": 0.325
+     },
+     "emotion": {
+      "n": 116,
+      "accuracy": 0.5086206896551724
+     },
+     "mmlu": {
+      "n": 116,
+      "accuracy": 0.3706896551724138
+     },
+     "paws": {
+      "n": 80,
+      "accuracy": 0.4375
+     },
+     "qnli": {
+      "n": 80,
+      "accuracy": 0.825
+     },
+     "sciq": {
+      "n": 116,
+      "accuracy": 0.896551724137931
+     },
+     "tweet_offensive": {
+      "n": 80,
+      "accuracy": 0.825
+     }
+    },
+    "by_type": {
+     "choice": {
+      "n": 444,
+      "accuracy": 0.5653153153153153
+     },
+     "noul": {
+      "n": 280,
+      "accuracy": 0.6714285714285714
+     },
+     "score": {
+      "n": 40,
+      "accuracy": 0.325
+     }
+    }
+   },
+   "sec_per_question": 0.08555706820562872,
+   "data": {
+    "repo": "jaredpalmer/kev-suites",
+    "revision": "cc4bac803e73112689ec327ffa481c519cbc7a05",
+    "file": "v4/transfer-v4/test.jsonl",
+    "sha256": "c30a91274f9b483aac9e4f02ada5dea953b3f1a2829456e0bc07806c4e73b517",
+    "manifest_checked": true,
+    "records": 764,
+    "skipped": {
+     "no_label": 0,
+     "too_long": 0
+    }
+   }
+  },
+  "transfer-v9/test": {
+   "raw": {
+    "n": 1264,
+    "accuracy": 0.5197784810126582,
+    "nll": 1.3361274421157014,
+    "brier": 0.6267254132240585,
+    "ece": 0.18957149312457486,
+    "confident_error": 0.07278481012658228,
+    "mean_confidence": 0.7093499741372331,
+    "macro_source_accuracy": 0.5498877041742286,
+    "by_source": {
+     "buried_emotion": {
+      "n": 20,
+      "accuracy": 0.3
+     },
+     "buried_paws": {
+      "n": 20,
+      "accuracy": 0.4
+     },
+     "buried_qnli": {
+      "n": 20,
+      "accuracy": 0.8
+     },
+     "buried_tweet_offensive": {
+      "n": 20,
+      "accuracy": 0.45
+     },
+     "composition_final_combination": {
+      "n": 32,
+      "accuracy": 0.3125
+     },
+     "composition_final_exception": {
+      "n": 32,
+      "accuracy": 0.5
+     },
+     "composition_final_negation": {
+      "n": 32,
+      "accuracy": 0.53125
+     },
+     "contrastive_authorization": {
+      "n": 40,
+      "accuracy": 0.525
+     },
+     "contrastive_deadline": {
+      "n": 40,
+      "accuracy": 0.3
+     },
+     "emotion": {
+      "n": 116,
+      "accuracy": 0.5172413793103449
+     },
+     "mmlu": {
+      "n": 116,
+      "accuracy": 0.3706896551724138
+     },
+     "mmlu_pro": {
+      "n": 200,
+      "accuracy": 0.205
+     },
+     "paws": {
+      "n": 80,
+      "accuracy": 0.4375
+     },
+     "qnli": {
+      "n": 80,
+      "accuracy": 0.825
+     },
+     "sciq": {
+      "n": 116,
+      "accuracy": 0.896551724137931
+     },
+     "tweet_offensive": {
+      "n": 80,
+      "accuracy": 0.825
+     },
+     "unknowable_age_eligibility": {
+      "n": 10,
+      "accuracy": 0.5
+     },
+     "unknowable_authorization": {
+      "n": 10,
+      "accuracy": 0.5
+     },
+     "unknowable_control_age_eligibility": {
+      "n": 10,
+      "accuracy": 1.0
+     },
+     "unknowable_control_authorization": {
+      "n": 10,
+      "accuracy": 0.5
+     },
+     "unknowable_control_deadline": {
+      "n": 10,
+      "accuracy": 0.3
+     },
+     "unknowable_control_late_fee": {
+      "n": 10,
+      "accuracy": 0.9
+     },
+     "unknowable_control_quantity_limit": {
+      "n": 10,
+      "accuracy": 1.0
+     },
+     "unknowable_control_return_window": {
+      "n": 10,
+      "accuracy": 0.8
+     },
+     "unknowable_control_shipping_delay": {
+      "n": 10,
+      "accuracy": 0.2
+     },
+     "unknowable_control_sla_response": {
+      "n": 10,
+      "accuracy": 1.0
+     },
+     "unknowable_control_spend_threshold": {
+      "n": 10,
+      "accuracy": 1.0
+     },
+     "unknowable_control_volume_discount": {
+      "n": 10,
+      "accuracy": 1.0
+     },
+     "unknowable_control_warranty_claim": {
+      "n": 10,
+      "accuracy": 0.5
+     },
+     "unknowable_deadline": {
+      "n": 10,
+      "accuracy": 0.3
+     },
+     "unknowable_late_fee": {
+      "n": 10,
+      "accuracy": 0.3
+     },
+     "unknowable_quantity_limit": {
+      "n": 10,
+      "accuracy": 0.5
+     },
+     "unknowable_return_window": {
+      "n": 10,
+      "accuracy": 0.5
+     },
+     "unknowable_shipping_delay": {
+      "n": 10,
+      "accuracy": 0.2
+     },
+     "unknowable_sla_response": {
+      "n": 10,
+      "accuracy": 0.5
+     },
+     "unknowable_spend_threshold": {
+      "n": 10,
+      "accuracy": 0.5
+     },
+     "unknowable_volume_discount": {
+      "n": 10,
+      "accuracy": 0.2
+     },
+     "unknowable_warranty_claim": {
+      "n": 10,
+      "accuracy": 0.5
+     }
+    },
+    "by_type": {
+     "choice": {
+      "n": 704,
+      "accuracy": 0.46448863636363635
+     },
+     "noul": {
+      "n": 400,
+      "accuracy": 0.6475
+     },
+     "score": {
+      "n": 160,
+      "accuracy": 0.44375
+     }
+    }
+   },
+   "calibrated": {
+    "n": 1264,
+    "accuracy": 0.5197784810126582,
+    "nll": 1.1169168701972165,
+    "brier": 0.5775418619346909,
+    "ece": 0.09225238180265605,
+    "confident_error": 0.01661392405063291,
+    "mean_confidence": 0.6111226456852561,
+    "macro_source_accuracy": 0.5498877041742286,
+    "by_source": {
+     "buried_emotion": {
+      "n": 20,
+      "accuracy": 0.3
+     },
+     "buried_paws": {
+      "n": 20,
+      "accuracy": 0.4
+     },
+     "buried_qnli": {
+      "n": 20,
+      "accuracy": 0.8
+     },
+     "buried_tweet_offensive": {
+      "n": 20,
+      "accuracy": 0.45
+     },
+     "composition_final_combination": {
+      "n": 32,
+      "accuracy": 0.3125
+     },
+     "composition_final_exception": {
+      "n": 32,
+      "accuracy": 0.5
+     },
+     "composition_final_negation": {
+      "n": 32,
+      "accuracy": 0.53125
+     },
+     "contrastive_authorization": {
+      "n": 40,
+      "accuracy": 0.525
+     },
+     "contrastive_deadline": {
+      "n": 40,
+      "accuracy": 0.3
+     },
+     "emotion": {
+      "n": 116,
+      "accuracy": 0.5172413793103449
+     },
+     "mmlu": {
+      "n": 116,
+      "accuracy": 0.3706896551724138
+     },
+     "mmlu_pro": {
+      "n": 200,
+      "accuracy": 0.205
+     },
+     "paws": {
+      "n": 80,
+      "accuracy": 0.4375
+     },
+     "qnli": {
+      "n": 80,
+      "accuracy": 0.825
+     },
+     "sciq": {
+      "n": 116,
+      "accuracy": 0.896551724137931
+     },
+     "tweet_offensive": {
+      "n": 80,
+      "accuracy": 0.825
+     },
+     "unknowable_age_eligibility": {
+      "n": 10,
+      "accuracy": 0.5
+     },
+     "unknowable_authorization": {
+      "n": 10,
+      "accuracy": 0.5
+     },
+     "unknowable_control_age_eligibility": {
+      "n": 10,
+      "accuracy": 1.0
+     },
+     "unknowable_control_authorization": {
+      "n": 10,
+      "accuracy": 0.5
+     },
+     "unknowable_control_deadline": {
+      "n": 10,
+      "accuracy": 0.3
+     },
+     "unknowable_control_late_fee": {
+      "n": 10,
+      "accuracy": 0.9
+     },
+     "unknowable_control_quantity_limit": {
+      "n": 10,
+      "accuracy": 1.0
+     },
+     "unknowable_control_return_window": {
+      "n": 10,
+      "accuracy": 0.8
+     },
+     "unknowable_control_shipping_delay": {
+      "n": 10,
+      "accuracy": 0.2
+     },
+     "unknowable_control_sla_response": {
+      "n": 10,
+      "accuracy": 1.0
+     },
+     "unknowable_control_spend_threshold": {
+      "n": 10,
+      "accuracy": 1.0
+     },
+     "unknowable_control_volume_discount": {
+      "n": 10,
+      "accuracy": 1.0
+     },
+     "unknowable_control_warranty_claim": {
+      "n": 10,
+      "accuracy": 0.5
+     },
+     "unknowable_deadline": {
+      "n": 10,
+      "accuracy": 0.3
+     },
+     "unknowable_late_fee": {
+      "n": 10,
+      "accuracy": 0.3
+     },
+     "unknowable_quantity_limit": {
+      "n": 10,
+      "accuracy": 0.5
+     },
+     "unknowable_return_window": {
+      "n": 10,
+      "accuracy": 0.5
+     },
+     "unknowable_shipping_delay": {
+      "n": 10,
+      "accuracy": 0.2
+     },
+     "unknowable_sla_response": {
+      "n": 10,
+      "accuracy": 0.5
+     },
+     "unknowable_spend_threshold": {
+      "n": 10,
+      "accuracy": 0.5
+     },
+     "unknowable_volume_discount": {
+      "n": 10,
+      "accuracy": 0.2
+     },
+     "unknowable_warranty_claim": {
+      "n": 10,
+      "accuracy": 0.5
+     }
+    },
+    "by_type": {
+     "choice": {
+      "n": 704,
+      "accuracy": 0.46448863636363635
+     },
+     "noul": {
+      "n": 400,
+      "accuracy": 0.6475
+     },
+     "score": {
+      "n": 160,
+      "accuracy": 0.44375
+     }
+    }
+   },
+   "sec_per_question": 0.09918354904349846,
+   "data": {
+    "repo": "jaredpalmer/kev-suites",
+    "revision": "cc4bac803e73112689ec327ffa481c519cbc7a05",
+    "file": "v9/transfer-v9/test.jsonl",
+    "sha256": "048abea5e12c73c3a622ce5836898c00fa43766e0bf48fb2459e77ee9873497f",
+    "manifest_checked": true,
+    "records": 1264,
+    "skipped": {
+     "no_label": 0,
+     "too_long": 0
+    }
+   }
+  }
+ }
+}
