@@ -50,3 +50,4 @@
 {"step": 1000, "free_pct": 71.2, "rss_gb": 5.23, "paused_sec": 0, "released": 1}
 {"step": 1020, "free_pct": 68.3, "rss_gb": 5.68, "paused_sec": 0, "released": 1}
 {"step": 1040, "free_pct": 65.7, "rss_gb": 6.12, "paused_sec": 0, "released": 1}
+{"step": 1060, "free_pct": 84.6, "rss_gb": 3.16, "paused_sec": 0, "released": 0}
