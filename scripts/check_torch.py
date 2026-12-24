@@ -4,10 +4,12 @@ Both sides load the released `tino-adapter` weights and take the same real train
 padding is tested too. Dropout is off for the comparison, because the two frameworks draw different masks. The two sides
 run one after the other in processes of their own, to keep memory low. A third part shows how dropout behaves under
 gradient checkpointing in MLX, which the Mac runs used. `--score` instead scores released Mac models on every transfer-v4
-test question in bf16 and compares with the logits the Mac recorded.
+test question in bf16 and compares with the logits the Mac recorded. `--long` takes five whole training batches of up to
+882 tokens and compares PyTorch with itself: plain attention in fp32 against the fast attention, bf16 and checkpointing.
 
     uv run --no-sync python scripts/check_torch.py [--rows 3]     # about 3 minutes
     uv run --no-sync python scripts/check_torch.py --score         # about 3 minutes
+    uv run --no-sync python scripts/check_torch.py --long          # about 3 minutes
 """
 import argparse
 import os
@@ -146,6 +148,41 @@ def score():
         del model
 
 
+def long():
+    import json
+
+    import numpy as np
+
+    import train_torch as T
+    from tino.data import batches, build_rows, load_records
+    from tino.format import Encoder
+    path = snapshot()
+    meta, cfg = json.load(open(f"{path}/tino_config.json")), json.load(open(f"{ROOT}/configs/tino-adapter.json"))
+    picked, ref = None, {}
+    for name, dtype, attention, ck in (("fp32 plain", "float32", "eager", False), ("fp32 fast", "float32", "sdpa", False),
+                                       ("bf16 fast", "bfloat16", "sdpa", False), ("bf16 fast, checkpointed", "bfloat16", "sdpa", True)):
+        model, tok, _ = T.load_model({**meta, "dtype": dtype, "lora": {**meta["lora"], "dropout": 0.0}, "torch_grad_checkpoint": ck})
+        model.backbone.set_attn_implementation(attention)
+        T.load_weights(model, path)
+        model.train()
+        if not picked:
+            enc = Encoder(tok, cfg["max_state"], cfg["max_row"])
+            data, _ = build_rows(enc, load_records("decision-v7", "train")[0], "decision-v7")
+            every = sorted(batches(data, cfg["token_budget"], shuffle=True, seed=1000), key=lambda b: max(len(data[i]["ids"]) for i in b))
+            picked = [[data[i] | {"label": (data[i]["label"] + 1) % len(data[i]["opt_idx"])} for i in every[int(q * (len(every) - 1))]]
+                      for q in (.3, .6, .85, .97, 1)]
+        for j, batch in enumerate(picked):
+            *inputs, labels = T.collate(batch, enc.pad_id)
+            loss = T.make_loss()(model(*inputs), labels, batch)
+            for p in model.trainable().values():
+                p.grad = None
+            loss.backward()
+            g = np.concatenate([p.grad.numpy().ravel() for n, p in model.trainable().items() if n != "head.k.bias"])
+            base, g0 = ref.setdefault(j, (loss.item(), g))
+            print(f"{name:24s} batch {tuple(inputs[0].shape)}: loss {loss.item():.4f} / {base:.4f}; gradient off by {np.linalg.norm(g - g0) / np.linalg.norm(g0):.1e}", flush=True)
+        del model
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dtype", default="float32")
@@ -154,12 +191,15 @@ if __name__ == "__main__":
     ap.add_argument("--side", choices=["mlx", "torch"])
     ap.add_argument("--out")
     ap.add_argument("--score", action="store_true")
+    ap.add_argument("--long", action="store_true")
     args = ap.parse_args()
     if args.side:
         {"mlx": mlx_side, "torch": torch_side}[args.side](args.out, args.rows, args.longest, args.dtype)
         sys.exit()
     if args.score:
         sys.exit(score())
+    if args.long:
+        sys.exit(long())
     with tempfile.TemporaryDirectory() as d:
         for side in ("torch", "mlx"):
             t = time.time()

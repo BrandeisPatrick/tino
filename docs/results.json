@@ -1,9 +1,9 @@
 {
  "summary": {
   "generated": "2026-12-24",
-  "runs_total": 92,
-  "runs_finished_nonsmoke": 71,
-  "train_hours_nonsmoke": 172.0,
+  "runs_total": 95,
+  "runs_finished_nonsmoke": 72,
+  "train_hours_nonsmoke": 177.3,
   "published_models": [
    "BrandeisPatrick/tino-finetuned",
    "BrandeisPatrick/tino-adapter",
@@ -11,7 +11,7 @@
    "BrandeisPatrick/tino-adapter-post",
    "BrandeisPatrick/tino-distil-a1"
   ],
-  "timeline_events": 184
+  "timeline_events": 194
  },
  "runs": [
   {
@@ -9791,8 +9791,251 @@
    "alpha": null,
    "backbone_lr": 0.0001,
    "brier_weight": null,
+   "status": "finished",
+   "metrics": {
+    "decision-v7/development": {
+     "acc": 0.8079,
+     "brier": 0.2874,
+     "ece_raw": 0.0774,
+     "ece_cal": 0.0318,
+     "ms": 179,
+     "n": 1468
+    },
+    "decision-v7/test": {
+     "acc": 0.8181,
+     "brier": 0.2641,
+     "ece_raw": 0.0756,
+     "ece_cal": 0.022,
+     "ms": 145,
+     "n": 1440
+    },
+    "transfer-v4/development": {
+     "acc": 0.5537,
+     "brier": 0.548,
+     "ece_raw": 0.1856,
+     "ece_cal": 0.1042,
+     "ms": 71,
+     "n": 764
+    },
+    "transfer-v4/test": {
+     "acc": 0.5916,
+     "brier": 0.5181,
+     "ece_raw": 0.1375,
+     "ece_cal": 0.0539,
+     "ms": 86,
+     "n": 764
+    },
+    "transfer-v9/test": {
+     "acc": 0.5198,
+     "brier": 0.6267,
+     "ece_raw": 0.1896,
+     "ece_cal": 0.0923,
+     "ms": 99,
+     "n": 1264
+    }
+   },
+   "temperature": 1.724,
+   "best_step": 2872,
+   "train_minutes": 320,
+   "trainable_params": 10617344,
+   "by_type_test": {
+    "choice": 0.8807,
+    "noul": 0.8571,
+    "score": 0.5542
+   },
+   "dev_curve": [
+    [
+     359,
+     0.6655
+    ],
+    [
+     718,
+     0.7432
+    ],
+    [
+     1077,
+     0.7752
+    ],
+    [
+     1436,
+     0.7943
+    ],
+    [
+     1795,
+     0.7881
+    ],
+    [
+     2154,
+     0.7977
+    ],
+    [
+     2513,
+     0.8045
+    ],
+    [
+     2872,
+     0.8079
+    ],
+    [
+     2878,
+     0.8059
+    ]
+   ],
+   "collapsed": false,
+   "peak_gb": 11.1,
+   "min_free_pct": 34.7,
+   "has_predictions": true
+  },
+  {
+   "id": "20261224-072908-tino-distil-cloud-ck-s1",
+   "name": "tino-distil-cloud-ck-s1",
+   "started": "20261224-072908",
+   "smoke": false,
+   "dir": "runs/20261224-072908-tino-distil-cloud-ck-s1",
+   "code_commit": "37bd3b3b",
+   "code_dirty": false,
+   "kind": "training",
+   "method": "lora + distillation",
+   "base_model": "Qwen/Qwen3-0.6B-Base",
+   "base_revision": "da87bfb6",
+   "seed": 1,
+   "epochs": 2,
+   "train_limit": null,
+   "lora": {
+    "rank": 16,
+    "scale": 2.0,
+    "dropout": 0.05
+   },
+   "alpha": 0.5,
+   "backbone_lr": 0.0001,
+   "brier_weight": null,
+   "status": "stopped",
+   "stopped_reason": "stopped by hand 25 minutes in, before the first evaluation, to look for a difference between the cloud trainer and the Mac's (JOURNAL.md, December 24); replaced by tino-distil-cloud-macstart-s1",
+   "metrics": {},
+   "peak_gb": 3.21,
+   "min_free_pct": 84.3,
+   "has_predictions": false
+  },
+  {
+   "id": "20261224-074100-tino-adapter-cloud-macstart-smoke",
+   "name": "tino-adapter-cloud-macstart-smoke",
+   "started": "20261224-074100",
+   "smoke": true,
+   "dir": "runs/20261224-074100-tino-adapter-cloud-macstart-smoke",
+   "code_commit": "ae8cf49f",
+   "code_dirty": false,
+   "kind": "training",
+   "method": "lora",
+   "base_model": "Qwen/Qwen3-0.6B-Base",
+   "base_revision": "da87bfb6",
+   "seed": 1,
+   "epochs": 2,
+   "train_limit": null,
+   "lora": {
+    "rank": 16,
+    "scale": 2.0,
+    "dropout": 0.05
+   },
+   "alpha": null,
+   "backbone_lr": 0.0001,
+   "brier_weight": null,
+   "status": "finished",
+   "metrics": {
+    "decision-v7/development": {
+     "acc": 0.11,
+     "brier": 0.8921,
+     "ece_raw": 0.0482,
+     "ece_cal": 0.0208,
+     "ms": 668,
+     "n": 100
+    },
+    "decision-v7/test": {
+     "acc": 0.14,
+     "brier": 0.89,
+     "ece_raw": 0.0424,
+     "ece_cal": 0.0308,
+     "ms": 716,
+     "n": 100
+    },
+    "transfer-v4/development": {
+     "acc": 0.26,
+     "brier": 0.7686,
+     "ece_raw": 0.0341,
+     "ece_cal": 0.025,
+     "ms": 144,
+     "n": 100
+    },
+    "transfer-v4/test": {
+     "acc": 0.17,
+     "brier": 0.7733,
+     "ece_raw": 0.1543,
+     "ece_cal": 0.1378,
+     "ms": 171,
+     "n": 100
+    },
+    "transfer-v9/test": {
+     "acc": 0.17,
+     "brier": 0.7733,
+     "ece_raw": 0.1543,
+     "ece_cal": 0.1378,
+     "ms": 161,
+     "n": 100
+    }
+   },
+   "temperature": 15.656,
+   "best_step": 24,
+   "train_minutes": 6,
+   "trainable_params": 10617344,
+   "by_type_test": {
+    "choice": 0.0125,
+    "noul": 0.65
+   },
+   "dev_curve": [
+    [
+     12,
+     0.275
+    ],
+    [
+     24,
+     0.3667
+    ],
+    [
+     25,
+     0.3583
+    ]
+   ],
+   "collapsed": false,
+   "peak_gb": 2.85,
+   "min_free_pct": 85.5,
+   "has_predictions": true
+  },
+  {
+   "id": "20261224-075023-tino-adapter-cloud-macstart-s1",
+   "name": "tino-adapter-cloud-macstart-s1",
+   "started": "20261224-075023",
+   "smoke": false,
+   "dir": "runs/20261224-075023-tino-adapter-cloud-macstart-s1",
+   "code_commit": "65e222fb",
+   "code_dirty": false,
+   "kind": "training",
+   "method": "lora",
+   "base_model": "Qwen/Qwen3-0.6B-Base",
+   "base_revision": "da87bfb6",
+   "seed": 1,
+   "epochs": 2,
+   "train_limit": null,
+   "lora": {
+    "rank": 16,
+    "scale": 2.0,
+    "dropout": 0.05
+   },
+   "alpha": null,
+   "backbone_lr": 0.0001,
+   "brier_weight": null,
    "status": "incomplete",
    "metrics": {},
+   "peak_gb": 4.14,
+   "min_free_pct": 78.4,
    "has_predictions": false
   }
  ]

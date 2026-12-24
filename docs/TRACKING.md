@@ -72,7 +72,7 @@ The training script commits and pushes the run directory at every evaluation, so
 
 ### On the cloud machine
 
-`scripts/train_torch.py` takes the same configs and `--set` overrides for adapter recipes and writes the same run directory, plus `resumes.jsonl` when a run was continued. Add jobs to `scripts/cloud.jobs`, commit, and start legs with `uv run --no-sync python scripts/cloud_queue.py`; a job counts as done once a run with its name has a `final.json`. Set `torch_grad_checkpoint=true` to match the Mac's runs: MLX redraws dropout masks when it recomputes a layer in the backward pass. After changing the trainer, run its `--check` and `scripts/check_torch.py`. Steps 4 and 6 to 8 above apply unchanged.
+`scripts/train_torch.py` takes the same configs and `--set` overrides for adapter recipes and writes the same run directory, plus `resumes.jsonl` when a run was continued. Add jobs to `scripts/cloud.jobs`, commit, and start legs with `uv run --no-sync python scripts/cloud_queue.py`; a job counts as done once a run with its name has a `final.json`. Set `torch_grad_checkpoint=true` to match the Mac's runs: MLX redraws dropout masks when it recomputes a layer in the backward pass. Set `mlx_start=true` as well to begin from the weights the Mac draws for that seed, which makes the run a seed-matched partner of the Mac's. After changing the trainer, run its `--check` and `scripts/check_torch.py`. Steps 4 and 6 to 8 above apply unchanged.
 
 ## Reading results honestly
 

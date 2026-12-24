@@ -118,7 +118,7 @@ The PyTorch trainer now exists ([`scripts/train_torch.py`](../../scripts/train_t
 | transfer-v4 | 0.623 | 0.613 to 0.661 |
 | transfer-v9 | 0.542 | 0.548 to 0.574 |
 
-It is inside the Mac's range on the first two and 0.6 points under the lowest on the third. It disagrees with each Mac run on as many questions (8%, 18 to 24% and 17 to 21%) as they do with each other (8 to 9%, 14 to 22% and 15 to 20%). One run cannot rule out a small shortfall. This run also used standard dropout, while the Mac's runs redrew the dropout masks in the backward pass (see the journal, December 24); seeds 1 and 2 follow the Mac, which takes about 6 hours per run instead of 4.5.
+It is inside the Mac's range on the first two and 0.6 points under the lowest on the third. It disagrees with each Mac run on as many questions (8%, 18 to 24% and 17 to 21%) as they do with each other (8 to 9%, 14 to 22% and 15 to 20%). The next two cloud runs were also low on new sources, mostly on PAWS. The cause is being tested: the trainer matches MLX in every direct comparison, but these runs drew their own starting weights, and scores on new sources vary with the seed's start. A repeat of seed 1 from the Mac's starting weights is running (journal, December 24).
 
 ## Suggested next experiments
 
@@ -128,4 +128,4 @@ Times are Mac hours from measured runs, for three seeds unless stated.
 2. **Same number of questions from many more sources** (about 8 h plus data work). Finding 3 says volume from the same sources is spent.
 3. **Train on "the fact is missing"** (about 8 h). Remove the deciding sentence from training records and use an even target. The 110 pairs from finding 4 are the test.
 4. **Build the 4B fallback into `tino/api.py`** (no training). Confirm finding 1 on the never-seen suites, which needs 4B labels for them (about 20 minutes).
-5. **Two more bf16 seeds at 0.6B** (5.3 h). Settles whether the size gain on transfer-v4 is real. The cloud rerun's three label-trained seeds are bf16 and serve this purpose.
+5. **Two more bf16 seeds at 0.6B** (5.3 h). Settles whether the size gain on transfer-v4 is real. The cloud rerun's label-trained seeds are bf16 and can serve this purpose if the trainer check above comes out clean.
