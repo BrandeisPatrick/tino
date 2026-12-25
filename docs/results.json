@@ -11,7 +11,7 @@
    "BrandeisPatrick/tino-adapter-post",
    "BrandeisPatrick/tino-distil-a1"
   ],
-  "timeline_events": 208
+  "timeline_events": 210
  },
  "runs": [
   {
@@ -10268,8 +10268,18 @@
    "alpha": null,
    "backbone_lr": 0.0001,
    "brier_weight": null,
-   "status": "incomplete",
+   "status": "stopped",
+   "stopped_reason": "collapsed: from step 60 on the training loss rose to about 1.4 and stayed there, and the first development evaluation gave log-loss 1.4785, the value of guessing every option equally. Stopped by hand at step 522 to find out why (JOURNAL.md, December 25). It counts as a collapse of this setting, not as a missing run. The state at step 522 is kept, so it can be continued.",
    "metrics": {},
+   "dev_curve": [
+    [
+     360,
+     0.3025
+    ]
+   ],
+   "collapsed": true,
+   "peak_gb": 10.62,
+   "min_free_pct": 37.6,
    "has_predictions": false
   }
  ]

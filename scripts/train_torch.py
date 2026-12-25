@@ -13,6 +13,7 @@ Without it the masks are the same in both, which is standard dropout.
 Set mlx_start=true to begin from the weights the Mac draws for the same seed: MLX's generator gives the same numbers on
 both machines. The question order already depends on the seed alone, so such a run differs from the Mac's run of that seed
 only in its dropout masks and in rounding. Without it PyTorch draws the starting weights, which makes it another seed.
+mask_seed=N draws other dropout masks and leaves everything else of the run as it was.
 
 `--check` tests the optimizer, the schedule and the loss against MLX; scripts/check_torch.py tests the whole model.
 
@@ -383,7 +384,7 @@ def main():
         os.makedirs(ckpt_root, exist_ok=True)
     print(f"[run] {run.id}{' (resumed)' if state else ''}", flush=True)
     torch.manual_seed(cfg["seed"])
-    MASKS.bit_generator.state = np.random.SFC64(cfg["seed"]).state
+    MASKS.bit_generator.state = np.random.SFC64(cfg.get("mask_seed", cfg["seed"])).state
     guard = MemoryGuard(**cfg.get("guard", {}))
     model, tok, base_config = load_model(cfg)
     if cfg.get("mlx_start") and not state:

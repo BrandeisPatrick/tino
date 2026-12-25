@@ -1,0 +1,6 @@
+{
+ "reason": "collapsed: from step 60 on the training loss rose to about 1.4 and stayed there, and the first development evaluation gave log-loss 1.4785, the value of guessing every option equally. Stopped by hand at step 522 to find out why (JOURNAL.md, December 25). It counts as a collapse of this setting, not as a missing run. The state at step 522 is kept, so it can be continued.",
+ "step": 522,
+ "best_dev_accuracy": 0.3025,
+ "recorded_by": "hand"
+}
