@@ -124,3 +124,5 @@
 {"step": 2480, "free_pct": 69.7, "rss_gb": 5.53, "paused_sec": 0, "released": 2}
 {"step": 2500, "free_pct": 69.9, "rss_gb": 5.53, "paused_sec": 0, "released": 2}
 {"step": 2520, "free_pct": 69.7, "rss_gb": 5.54, "paused_sec": 0, "released": 2}
+{"step": 2540, "free_pct": 65.3, "rss_gb": 6.23, "paused_sec": 0, "released": 2}
+{"step": 2560, "free_pct": 60.0, "rss_gb": 7.05, "paused_sec": 0, "released": 2}
