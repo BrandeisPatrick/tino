@@ -173,3 +173,18 @@ What we are doing, why, and what comes next, one entry per working day. **Now** 
   1. fp32 with the same masks, so that only the precision changes;
   2. bf16 with four other sets of masks (`mask_seed`), so that only the masks change.
   - Reading, written before any of them ran: if fp32 learns and most of the bf16 repeats collapse, bf16 on this machine makes training fragile, and the cloud should train in fp32 or with a gentler start. If the bf16 repeats mostly learn, a collapse from this start is a matter of luck in the masks. If fp32 collapses and so do most of the bf16 repeats, the fault is in the trainer.
+- **Result of the probe: precision and luck both have a part.** Mean training accuracy over steps 100 to 200, all from the same starting weights and question order:
+
+  | Masks | bf16 | fp32 |
+  |---|---|---|
+  | seed 2, as in the collapsed run | 0.342 | 0.587 |
+  | 1002 | 0.528 | pending |
+  | 2002 | 0.538 | pending |
+  | 3002 | 0.564 | pending |
+  | 4002 | 0.626 | pending |
+  | the Mac's own (fp32) | | 0.589 |
+
+  - With the collapsed run's masks, fp32 learns and stays close to the Mac's run at every step logged. So the trainer reproduces the Mac's seed 2 in the Mac's precision, and these masks alone do not cause a collapse.
+  - All four bf16 repeats learn too, so bf16 does not always fail from this start. But three of the four are slower than every full-data run in the project (0.58 to 0.66).
+  - The readings written beforehand did not foresee this mix. The open question is whether bf16 slows early learning in general or only met one bad set of masks.
+- **Next: fp32 with the other four sets of masks** (about 42 minutes each), which gives five pairs that differ only in precision. Rule, written before they run: if fp32 is ahead in all five pairs, the cloud trains in fp32 from now on, at about twice the time per run (10 hours instead of 5.6), and the five finished bf16 runs are kept as bf16 runs. If the pairs disagree, bf16 stays, with a check for a collapse at the first evaluation. The last queued run waits for this.
