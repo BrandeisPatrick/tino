@@ -1,9 +1,9 @@
 {
  "summary": {
   "generated": "2026-12-25",
-  "runs_total": 106,
-  "runs_finished_nonsmoke": 74,
-  "train_hours_nonsmoke": 188.6,
+  "runs_total": 107,
+  "runs_finished_nonsmoke": 75,
+  "train_hours_nonsmoke": 193.8,
   "published_models": [
    "BrandeisPatrick/tino-finetuned",
    "BrandeisPatrick/tino-adapter",
@@ -11,7 +11,7 @@
    "BrandeisPatrick/tino-adapter-post",
    "BrandeisPatrick/tino-distil-a1"
   ],
-  "timeline_events": 226
+  "timeline_events": 236
  },
  "runs": [
   {
@@ -10604,6 +10604,120 @@
    "collapsed": false,
    "peak_gb": 2.88,
    "min_free_pct": 85.7,
+   "has_predictions": true
+  },
+  {
+   "id": "20261225-003547-tino-distil-cloud-macstart-s2",
+   "name": "tino-distil-cloud-macstart-s2",
+   "started": "20261225-003547",
+   "smoke": false,
+   "dir": "runs/20261225-003547-tino-distil-cloud-macstart-s2",
+   "code_commit": "27f31af3",
+   "code_dirty": false,
+   "kind": "training",
+   "method": "lora + distillation",
+   "base_model": "Qwen/Qwen3-0.6B-Base",
+   "base_revision": "da87bfb6",
+   "seed": 2,
+   "epochs": 2,
+   "train_limit": null,
+   "lora": {
+    "rank": 16,
+    "scale": 2.0,
+    "dropout": 0.05
+   },
+   "alpha": 0.5,
+   "backbone_lr": 0.0001,
+   "brier_weight": null,
+   "status": "finished",
+   "metrics": {
+    "decision-v7/development": {
+     "acc": 0.8065,
+     "brier": 0.2792,
+     "ece_raw": 0.0406,
+     "ece_cal": 0.037,
+     "ms": 97,
+     "n": 1468
+    },
+    "decision-v7/test": {
+     "acc": 0.8049,
+     "brier": 0.2823,
+     "ece_raw": 0.0406,
+     "ece_cal": 0.0375,
+     "ms": 96,
+     "n": 1440
+    },
+    "transfer-v4/development": {
+     "acc": 0.5955,
+     "brier": 0.5019,
+     "ece_raw": 0.0479,
+     "ece_cal": 0.092,
+     "ms": 55,
+     "n": 764
+    },
+    "transfer-v4/test": {
+     "acc": 0.6191,
+     "brier": 0.4811,
+     "ece_raw": 0.0629,
+     "ece_cal": 0.0894,
+     "ms": 57,
+     "n": 764
+    },
+    "transfer-v9/test": {
+     "acc": 0.5451,
+     "brier": 0.5499,
+     "ece_raw": 0.0578,
+     "ece_cal": 0.0897,
+     "ms": 76,
+     "n": 1264
+    }
+   },
+   "temperature": 0.763,
+   "best_step": 2520,
+   "train_minutes": 314,
+   "trainable_params": 10617344,
+   "by_type_test": {
+    "choice": 0.8463,
+    "noul": 0.8611,
+    "score": 0.5667
+   },
+   "dev_curve": [
+    [
+     360,
+     0.72
+    ],
+    [
+     720,
+     0.7323
+    ],
+    [
+     1080,
+     0.7718
+    ],
+    [
+     1440,
+     0.7752
+    ],
+    [
+     1800,
+     0.78
+    ],
+    [
+     2160,
+     0.7841
+    ],
+    [
+     2520,
+     0.8065
+    ],
+    [
+     2880,
+     0.8045
+    ]
+   ],
+   "collapsed": false,
+   "peak_gb": 11.01,
+   "min_free_pct": 35.2,
    "has_predictions": true
   }
  ]

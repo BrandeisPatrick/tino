@@ -118,7 +118,17 @@ The PyTorch trainer now exists ([`scripts/train_torch.py`](../../scripts/train_t
 | transfer-v4 | 0.623 | 0.613 to 0.661 |
 | transfer-v9 | 0.542 | 0.548 to 0.574 |
 
-It is inside the Mac's range on the first two and 0.6 points under the lowest on the third. It disagrees with each Mac run on as many questions (8%, 18 to 24% and 17 to 21%) as they do with each other (8 to 9%, 14 to 22% and 15 to 20%). The next two cloud runs were also low on new sources, mostly on PAWS, although the trainer matches MLX in every direct comparison. A repeat of seed 1 from the Mac's own starting weights came out at 0.824 / 0.622 / 0.551, against 0.818 / 0.651 / 0.568 on the Mac: closer, and not separable from it. The teacher recipe's seed 1, repeated the same way, is level with the Mac: 0.817 / 0.624 / 0.554 against 0.820 / 0.626 / 0.548. So the two matched pairs do not support a gap. The average over all five finished cloud runs is still 2.1 points lower on transfer-v4 and 1.6 on transfer-v9 (p = 0.07 each), mostly from the three runs that PyTorch started. Two more matched runs complete the comparison (journal, December 25).
+Six runs of the two main recipes have now finished here (December 25), three with a partner on the Mac that has the same starting weights and question order. [`scripts/cloud_compare.py`](../../scripts/cloud_compare.py) compares them ([numbers](../cloud_compare.json)).
+
+**The main result repeats on the cloud.** Training on the 4B teacher's probabilities fixes overconfidence and leaves accuracy where it was:
+
+| transfer-v4, three cloud runs each | Label recipe | Teacher recipe |
+|---|---|---|
+| Accuracy | 0.592 to 0.623 | 0.609 to 0.624 |
+| Raw calibration error | 0.124 to 0.183 | 0.042 to 0.063 |
+| Fitted temperature | 1.67 to 2.05 | 0.76 to 0.90 |
+
+**Cloud against Mac.** The three matched pairs differ by +0.2 points on decision-v7, -0.7 (-2.3 to +0.9) on transfer-v4 and -0.3 (-1.5 to +0.8) on transfer-v9, with mixed signs, so they show no gap. Over all runs the label recipe is still 3.1 and 2.4 points lower on the two new-source sets, against 0.7 and 0.4 for the teacher recipe (both recipes together: p = 0.07 and 0.05 when whole runs are shuffled). Only one label pair has scores, because the other one's cloud run collapsed, so a gap for that recipe is not excluded. New comparisons should train both sides on the same machine.
 
 **A caution for every result here that rests on one or two runs.** The Mac trained seed 0 of the label recipe twice, from the same starting weights and in the same question order, once in fp32 and once in bf16. The two differ by 4.8 points on transfer-v4 and 2.6 on transfer-v9 (0.6 in domain). Intervals and p-values computed over questions do not include this variation between runs, so a new-source difference of a few points between single runs says little about the recipes.
 
@@ -130,4 +140,4 @@ Times are Mac hours from measured runs, for three seeds unless stated.
 2. **Same number of questions from many more sources** (about 8 h plus data work). Finding 3 says volume from the same sources is spent.
 3. **Train on "the fact is missing"** (about 8 h). Remove the deciding sentence from training records and use an even target. The 110 pairs from finding 4 are the test.
 4. **Build the 4B fallback into `tino/api.py`** (no training). Confirm finding 1 on the never-seen suites, which needs 4B labels for them (about 20 minutes).
-5. **Two more bf16 seeds at 0.6B** (5.3 h). Settles whether the size gain on transfer-v4 is real. The cloud rerun's label-trained seeds are bf16 and can serve this purpose only if the cloud's lower average above turns out to be noise.
+5. **Two more bf16 seeds at 0.6B** (5.3 h). Settles whether the size gain on transfer-v4 is real. The cloud rerun's label-trained seeds are bf16 but average 3.1 points lower there than the Mac's runs, so they do not settle it; the 1.7B side would have to come from the same machine.

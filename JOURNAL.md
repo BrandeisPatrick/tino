@@ -4,7 +4,12 @@ What we are doing, why, and what comes next, one entry per working day. **Now** 
 
 ## Now (December 25)
 
-- **The rerun on the cloud machine has started.** On December 23 Patrick asked to rerun everything on the cloud computer and work from there. `scripts/train_torch.py` is the PyTorch version of `scripts/train.py`; `scripts/cloud_queue.py` runs the jobs in [`scripts/cloud.jobs`](scripts/cloud.jobs) in legs of about 95 minutes, because the machine is temporary. `uv run --no-sync python scripts/cloud_queue.py --list` shows what is done. The first job, the check of the trainer, [finished](runs/20261223-145614-tino-adapter-cloud): test 0.810 / 0.623 / 0.542, against 0.804–0.818 / 0.613–0.661 / 0.548–0.574 for the Mac's four runs of the recipe. The second, [`tino-distil-cloud`](runs/20261223-204236-tino-distil-cloud), finished on December 24: 0.817 / 0.609 / 0.536, against 0.801–0.820 / 0.610–0.636 / 0.544–0.555 for the Mac's three seeds. The third, [`tino-adapter-cloud-ck-s1`](runs/20261224-015211-tino-adapter-cloud-ck-s1), got 0.818 / 0.592 / 0.520, against 0.818 / 0.651 / 0.568 for the Mac's run of the same seed. The fourth, [`tino-adapter-cloud-macstart-s1`](runs/20261224-075023-tino-adapter-cloud-macstart-s1), repeats seed 1 from the Mac's own starting weights and got 0.824 / 0.622 / 0.551. The fifth, [`tino-distil-cloud-macstart-s1`](runs/20261224-133904-tino-distil-cloud-macstart-s1), finished on December 25: 0.817 / 0.624 / 0.554, against 0.820 / 0.626 / 0.548 for the Mac's run of the same seed, which is level. **So the lower cloud scores look like chance rather than a fault:** the two seed-matched pairs disagree in sign on transfer-v9, so the gap cannot count as a claim. The plain average over all five cloud runs is still 2.1 points lower on transfer-v4 and 1.6 on transfer-v9 (p = 0.07 each). The third pair's cloud run (label recipe, seed 2) then **collapsed** early in training, which no full-data run on the Mac did. Eight attempts from that start (the collapsed run and seven repeats of its first 200 steps) show that it is fragile in either precision (2 failed: one in bf16, one in fp32), so this is not a fault of the cloud, and bf16 stays (December 25 below). The last queued run, `tino-distil-cloud-macstart-s2`, is next. Do not pool cloud and Mac runs until then.
+- **The core set is rerun on the cloud machine; nothing is running.** On December 23 Patrick asked to rerun everything on the cloud computer and work from there. `scripts/train_torch.py` is the PyTorch version of `scripts/train.py`; `scripts/cloud_queue.py` runs the jobs in [`scripts/cloud.jobs`](scripts/cloud.jobs) in legs of about 95 minutes, because the machine is temporary. Seven runs of the two main 0.6B recipes were made: six finished and one collapsed. [`scripts/cloud_compare.py`](scripts/cloud_compare.py) compares them with the Mac's ([numbers](docs/cloud_compare.json)); the account is under December 25 below.
+  - **The main result repeats:** training on the 4B teacher's probabilities fixes overconfidence and does not change accuracy, on every cloud run as on every Mac run.
+  - **No gap between the machines is shown, but one is not excluded for the label recipe.** The three matched pairs differ by +0.2, -0.7 and -0.3 points on average, with mixed signs. Over all runs the label recipe is 3.1 points lower here on transfer-v4 and 2.4 on transfer-v9; the teacher recipe is 0.7 and 0.4 lower.
+  - **So train both sides of any new comparison on the same machine,** and do not average cloud and Mac runs of the label recipe.
+  - **Seed 2 of the label recipe collapsed here.** That start is fragile in either precision (2 of 8 attempts failed). The trainer now ends a collapsed run at its first evaluation.
+- **Waiting for Patrick:** whether to rerun more of the 62 Mac runs (suggested: no, go on to new experiments), and whether to upload the cloud models. The six finished ones (52 MB each) are only in `checkpoints/` on the cloud machine's temporary disk.
 - **On the Mac nothing is running.** The Phase 2 queue and the generative arm finished on November 5; the queue's log is archived in [docs/queue/](docs/queue/).
 - **The project is public.** Since December 2 the five released models and the teacher-labels dataset are public on the Hugging Face Hub, at the same revisions as before. The repository carries an Apache-2.0 [LICENSE](LICENSE). The README is rewritten as "train your own decision model on a Mac mini", in English ([README.md](README.md)) and Chinese ([README_zh.md](README_zh.md)), with figures built from the run records by `scripts/readme_figures.py`. Keep the two READMEs in step.
 - **New analysis, December 23:** [docs/insights/](docs/insights/README.md) holds what the finished runs say beyond the planned tests, a verdict on H1–H6, two new inference probes, and a priced list of next experiments. It is exploratory. The final write-up below can start from it.
@@ -194,3 +199,30 @@ What we are doing, why, and what comes next, one entry per working day. **Now** 
   - A gentler start (a longer warm-up or a lower peak learning rate) might remove the risk. Not tested.
 - **Changes:** the trainer now ends a run at the first evaluation whose log-loss is that of guessing (`collapsed()` in `scripts/train_torch.py`, exit code 4), which stops the queue after about an hour instead of six. The collapsed job is commented out in `scripts/cloud.jobs`, so the queue does not repeat it.
 - **What this does to the comparison with the Mac:** two matched pairs have final scores and disagree in sign on transfer-v9; the third pair's cloud run collapsed. `tino-distil-cloud-macstart-s2` is the last.
+- **The last matched pair is level too** ([`tino-distil-cloud-macstart-s2`](runs/20261225-003547-tino-distil-cloud-macstart-s2), teacher recipe, seed 2, 5.2 hours of training, finished 11:06): 0.805 / 0.619 / 0.545, against 0.801 / 0.610 / 0.543 on the Mac. The cloud machine restarted at about 10:41; the run went on from its save at step 2,750 and logged the same numbers again for steps 2,760 and 2,780.
+
+  | Cloud minus Mac, same seed and starting weights | decision-v7 | transfer-v4 | transfer-v9 |
+  |---|---|---|---|
+  | Label recipe, seed 1 | +0.6 | -2.9 | -1.7 |
+  | Teacher recipe, seed 1 | -0.3 | -0.1 | +0.6 |
+  | Teacher recipe, seed 2 | +0.4 | +0.9 | +0.2 |
+  | Average (interval) | +0.2 (-0.6 to +1.1) | -0.7 (-2.3 to +0.9) | -0.3 (-1.5 to +0.8) |
+  | Label recipe, seed 2 | collapsed | collapsed | collapsed |
+
+- **Verdict on the machines.** By the rule of December 24, the signs are mixed, so the matched pairs show no gap. Two reservations keep this from being "the machines are the same":
+  - The rule asked for four pairs and one of them collapsed, so only one label pair has scores, and it is the one where the cloud is lower.
+  - Over all finished runs, within recipe, the cloud is 1.9 points lower on transfer-v4 and 1.4 on transfer-v9 (exact permutation over runs, p = 0.07 and 0.05). Nearly all of it is the label recipe: -3.1 and -2.4, against -0.7 and -0.4 for the teacher recipe. Two of the three label runs behind that started from PyTorch's weights rather than the Mac's.
+  - What it means in practice is in **Now**: compare recipes within one machine.
+- **The main result of the project repeats on the cloud.** Teacher recipe against label recipe, three runs each:
+
+  | | Mac | Cloud |
+  |---|---|---|
+  | Accuracy, teacher minus label: decision-v7 / transfer-v4 / transfer-v9 | -0.2 / -1.9 / -1.2 | -0.4 / +0.5 / +0.7 |
+  | Raw calibration error on transfer-v4, label runs | 0.111 to 0.152 | 0.124 to 0.183 |
+  | Raw calibration error on transfer-v4, teacher runs | 0.040 to 0.049 | 0.042 to 0.063 |
+  | Fitted temperature, label runs | 1.88 to 2.01 | 1.67 to 2.05 |
+  | Fitted temperature, teacher runs | 0.82 to 0.95 | 0.76 to 0.90 |
+
+  - None of the six accuracy differences is shown (all p > 0.05). The calibration ranges do not overlap on any of the three test sets, on either machine. The Mac's label column has four runs, one of them in bf16.
+- **What the core set leaves:** a cloud baseline for new experiments, three finished runs per recipe. Two of the label runs share seed 1's question order.
+- **Next:** wait for Patrick's two answers (**Now**).

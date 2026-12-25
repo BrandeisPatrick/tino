@@ -1,0 +1,339 @@
+{
+ "matched_pairs": {
+  "decision-v7/test": {
+   "label, seed 1": {
+    "points": 0.6,
+    "interval": [
+     -1.0,
+     2.2
+    ],
+    "p": 0.54
+   },
+   "teacher, seed 1": {
+    "points": -0.3,
+    "interval": [
+     -1.7,
+     1.2
+    ],
+    "p": 0.776
+   },
+   "teacher, seed 2": {
+    "points": 0.4,
+    "interval": [
+     -1.0,
+     1.8
+    ],
+    "p": 0.62
+   },
+   "average": {
+    "points": 0.2,
+    "interval": [
+     -0.6,
+     1.1
+    ],
+    "p": 0.622
+   }
+  },
+  "transfer-v4/test": {
+   "label, seed 1": {
+    "points": -2.9,
+    "interval": [
+     -6.0,
+     0.3
+    ],
+    "p": 0.097
+   },
+   "teacher, seed 1": {
+    "points": -0.1,
+    "interval": [
+     -2.9,
+     2.7
+    ],
+    "p": 1.0
+   },
+   "teacher, seed 2": {
+    "points": 0.9,
+    "interval": [
+     -1.2,
+     3.0
+    ],
+    "p": 0.458
+   },
+   "average": {
+    "points": -0.7,
+    "interval": [
+     -2.3,
+     0.9
+    ],
+    "p": 0.423
+   }
+  },
+  "transfer-v9/test": {
+   "label, seed 1": {
+    "points": -1.7,
+    "interval": [
+     -4.2,
+     0.6
+    ],
+    "p": 0.165
+   },
+   "teacher, seed 1": {
+    "points": 0.6,
+    "interval": [
+     -1.6,
+     2.6
+    ],
+    "p": 0.658
+   },
+   "teacher, seed 2": {
+    "points": 0.2,
+    "interval": [
+     -1.7,
+     1.9
+    ],
+    "p": 0.934
+   },
+   "average": {
+    "points": -0.3,
+    "interval": [
+     -1.5,
+     0.8
+    ],
+    "p": 0.598
+   }
+  }
+ },
+ "all_runs": {
+  "decision-v7/test": {
+   "label": {
+    "points": 0.5,
+    "interval": [
+     -0.4,
+     1.4
+    ],
+    "p": 0.271
+   },
+   "teacher": {
+    "points": 0.3,
+    "interval": [
+     -0.6,
+     1.2
+    ],
+    "p": 0.52
+   },
+   "average": {
+    "points": 0.4,
+    "interval": [
+     -0.2,
+     1.0
+    ],
+    "p": 0.172,
+    "run_level_p": 0.321
+   }
+  },
+  "transfer-v4/test": {
+   "label": {
+    "points": -3.1,
+    "interval": [
+     -5.0,
+     -1.0
+    ],
+    "p": 0.002
+   },
+   "teacher": {
+    "points": -0.7,
+    "interval": [
+     -2.1,
+     0.8
+    ],
+    "p": 0.409
+   },
+   "average": {
+    "points": -1.9,
+    "interval": [
+     -3.2,
+     -0.5
+    ],
+    "p": 0.007,
+    "run_level_p": 0.066
+   }
+  },
+  "transfer-v9/test": {
+   "label": {
+    "points": -2.4,
+    "interval": [
+     -3.9,
+     -0.9
+    ],
+    "p": 0.002
+   },
+   "teacher": {
+    "points": -0.4,
+    "interval": [
+     -1.5,
+     0.7
+    ],
+    "p": 0.513
+   },
+   "average": {
+    "points": -1.4,
+    "interval": [
+     -2.4,
+     -0.3
+    ],
+    "p": 0.01,
+    "run_level_p": 0.053
+   }
+  }
+ },
+ "teacher_minus_label": {
+  "decision-v7/test": {
+   "mac": {
+    "points": -0.2,
+    "interval": [
+     -1.5,
+     1.0
+    ],
+    "p": 0.731
+   },
+   "cloud": {
+    "points": -0.4,
+    "interval": [
+     -1.6,
+     0.8
+    ],
+    "p": 0.525
+   }
+  },
+  "transfer-v4/test": {
+   "mac": {
+    "points": -1.9,
+    "interval": [
+     -3.8,
+     0.0
+    ],
+    "p": 0.056
+   },
+   "cloud": {
+    "points": 0.5,
+    "interval": [
+     -1.1,
+     2.1
+    ],
+    "p": 0.558
+   }
+  },
+  "transfer-v9/test": {
+   "mac": {
+    "points": -1.2,
+    "interval": [
+     -2.7,
+     0.2
+    ],
+    "p": 0.098
+   },
+   "cloud": {
+    "points": 0.7,
+    "interval": [
+     -0.5,
+     2.0
+    ],
+    "p": 0.287
+   }
+  }
+ },
+ "calibration": {
+  "label, mac": {
+   "temperature": [
+    2.01,
+    1.96,
+    1.88,
+    1.93
+   ],
+   "raw ece decision-v7/test": [
+    0.098,
+    0.087,
+    0.096,
+    0.087
+   ],
+   "raw ece transfer-v4/test": [
+    0.152,
+    0.111,
+    0.122,
+    0.114
+   ],
+   "raw ece transfer-v9/test": [
+    0.181,
+    0.165,
+    0.19,
+    0.155
+   ]
+  },
+  "label, cloud": {
+   "temperature": [
+    2.05,
+    1.72,
+    1.67
+   ],
+   "raw ece decision-v7/test": [
+    0.1,
+    0.076,
+    0.067
+   ],
+   "raw ece transfer-v4/test": [
+    0.183,
+    0.137,
+    0.124
+   ],
+   "raw ece transfer-v9/test": [
+    0.227,
+    0.19,
+    0.153
+   ]
+  },
+  "teacher, mac": {
+   "temperature": [
+    0.95,
+    0.84,
+    0.82
+   ],
+   "raw ece decision-v7/test": [
+    0.036,
+    0.059,
+    0.04
+   ],
+   "raw ece transfer-v4/test": [
+    0.049,
+    0.04,
+    0.046
+   ],
+   "raw ece transfer-v9/test": [
+    0.053,
+    0.044,
+    0.044
+   ]
+  },
+  "teacher, cloud": {
+   "temperature": [
+    0.82,
+    0.9,
+    0.76
+   ],
+   "raw ece decision-v7/test": [
+    0.048,
+    0.043,
+    0.041
+   ],
+   "raw ece transfer-v4/test": [
+    0.053,
+    0.042,
+    0.063
+   ],
+   "raw ece transfer-v9/test": [
+    0.057,
+    0.048,
+    0.058
+   ]
+  }
+ }
+}
