@@ -1,0 +1,368 @@
+{
+ "run_id": "20261225-002641-collapse-check-smoke",
+ "best_step": 25,
+ "temperature": 0.549219005580822,
+ "calibration_data": {
+  "repo": "jaredpalmer/kev-suites",
+  "revision": "cc4bac803e73112689ec327ffa481c519cbc7a05",
+  "file": "v7/decision-v7/calibration.jsonl",
+  "sha256": "12c2029a07d24828f5f8cc48f09f572c81457de96f3d5d16180be4c090abd5ca",
+  "manifest_checked": true,
+  "records": 968
+ },
+ "train_minutes": 5.000708568096161,
+ "trainable_params": 10617344,
+ "evals": {
+  "decision-v7/development": {
+   "raw": {
+    "n": 100,
+    "accuracy": 0.08,
+    "nll": 3.5992219789196294,
+    "brier": 0.898069175033431,
+    "ece": 0.05203737225148956,
+    "confident_error": 0.0,
+    "mean_confidence": 0.12618810337624747,
+    "macro_source_accuracy": 0.1625,
+    "by_source": {
+     "banking77": {
+      "n": 80,
+      "accuracy": 0.025
+     },
+     "boolq": {
+      "n": 20,
+      "accuracy": 0.3
+     }
+    },
+    "by_type": {
+     "choice": {
+      "n": 80,
+      "accuracy": 0.025
+     },
+     "noul": {
+      "n": 20,
+      "accuracy": 0.3
+     }
+    }
+   },
+   "calibrated": {
+    "n": 100,
+    "accuracy": 0.08,
+    "nll": 3.6171081394063465,
+    "brier": 0.9069900030751766,
+    "ece": 0.07254971599858798,
+    "confident_error": 0.0,
+    "mean_confidence": 0.14145445360752373,
+    "macro_source_accuracy": 0.1625,
+    "by_source": {
+     "banking77": {
+      "n": 80,
+      "accuracy": 0.025
+     },
+     "boolq": {
+      "n": 20,
+      "accuracy": 0.3
+     }
+    },
+    "by_type": {
+     "choice": {
+      "n": 80,
+      "accuracy": 0.025
+     },
+     "noul": {
+      "n": 20,
+      "accuracy": 0.3
+     }
+    }
+   },
+   "sec_per_question": 0.6643350410461426,
+   "data": {
+    "repo": "jaredpalmer/kev-suites",
+    "revision": "cc4bac803e73112689ec327ffa481c519cbc7a05",
+    "file": "v7/decision-v7/development.jsonl",
+    "sha256": "8d5765d7aec4d08c61854f4664ca79ec2ba44ed092e9b967eaf61ed86c496d9c",
+    "manifest_checked": true,
+    "records": 1204,
+    "skipped": {
+     "no_label": 0,
+     "too_long": 0
+    }
+   }
+  },
+  "decision-v7/test": {
+   "raw": {
+    "n": 100,
+    "accuracy": 0.11,
+    "nll": 3.6435320482772506,
+    "brier": 0.8972333033558182,
+    "ece": 0.0318795033787676,
+    "confident_error": 0.0,
+    "mean_confidence": 0.12626461473184045,
+    "macro_source_accuracy": 0.23750000000000002,
+    "by_source": {
+     "banking77": {
+      "n": 80,
+      "accuracy": 0.025
+     },
+     "boolq": {
+      "n": 20,
+      "accuracy": 0.45
+     }
+    },
+    "by_type": {
+     "choice": {
+      "n": 80,
+      "accuracy": 0.025
+     },
+     "noul": {
+      "n": 20,
+      "accuracy": 0.45
+     }
+    }
+   },
+   "calibrated": {
+    "n": 100,
+    "accuracy": 0.11,
+    "nll": 3.694974054600556,
+    "brier": 0.9058230024512994,
+    "ece": 0.040102256448606606,
+    "confident_error": 0.0,
+    "mean_confidence": 0.14142944128884533,
+    "macro_source_accuracy": 0.23750000000000002,
+    "by_source": {
+     "banking77": {
+      "n": 80,
+      "accuracy": 0.025
+     },
+     "boolq": {
+      "n": 20,
+      "accuracy": 0.45
+     }
+    },
+    "by_type": {
+     "choice": {
+      "n": 80,
+      "accuracy": 0.025
+     },
+     "noul": {
+      "n": 20,
+      "accuracy": 0.45
+     }
+    }
+   },
+   "sec_per_question": 0.6877326846122742,
+   "data": {
+    "repo": "jaredpalmer/kev-suites",
+    "revision": "cc4bac803e73112689ec327ffa481c519cbc7a05",
+    "file": "v7/decision-v7/test.jsonl",
+    "sha256": "cd7d129a84232e0c7a4e92b4840a6dfe14c8bb93c5d1904b526fa8c085325d2d",
+    "manifest_checked": true,
+    "records": 1176,
+    "skipped": {
+     "no_label": 0,
+     "too_long": 0
+    }
+   }
+  },
+  "transfer-v4/development": {
+   "raw": {
+    "n": 100,
+    "accuracy": 0.31,
+    "nll": 1.437278252700966,
+    "brier": 0.7551937480964369,
+    "ece": 0.04703803759020804,
+    "confident_error": 0.0,
+    "mean_confidence": 0.26296196240979197,
+    "macro_source_accuracy": 0.34375,
+    "by_source": {
+     "emotion": {
+      "n": 20,
+      "accuracy": 0.4
+     },
+     "mmlu": {
+      "n": 80,
+      "accuracy": 0.2875
+     }
+    },
+    "by_type": {
+     "choice": {
+      "n": 100,
+      "accuracy": 0.31
+     }
+    }
+   },
+   "calibrated": {
+    "n": 100,
+    "accuracy": 0.31,
+    "nll": 1.422794542901584,
+    "brier": 0.7493360964123141,
+    "ece": 0.0354067442145179,
+    "confident_error": 0.0,
+    "mean_confidence": 0.2889813434110816,
+    "macro_source_accuracy": 0.34375,
+    "by_source": {
+     "emotion": {
+      "n": 20,
+      "accuracy": 0.4
+     },
+     "mmlu": {
+      "n": 80,
+      "accuracy": 0.2875
+     }
+    },
+    "by_type": {
+     "choice": {
+      "n": 100,
+      "accuracy": 0.31
+     }
+    }
+   },
+   "sec_per_question": 0.1281759548187256,
+   "data": {
+    "repo": "jaredpalmer/kev-suites",
+    "revision": "cc4bac803e73112689ec327ffa481c519cbc7a05",
+    "file": "v4/transfer-v4/development.jsonl",
+    "sha256": "ff374c49c6c9f15f8a56fb274b4a4857d20497eb8dd1ac07ce01560e682a5f2e",
+    "manifest_checked": true,
+    "records": 764,
+    "skipped": {
+     "no_label": 0,
+     "too_long": 0
+    }
+   }
+  },
+  "transfer-v4/test": {
+   "raw": {
+    "n": 100,
+    "accuracy": 0.28,
+    "nll": 1.4431586404570766,
+    "brier": 0.7584677733326961,
+    "ece": 0.02123731603591371,
+    "confident_error": 0.0,
+    "mean_confidence": 0.26698549337325683,
+    "macro_source_accuracy": 0.26875,
+    "by_source": {
+     "emotion": {
+      "n": 20,
+      "accuracy": 0.25
+     },
+     "mmlu": {
+      "n": 80,
+      "accuracy": 0.2875
+     }
+    },
+    "by_type": {
+     "choice": {
+      "n": 100,
+      "accuracy": 0.28
+     }
+    }
+   },
+   "calibrated": {
+    "n": 100,
+    "accuracy": 0.28,
+    "nll": 1.4351386581901988,
+    "brier": 0.7574679729084491,
+    "ece": 0.05058789815822788,
+    "confident_error": 0.0,
+    "mean_confidence": 0.29675731949886264,
+    "macro_source_accuracy": 0.26875,
+    "by_source": {
+     "emotion": {
+      "n": 20,
+      "accuracy": 0.25
+     },
+     "mmlu": {
+      "n": 80,
+      "accuracy": 0.2875
+     }
+    },
+    "by_type": {
+     "choice": {
+      "n": 100,
+      "accuracy": 0.28
+     }
+    }
+   },
+   "sec_per_question": 0.1605279588699341,
+   "data": {
+    "repo": "jaredpalmer/kev-suites",
+    "revision": "cc4bac803e73112689ec327ffa481c519cbc7a05",
+    "file": "v4/transfer-v4/test.jsonl",
+    "sha256": "c30a91274f9b483aac9e4f02ada5dea953b3f1a2829456e0bc07806c4e73b517",
+    "manifest_checked": true,
+    "records": 764,
+    "skipped": {
+     "no_label": 0,
+     "too_long": 0
+    }
+   }
+  },
+  "transfer-v9/test": {
+   "raw": {
+    "n": 100,
+    "accuracy": 0.28,
+    "nll": 1.4431586404570766,
+    "brier": 0.7584677733326961,
+    "ece": 0.02123731603591371,
+    "confident_error": 0.0,
+    "mean_confidence": 0.26698549337325683,
+    "macro_source_accuracy": 0.26875,
+    "by_source": {
+     "emotion": {
+      "n": 20,
+      "accuracy": 0.25
+     },
+     "mmlu": {
+      "n": 80,
+      "accuracy": 0.2875
+     }
+    },
+    "by_type": {
+     "choice": {
+      "n": 100,
+      "accuracy": 0.28
+     }
+    }
+   },
+   "calibrated": {
+    "n": 100,
+    "accuracy": 0.28,
+    "nll": 1.4351386581901988,
+    "brier": 0.7574679729084491,
+    "ece": 0.05058789815822788,
+    "confident_error": 0.0,
+    "mean_confidence": 0.29675731949886264,
+    "macro_source_accuracy": 0.26875,
+    "by_source": {
+     "emotion": {
+      "n": 20,
+      "accuracy": 0.25
+     },
+     "mmlu": {
+      "n": 80,
+      "accuracy": 0.2875
+     }
+    },
+    "by_type": {
+     "choice": {
+      "n": 100,
+      "accuracy": 0.28
+     }
+    }
+   },
+   "sec_per_question": 0.16369587182998657,
+   "data": {
+    "repo": "jaredpalmer/kev-suites",
+    "revision": "cc4bac803e73112689ec327ffa481c519cbc7a05",
+    "file": "v9/transfer-v9/test.jsonl",
+    "sha256": "048abea5e12c73c3a622ce5836898c00fa43766e0bf48fb2459e77ee9873497f",
+    "manifest_checked": true,
+    "records": 1264,
+    "skipped": {
+     "no_label": 0,
+     "too_long": 0
+    }
+   }
+  }
+ }
+}

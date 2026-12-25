@@ -1,7 +1,7 @@
 {
  "summary": {
-  "generated": "2026-12-24",
-  "runs_total": 97,
+  "generated": "2026-12-25",
+  "runs_total": 106,
   "runs_finished_nonsmoke": 74,
   "train_hours_nonsmoke": 188.6,
   "published_models": [
@@ -11,7 +11,7 @@
    "BrandeisPatrick/tino-adapter-post",
    "BrandeisPatrick/tino-distil-a1"
   ],
-  "timeline_events": 210
+  "timeline_events": 226
  },
  "runs": [
   {
@@ -10281,6 +10281,330 @@
    "peak_gb": 10.62,
    "min_free_pct": 37.6,
    "has_predictions": false
+  },
+  {
+   "id": "20261224-203618-collapse-probe-bf16-m1002",
+   "name": "collapse-probe-bf16-m1002",
+   "started": "20261224-203618",
+   "smoke": false,
+   "dir": "runs/20261224-203618-collapse-probe-bf16-m1002",
+   "code_commit": "7bacc42f",
+   "code_dirty": false,
+   "kind": "training",
+   "method": "lora",
+   "base_model": "Qwen/Qwen3-0.6B-Base",
+   "base_revision": "da87bfb6",
+   "seed": 2,
+   "epochs": 2,
+   "train_limit": null,
+   "lora": {
+    "rank": 16,
+    "scale": 2.0,
+    "dropout": 0.05
+   },
+   "alpha": null,
+   "backbone_lr": 0.0001,
+   "brier_weight": null,
+   "status": "incomplete",
+   "metrics": {},
+   "peak_gb": 9.75,
+   "min_free_pct": 43.3,
+   "has_predictions": false
+  },
+  {
+   "id": "20261224-205806-collapse-probe-bf16-m2002",
+   "name": "collapse-probe-bf16-m2002",
+   "started": "20261224-205806",
+   "smoke": false,
+   "dir": "runs/20261224-205806-collapse-probe-bf16-m2002",
+   "code_commit": "208e44c5",
+   "code_dirty": false,
+   "kind": "training",
+   "method": "lora",
+   "base_model": "Qwen/Qwen3-0.6B-Base",
+   "base_revision": "da87bfb6",
+   "seed": 2,
+   "epochs": 2,
+   "train_limit": null,
+   "lora": {
+    "rank": 16,
+    "scale": 2.0,
+    "dropout": 0.05
+   },
+   "alpha": null,
+   "backbone_lr": 0.0001,
+   "brier_weight": null,
+   "status": "incomplete",
+   "metrics": {},
+   "peak_gb": 8.12,
+   "min_free_pct": 53.6,
+   "has_predictions": false
+  },
+  {
+   "id": "20261224-211852-collapse-probe-bf16-m3002",
+   "name": "collapse-probe-bf16-m3002",
+   "started": "20261224-211852",
+   "smoke": false,
+   "dir": "runs/20261224-211852-collapse-probe-bf16-m3002",
+   "code_commit": "208e44c5",
+   "code_dirty": false,
+   "kind": "training",
+   "method": "lora",
+   "base_model": "Qwen/Qwen3-0.6B-Base",
+   "base_revision": "da87bfb6",
+   "seed": 2,
+   "epochs": 2,
+   "train_limit": null,
+   "lora": {
+    "rank": 16,
+    "scale": 2.0,
+    "dropout": 0.05
+   },
+   "alpha": null,
+   "backbone_lr": 0.0001,
+   "brier_weight": null,
+   "status": "incomplete",
+   "metrics": {},
+   "peak_gb": 10.25,
+   "min_free_pct": 39.9,
+   "has_predictions": false
+  },
+  {
+   "id": "20261224-213926-collapse-probe-bf16-m4002",
+   "name": "collapse-probe-bf16-m4002",
+   "started": "20261224-213926",
+   "smoke": false,
+   "dir": "runs/20261224-213926-collapse-probe-bf16-m4002",
+   "code_commit": "208e44c5",
+   "code_dirty": false,
+   "kind": "training",
+   "method": "lora",
+   "base_model": "Qwen/Qwen3-0.6B-Base",
+   "base_revision": "da87bfb6",
+   "seed": 2,
+   "epochs": 2,
+   "train_limit": null,
+   "lora": {
+    "rank": 16,
+    "scale": 2.0,
+    "dropout": 0.05
+   },
+   "alpha": null,
+   "backbone_lr": 0.0001,
+   "brier_weight": null,
+   "status": "incomplete",
+   "metrics": {},
+   "peak_gb": 9.97,
+   "min_free_pct": 41.8,
+   "has_predictions": false
+  },
+  {
+   "id": "20261224-220006-collapse-probe-fp32",
+   "name": "collapse-probe-fp32",
+   "started": "20261224-220006",
+   "smoke": false,
+   "dir": "runs/20261224-220006-collapse-probe-fp32",
+   "code_commit": "594b3e55",
+   "code_dirty": false,
+   "kind": "training",
+   "method": "lora",
+   "base_model": "Qwen/Qwen3-0.6B-Base",
+   "base_revision": "da87bfb6",
+   "seed": 2,
+   "epochs": 2,
+   "train_limit": null,
+   "lora": {
+    "rank": 16,
+    "scale": 2.0,
+    "dropout": 0.05
+   },
+   "alpha": null,
+   "backbone_lr": 0.0001,
+   "brier_weight": null,
+   "status": "incomplete",
+   "metrics": {},
+   "peak_gb": 6.52,
+   "min_free_pct": 57.6,
+   "has_predictions": false
+  },
+  {
+   "id": "20261224-224238-collapse-probe-fp32-m1002",
+   "name": "collapse-probe-fp32-m1002",
+   "started": "20261224-224238",
+   "smoke": false,
+   "dir": "runs/20261224-224238-collapse-probe-fp32-m1002",
+   "code_commit": "c3be2534",
+   "code_dirty": false,
+   "kind": "training",
+   "method": "lora",
+   "base_model": "Qwen/Qwen3-0.6B-Base",
+   "base_revision": "da87bfb6",
+   "seed": 2,
+   "epochs": 2,
+   "train_limit": null,
+   "lora": {
+    "rank": 16,
+    "scale": 2.0,
+    "dropout": 0.05
+   },
+   "alpha": null,
+   "backbone_lr": 0.0001,
+   "brier_weight": null,
+   "status": "incomplete",
+   "metrics": {},
+   "peak_gb": 6.53,
+   "min_free_pct": 57.5,
+   "has_predictions": false
+  },
+  {
+   "id": "20261224-233038-collapse-probe-fp32-m2002",
+   "name": "collapse-probe-fp32-m2002",
+   "started": "20261224-233038",
+   "smoke": false,
+   "dir": "runs/20261224-233038-collapse-probe-fp32-m2002",
+   "code_commit": "f791cb3f",
+   "code_dirty": false,
+   "kind": "training",
+   "method": "lora",
+   "base_model": "Qwen/Qwen3-0.6B-Base",
+   "base_revision": "da87bfb6",
+   "seed": 2,
+   "epochs": 2,
+   "train_limit": null,
+   "lora": {
+    "rank": 16,
+    "scale": 2.0,
+    "dropout": 0.05
+   },
+   "alpha": null,
+   "backbone_lr": 0.0001,
+   "brier_weight": null,
+   "status": "incomplete",
+   "metrics": {},
+   "peak_gb": 6.74,
+   "min_free_pct": 56.1,
+   "has_predictions": false
+  },
+  {
+   "id": "20261225-002408-collapse-probe-fp32-m3002",
+   "name": "collapse-probe-fp32-m3002",
+   "started": "20261225-002408",
+   "smoke": false,
+   "dir": "runs/20261225-002408-collapse-probe-fp32-m3002",
+   "code_commit": "f791cb3f",
+   "code_dirty": false,
+   "kind": "training",
+   "method": "lora",
+   "base_model": "Qwen/Qwen3-0.6B-Base",
+   "base_revision": "da87bfb6",
+   "seed": 2,
+   "epochs": 2,
+   "train_limit": null,
+   "lora": {
+    "rank": 16,
+    "scale": 2.0,
+    "dropout": 0.05
+   },
+   "alpha": null,
+   "backbone_lr": 0.0001,
+   "brier_weight": null,
+   "status": "stopped",
+   "stopped_reason": "stopped by hand before step 20: the first two of the four planned fp32 repeats had already settled the question (JOURNAL.md, December 25)",
+   "metrics": {},
+   "has_predictions": false
+  },
+  {
+   "id": "20261225-002641-collapse-check-smoke",
+   "name": "collapse-check-smoke",
+   "started": "20261225-002641",
+   "smoke": true,
+   "dir": "runs/20261225-002641-collapse-check-smoke",
+   "code_commit": "6f0f4b5a",
+   "code_dirty": true,
+   "kind": "training",
+   "method": "lora + distillation",
+   "base_model": "Qwen/Qwen3-0.6B-Base",
+   "base_revision": "da87bfb6",
+   "seed": 2,
+   "epochs": 2,
+   "train_limit": null,
+   "lora": {
+    "rank": 16,
+    "scale": 2.0,
+    "dropout": 0.05
+   },
+   "alpha": 0.5,
+   "backbone_lr": 0.0001,
+   "brier_weight": null,
+   "status": "finished",
+   "metrics": {
+    "decision-v7/development": {
+     "acc": 0.08,
+     "brier": 0.8981,
+     "ece_raw": 0.052,
+     "ece_cal": 0.0725,
+     "ms": 664,
+     "n": 100
+    },
+    "decision-v7/test": {
+     "acc": 0.11,
+     "brier": 0.8972,
+     "ece_raw": 0.0319,
+     "ece_cal": 0.0401,
+     "ms": 688,
+     "n": 100
+    },
+    "transfer-v4/development": {
+     "acc": 0.31,
+     "brier": 0.7552,
+     "ece_raw": 0.047,
+     "ece_cal": 0.0354,
+     "ms": 128,
+     "n": 100
+    },
+    "transfer-v4/test": {
+     "acc": 0.28,
+     "brier": 0.7585,
+     "ece_raw": 0.0212,
+     "ece_cal": 0.0506,
+     "ms": 161,
+     "n": 100
+    },
+    "transfer-v9/test": {
+     "acc": 0.28,
+     "brier": 0.7585,
+     "ece_raw": 0.0212,
+     "ece_cal": 0.0506,
+     "ms": 164,
+     "n": 100
+    }
+   },
+   "temperature": 0.549,
+   "best_step": 25,
+   "train_minutes": 5,
+   "trainable_params": 10617344,
+   "by_type_test": {
+    "choice": 0.025,
+    "noul": 0.45
+   },
+   "dev_curve": [
+    [
+     12,
+     0.2833
+    ],
+    [
+     24,
+     0.3
+    ],
+    [
+     25,
+     0.3083
+    ]
+   ],
+   "collapsed": false,
+   "peak_gb": 2.88,
+   "min_free_pct": 85.7,
+   "has_predictions": true
   }
  ]
 }

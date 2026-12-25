@@ -92,7 +92,7 @@ Against the wording fixed in [PHASE2.md](../PHASE2.md) before the runs.
 
 | | Predicted | Found | Verdict |
 |---|---|---|---|
-| H1 | No full-data collapse; at most 1 in 6 at 4,000; attention-only does not win | 0 of 32 decision runs; 1 of 6 added LoRA seeds; attention-only never got three seeds | Holds; last part untested |
+| H1 | No full-data collapse; at most 1 in 6 at 4,000; attention-only does not win | 0 of 32 decision runs on the Mac; 1 of 6 added LoRA seeds; attention-only never got three seeds. On the cloud, seed 2 of the label recipe collapsed at full data, and short repeats show that start is fragile in both precisions | Holds for the Mac's runs, but the risk is not zero; last part untested |
 | H2 | Adapter and full fine-tune tie; 1.7B gains 5+ on transfer-v4 | Adapter +2.3 on transfer-v9; 1.7B +3.4 on transfer-v4 | Refuted, though 1.7B gains 3 to 13 on the new suites |
 | H3 | Thinking within ±4, loses on QNLI; post-trained start no different | +3.8 (+1.0 to +6.5), QNLI unchanged; post-trained start −2.3 on transfer-v9 | Mostly refuted |
 | H4 | Distilled temperatures 0.8 to 1.1 for every teacher; unsoftened at least 1.5 | 0.61 to 0.95; unsoftened 1.37 and 1.47 | Direction holds, both bands missed |

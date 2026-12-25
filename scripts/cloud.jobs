@@ -9,5 +9,6 @@ configs/tino-adapter.json name=tino-adapter-cloud-ck-s1 seed=1 dtype=bfloat16 ev
 # an unlucky start from a fault in the trainer.
 configs/tino-adapter.json name=tino-adapter-cloud-macstart-s1 seed=1 dtype=bfloat16 eval_token_budget=2048 torch_grad_checkpoint=true mlx_start=true
 configs/tino-distil.json  name=tino-distil-cloud-macstart-s1  seed=1 dtype=bfloat16 eval_token_budget=2048 torch_grad_checkpoint=true mlx_start=true
-configs/tino-adapter.json name=tino-adapter-cloud-macstart-s2 seed=2 dtype=bfloat16 eval_token_budget=2048 torch_grad_checkpoint=true mlx_start=true
+# Collapsed on December 25 (JOURNAL.md); recorded as such and not repeated.
+# configs/tino-adapter.json name=tino-adapter-cloud-macstart-s2 seed=2 dtype=bfloat16 eval_token_budget=2048 torch_grad_checkpoint=true mlx_start=true
 configs/tino-distil.json  name=tino-distil-cloud-macstart-s2  seed=2 dtype=bfloat16 eval_token_budget=2048 torch_grad_checkpoint=true mlx_start=true

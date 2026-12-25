@@ -14,6 +14,7 @@ Set mlx_start=true to begin from the weights the Mac draws for the same seed: ML
 both machines. The question order already depends on the seed alone, so such a run differs from the Mac's run of that seed
 only in its dropout masks and in rounding. Without it PyTorch draws the starting weights, which makes it another seed.
 mask_seed=N draws other dropout masks and leaves everything else of the run as it was.
+A run whose scores stop separating the options (a collapse) ends at its next evaluation, with exit code 4.
 
 `--check` tests the optimizer, the schedule and the loss against MLX; scripts/check_torch.py tests the whole model.
 
@@ -256,6 +257,11 @@ def predict(model, rows, pad, budget, guard):
     return out, (time.time() - t0) / max(1, len(rows))
 
 
+def collapsed(preds, nll):
+    """True when the scores no longer separate the options: the log-loss is that of guessing them all equally."""
+    return abs(nll - np.mean([math.log(len(p["logits"])) for p in preds])) < 0.005
+
+
 def load_model(cfg):
     from huggingface_hub import snapshot_download
     from transformers import AutoModel, AutoTokenizer
@@ -495,6 +501,13 @@ def main():
                     save_checkpoint(model, f"{ckpt_root}/best", tok, base_config, meta | {"step": step})
                 save_state()
                 run.sync(f"step {step}, dev acc {m['accuracy']:.4f}")
+                if not smoke and collapsed(preds, m["nll"]):
+                    os.replace(f"{ckpt_root}/state.pt", f"{ckpt_root}/state.collapsed.pt")
+                    run.write("aborted.json", {"reason": f"collapsed: development log-loss {m['nll']:.4f} is that of a uniform guess", "step": step,
+                                               "best_dev_accuracy": best["accuracy"]})
+                    run.sync(f"stopped at step {step}: collapsed")
+                    print("[stop] collapsed", flush=True)
+                    sys.exit(4)
             elif step % args.save_every == 0:
                 save_state()
             if step < total and (step == args.stop_after or args.max_minutes and time.time() - started > 60 * args.max_minutes):

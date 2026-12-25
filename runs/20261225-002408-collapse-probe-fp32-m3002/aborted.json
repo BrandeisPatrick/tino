@@ -1,0 +1,5 @@
+{
+ "reason": "stopped by hand before step 20: the first two of the four planned fp32 repeats had already settled the question (JOURNAL.md, December 25)",
+ "step": 0,
+ "recorded_by": "hand"
+}
