@@ -236,5 +236,7 @@ What we are doing, why, and what comes next, one entry per working day. **Now** 
 - Later that day Patrick asked, for all projects, to commit what we have and the future directions, because another model will read the repositories and take over. He also wants a prompt per project and the sessions archived.
   - [HANDOFF.md](HANDOFF.md) is the handover, with the prompt at its end.
   - The scripts of the collapse probe moved from the temporary machine into `scripts/`. `scripts/cloud_compare.py` now also computes the 4.8-point difference between the Mac's two runs of seed 0.
+  - Patrick then asked for the prompt to be fully specific, since the next model starts with zero context. It is [TAKEOVER_PROMPT.md](TAKEOVER_PROMPT.md).
+  - **A correction that changes the suggested order.** docs/insights said the training set has only eight rule templates. It has eight kinds of everyday policy and also 1,680 artificial logic policies in 60 shapes, and on unseen shapes the 0.6B label recipe is at chance. That weakens the case for the many-templates experiment, so the first suggestion is now to confirm the 4B helper on the never-seen suites, which needs no training.
   - Found on the way: the branch `claude/modest-goldberg-iqs7zf` (December 2, 25 commits) was never merged. It holds the new model cards, which are live on the Hub.
   - **Archiving the cloud session releases its machine, and the six models with it.** The upload has to be decided first.

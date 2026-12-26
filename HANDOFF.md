@@ -6,6 +6,16 @@ For whoever takes tino over with only this repository. Nothing is running and no
 
 Small decision models. A model reads a situation and typed questions (choice, score, yes/no) and returns a probability for every option in one forward pass, with no text written. The student is Qwen3-0.6B or 1.7B with a LoRA adapter and a pointer head. The project asks which way of training one works best on a 16 GB Mac.
 
+It is a personal research project by Patrick, the owner of this repository, for people who want fast, cheap decisions on their own computer with a probability they can trust.
+
+Terms used here:
+
+- **Label recipe:** an adapter trained on the correct answers only (`configs/tino-adapter.json`). **Teacher recipe:** half on the correct answers, half on the probabilities of Qwen3-4B, the teacher (`configs/tino-distil.json`).
+- **Seed:** the number that fixes a run's randomness. **Collapse:** a run that stops learning and gives every option the same probability (development log-loss 1.478).
+- **Calibration error:** the average gap between confidence and accuracy. **bf16 / fp32:** half and full number precision.
+- **The Mac:** Patrick's 16 GB Apple M4 Mac mini, running MLX. **The cloud machine:** a temporary Linux machine with 4 CPU cores, 16 GB and no GPU, running PyTorch.
+- **decision-v7, transfer-v4, transfer-v9:** the three test sets, explained under Results.
+
 There are 107 recorded runs, smoke tests and stopped runs included. Five trained models and the teacher labels are public on the Hugging Face Hub ([registry](docs/MODELS.md)). All write-ups are in the repository.
 
 ## Branches
@@ -107,7 +117,7 @@ Path: `checkpoints/<run id>/publish/model.safetensors`. Each file is 42,513,432 
 
 - Label recipe: `configs/tino-adapter.json`. Teacher recipe: `configs/tino-distil.json`. All six used `dtype=bfloat16 eval_token_budget=2048`.
 - `ck` is `torch_grad_checkpoint=true` (dropout masks redrawn in the backward pass, as MLX does). `macstart` is `mlx_start=true` (the Mac's starting weights for that seed).
-- The exact lines are in `scripts/cloud.jobs`.
+- The exact lines are in `scripts/cloud.jobs`. To make a model again, add its line with a **new name** (the runner skips a name that has a finished run) and train as described above; the trainer on this branch gives the same settings the old commits did.
 
 SHA-256 of each `model.safetensors`:
 
@@ -147,27 +157,28 @@ The same machine also holds the training state of the collapsed run (`20261224-1
 
 **Unfinished:** the collapse probe has no fp32 repeats for masks 3002 and 4002. The rule fixed beforehand was already decided without them.
 
+## Decided by Patrick
+
+- December 23: rerun on the cloud machine and work from there.
+- December 2: the five models, the teacher labels and the code are public (Apache-2.0).
+- November 5: the final Phase 2 write-up waits ("not now").
+- He runs every login himself. Commits and pull requests carry no attribution lines.
+- December 26: hand the project over, with everything in this repository.
+
 ## Future directions
 
-In the order suggested. Mac hours are for three seeds of one 0.6B recipe; on the cloud machine allow about twice that, and as much again if a new baseline is needed. Three finished cloud runs per recipe already exist as baselines.
+In the order suggested. Mac hours are for three seeds of one 0.6B recipe; on the cloud machine allow about twice that, and as much again for a baseline whose weights are needed, if the six models are gone.
 
-1. **Many rule templates instead of eight** (about 8 h, plus writing a generator). Train on many, test on held-out ones. The question is whether a small model can learn to follow a rule it has never seen. Finding 6 is the reason.
-2. **Confirm the 4B helper on the never-seen suites** (about 20 minutes on the Mac to label them, no training), then build it into `tino/api.py`. Finding 3 is the largest gain on record and has not been confirmed.
+1. **Confirm the 4B helper on the never-seen suites** (no training), then build it into `tino/api.py`. Finding 3 is the largest gain on record and has not been confirmed. The small models' answers on those suites are saved in `runs/20261104-064327-suite-eval-phase2/`; only the 4B model's are missing. About 20 minutes on the Mac. On Linux the teacher prompt has to be ported to PyTorch first; perhaps one to two hours of computing, not tried.
+2. **Many kinds of policy instead of eight** (about 8 h, plus writing a generator). Train on many, test on held-out ones. Finding 6 is the reason. One result speaks against it: the training set's 1,680 artificial logic policies come in 60 shapes, and on unseen shapes the 0.6B label recipe is still at chance (47 to 49%). So score the released model on the new test before training anything.
 3. **The same number of questions from many more sources** (about 8 h, plus data work). Finding 5 is the reason.
 4. **Train on "the fact is missing"** (about 8 h). Remove the deciding sentence from some training records and use an even target. transfer-v9 has 110 such pairs to test on.
 5. **A gentler start** (longer warm-up or a lower peak learning rate), tested on the label recipe's seed 2. The first 200 steps are enough to see a collapse: `scripts/collapse_probe.sh`, about 20 minutes each on the cloud.
 6. **Parameter efficiency:** a third 1.7B generative seed and a 4B point at the 4,000-question scale. Mac only for now.
 7. **Two more bf16 seeds at 0.6B on the Mac** (5.3 h), to settle the 1.7B gain on transfer-v4.
 
-Write the expected result down before each run, as in [docs/PHASE2.md](docs/PHASE2.md). The rule for a claim is in [CLAUDE.md](CLAUDE.md).
+Steps for the first two are in [TAKEOVER_PROMPT.md](TAKEOVER_PROMPT.md). Write the expected result down before each run, as in [docs/PHASE2.md](docs/PHASE2.md). The rule for a claim is in [CLAUDE.md](CLAUDE.md).
 
 ## Prompt for the next model
 
-```
-You are taking over tino, a research project on small decision models, in the GitHub repository BrandeisPatrick/tino.
-Work from the branch claude/festive-fermat-g3ddqy, not main. Read HANDOFF.md first, then CLAUDE.md (its rules are
-binding) and the "Now" section of JOURNAL.md. Do not start training, upload models, merge branches or open a pull
-request yet. First run the read-only checks listed in HANDOFF.md and tell me whether they pass. Then give me a short
-summary of where the project stands, the decisions waiting for me, and the one experiment you would run first, with
-its cost in hours and the result you expect. Wait for my go-ahead before running it.
-```
+[TAKEOVER_PROMPT.md](TAKEOVER_PROMPT.md): paste everything below its line. It is written for a model that knows nothing but that text and this repository.

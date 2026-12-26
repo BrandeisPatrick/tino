@@ -76,7 +76,7 @@ New inference on the released 0.6B models, with the day count worked out in code
 
 - For a rule it was trained on, arithmetic was most of what `tino-adapter` lacked. For `tino-distil` the gain is not shown on 64 questions. Doing the date arithmetic in code before asking costs nothing.
 - For a rule it was not trained on, the day count barely helps. Both models answer "late but accepted" to nearly everything (150 of 160), even when told the report came eight days early. The deadline question is a three-level score, so a pull toward the middle level may be part of this.
-- The training set has only eight rule templates, 112 questions each. The other held-out rule, authorization, scores 0.55 to 0.74 across recipes where guessing scores 0.50 and the 4B teacher scores 1.00.
+- The training set has only eight kinds of everyday policy, 112 questions each. (Corrected December 26: it also has 1,680 artificial logic policies in 60 shapes, which this list first left out. They did not teach the logic to a 0.6B model: on unseen shapes the label recipe scores 0.47 on the Mac and 0.49 on the cloud, where guessing gives 0.50, and 1.7B scores 0.59. On the training suite's own development questions of this type the three score 0.60, 0.65 and 0.75.) The other held-out rule, authorization, scores 0.55 to 0.74 across recipes where guessing scores 0.50 and the 4B teacher scores 1.00.
 
 ### 6. Smaller results
 
@@ -134,9 +134,11 @@ Six runs of the two main recipes have now finished here (December 25), three wit
 
 ## Suggested next experiments
 
+Since December 26 the suggested first step is number 4: it is the cheapest and tests the largest gain.
+
 Times are Mac hours from measured runs, for three seeds unless stated.
 
-1. **Many rule templates instead of eight** (about 8 h plus a generator). Test on held-out templates. Finding 5 suggests the model learned its eight rules rather than how to follow a rule.
+1. **Many kinds of policy instead of eight** (about 8 h plus a generator). Test on held-out kinds. Finding 5 suggests the model learned its eight rules rather than how to follow a rule. The 60 logic shapes speak against variety being enough at 0.6B, so score the released model on the new test first.
 2. **Same number of questions from many more sources** (about 8 h plus data work). Finding 3 says volume from the same sources is spent.
 3. **Train on "the fact is missing"** (about 8 h). Remove the deciding sentence from training records and use an even target. The 110 pairs from finding 4 are the test.
 4. **Build the 4B fallback into `tino/api.py`** (no training). Confirm finding 1 on the never-seen suites, which needs 4B labels for them (about 20 minutes).
