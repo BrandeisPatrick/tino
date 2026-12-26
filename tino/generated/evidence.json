@@ -1,0 +1,3329 @@
+{
+  "accuracy_tests": {
+    "decision-v7/test": {
+      "ci95": [
+        -0.012962962963,
+        0.011111111111
+      ],
+      "diff": -0.000925925926,
+      "matched": [
+        -0.002083333333,
+        0.002083333333,
+        -0.002777777778
+      ],
+      "n": 1440,
+      "p": 0.912754362282,
+      "p_holm": 1.0,
+      "p_holm_all": 1.0
+    },
+    "transfer-v4/test": {
+      "ci95": [
+        -0.033595113438,
+        0.00872600349
+      ],
+      "diff": -0.012652705061,
+      "matched": [
+        0.023560209424,
+        -0.024869109948,
+        -0.03664921466
+      ],
+      "n": 764,
+      "p": 0.254537273136,
+      "p_holm": 1.0,
+      "p_holm_all": 1.0
+    },
+    "transfer-v9/test": {
+      "ci95": [
+        -0.023734177215,
+        0.007647679325
+      ],
+      "diff": -0.007911392405,
+      "matched": [
+        0.006329113924,
+        -0.019778481013,
+        -0.010284810127
+      ],
+      "n": 1264,
+      "p": 0.345082745863,
+      "p_holm": 1.0,
+      "p_holm_all": 1.0
+    }
+  },
+  "archive": "989f4081f122525f251e92ca4d1afd0282949ba8",
+  "checked_archives": {
+    "cloud_files": 30,
+    "test": 81
+  },
+  "cohorts": {
+    "cloud-label": [
+      "20261223-145614-tino-adapter-cloud",
+      "20261224-015211-tino-adapter-cloud-ck-s1",
+      "20261224-075023-tino-adapter-cloud-macstart-s1"
+    ],
+    "cloud-mixed": [
+      "20261223-204236-tino-distil-cloud",
+      "20261224-133904-tino-distil-cloud-macstart-s1",
+      "20261225-003547-tino-distil-cloud-macstart-s2"
+    ],
+    "label": [
+      "20261023-085627-tino-adapter",
+      "20261024-110527-tino-adapter-s1",
+      "20261030-031703-tino-adapter-s2"
+    ],
+    "larger-label": [
+      "20261102-235454-tino-adapter-1.7b",
+      "20261103-060255-tino-adapter-1.7b-s1",
+      "20261103-121132-tino-adapter-1.7b-s2"
+    ],
+    "larger-mixed": [
+      "20261103-182204-tino-distil-1.7b",
+      "20261104-003432-tino-distil-1.7b-s1"
+    ],
+    "mixed": [
+      "20261023-153602-tino-distil",
+      "20261025-014322-tino-distil-s1",
+      "20261029-232613-tino-distil-s2"
+    ],
+    "precision": [
+      "20261102-210717-tino-adapter-bf16"
+    ],
+    "quarter": [
+      "20261030-200522-tino-distil-a025",
+      "20261031-025049-tino-distil-a025-s1"
+    ],
+    "teacher": [
+      "20261024-222253-tino-distil-a1",
+      "20261025-083634-tino-distil-a1-s1",
+      "20261030-094408-tino-distil-a1-s2"
+    ],
+    "three-quarter": [
+      "20261030-233025-tino-distil-a075",
+      "20261031-061030-tino-distil-a075-s1"
+    ],
+    "unsoftened": [
+      "20261030-131321-tino-distil-raw",
+      "20261030-164341-tino-distil-raw-s1"
+    ]
+  },
+  "collapse_first_dev_nll": 1.478522761096,
+  "decision_v7": {
+    "calibration": {
+      "questions": 1148,
+      "records": 968,
+      "sha256": "12c2029a07d24828f5f8cc48f09f572c81457de96f3d5d16180be4c090abd5ca",
+      "teacher_eligible": 1088
+    },
+    "development": {
+      "questions": 1468,
+      "records": 1204,
+      "sha256": "8d5765d7aec4d08c61854f4664ca79ec2ba44ed092e9b967eaf61ed86c496d9c"
+    },
+    "test": {
+      "questions": 1440,
+      "records": 1176,
+      "sha256": "cd7d129a84232e0c7a4e92b4840a6dfe14c8bb93c5d1904b526fa8c085325d2d"
+    },
+    "train": {
+      "questions": 15576,
+      "records": 12576,
+      "sha256": "7ed5254b5cb5291baefaceb09edf7e13110258211518c8038f4a12c11bd628ad",
+      "teacher_eligible": 14576
+    }
+  },
+  "replay": {
+    "20261023-153602-tino-distil": {
+      "decision-v7": {
+        "calls": 581,
+        "cascade": 1138,
+        "gate": 0.85,
+        "n": 1440,
+        "student": 1164,
+        "weight": 0.4
+      },
+      "transfer-v4": {
+        "calls": 599,
+        "cascade": 557,
+        "gate": 0.85,
+        "n": 764,
+        "student": 486,
+        "weight": 0.4
+      },
+      "transfer-v9": {
+        "calls": 1008,
+        "cascade": 830,
+        "gate": 0.85,
+        "n": 1264,
+        "student": 701,
+        "weight": 0.4
+      }
+    },
+    "20261025-014322-tino-distil-s1": {
+      "decision-v7": {
+        "calls": 433,
+        "cascade": 1159,
+        "gate": 0.75,
+        "n": 1440,
+        "student": 1181,
+        "weight": 0.5
+      },
+      "transfer-v4": {
+        "calls": 535,
+        "cascade": 554,
+        "gate": 0.75,
+        "n": 764,
+        "student": 478,
+        "weight": 0.5
+      },
+      "transfer-v9": {
+        "calls": 921,
+        "cascade": 834,
+        "gate": 0.75,
+        "n": 1264,
+        "student": 693,
+        "weight": 0.5
+      }
+    },
+    "20261029-232613-tino-distil-s2": {
+      "decision-v7": {
+        "calls": 543,
+        "cascade": 1137,
+        "gate": 0.85,
+        "n": 1440,
+        "student": 1153,
+        "weight": 0.5
+      },
+      "transfer-v4": {
+        "calls": 584,
+        "cascade": 554,
+        "gate": 0.85,
+        "n": 764,
+        "student": 466,
+        "weight": 0.5
+      },
+      "transfer-v9": {
+        "calls": 987,
+        "cascade": 835,
+        "gate": 0.85,
+        "n": 1264,
+        "student": 687,
+        "weight": 0.5
+      }
+    },
+    "20261030-200522-tino-distil-a025": {
+      "decision-v7": {
+        "calls": 368,
+        "cascade": 1201,
+        "gate": 0.75,
+        "n": 1440,
+        "student": 1198,
+        "weight": 0.35
+      },
+      "transfer-v4": {
+        "calls": 497,
+        "cascade": 552,
+        "gate": 0.75,
+        "n": 764,
+        "student": 497,
+        "weight": 0.35
+      },
+      "transfer-v9": {
+        "calls": 841,
+        "cascade": 815,
+        "gate": 0.75,
+        "n": 1264,
+        "student": 701,
+        "weight": 0.35
+      }
+    },
+    "20261031-025049-tino-distil-a025-s1": {
+      "decision-v7": {
+        "calls": 343,
+        "cascade": 1181,
+        "gate": 0.7,
+        "n": 1440,
+        "student": 1182,
+        "weight": 0.35
+      },
+      "transfer-v4": {
+        "calls": 481,
+        "cascade": 554,
+        "gate": 0.7,
+        "n": 764,
+        "student": 478,
+        "weight": 0.35
+      },
+      "transfer-v9": {
+        "calls": 836,
+        "cascade": 823,
+        "gate": 0.7,
+        "n": 1264,
+        "student": 697,
+        "weight": 0.35
+      }
+    },
+    "20261102-210717-tino-adapter-bf16": {
+      "decision-v7": {
+        "calls": 422,
+        "cascade": 1184,
+        "gate": 0.75,
+        "n": 1440,
+        "student": 1175,
+        "weight": 0.4
+      },
+      "transfer-v4": {
+        "calls": 525,
+        "cascade": 562,
+        "gate": 0.75,
+        "n": 764,
+        "student": 505,
+        "weight": 0.4
+      },
+      "transfer-v9": {
+        "calls": 881,
+        "cascade": 838,
+        "gate": 0.75,
+        "n": 1264,
+        "student": 726,
+        "weight": 0.4
+      }
+    },
+    "20261102-235454-tino-adapter-1.7b": {
+      "decision-v7": {
+        "calls": 320,
+        "cascade": 1214,
+        "gate": 0.75,
+        "n": 1440,
+        "student": 1217,
+        "weight": 0.45
+      },
+      "transfer-v4": {
+        "calls": 445,
+        "cascade": 541,
+        "gate": 0.75,
+        "n": 764,
+        "student": 500,
+        "weight": 0.45
+      },
+      "transfer-v9": {
+        "calls": 736,
+        "cascade": 804,
+        "gate": 0.75,
+        "n": 1264,
+        "student": 733,
+        "weight": 0.45
+      }
+    },
+    "20261103-060255-tino-adapter-1.7b-s1": {
+      "decision-v7": {
+        "calls": 343,
+        "cascade": 1203,
+        "gate": 0.75,
+        "n": 1440,
+        "student": 1204,
+        "weight": 0.4
+      },
+      "transfer-v4": {
+        "calls": 409,
+        "cascade": 559,
+        "gate": 0.75,
+        "n": 764,
+        "student": 511,
+        "weight": 0.4
+      },
+      "transfer-v9": {
+        "calls": 748,
+        "cascade": 838,
+        "gate": 0.75,
+        "n": 1264,
+        "student": 748,
+        "weight": 0.4
+      }
+    },
+    "20261103-121132-tino-adapter-1.7b-s2": {
+      "decision-v7": {
+        "calls": 349,
+        "cascade": 1214,
+        "gate": 0.75,
+        "n": 1440,
+        "student": 1213,
+        "weight": 0.35
+      },
+      "transfer-v4": {
+        "calls": 391,
+        "cascade": 557,
+        "gate": 0.75,
+        "n": 764,
+        "student": 526,
+        "weight": 0.35
+      },
+      "transfer-v9": {
+        "calls": 728,
+        "cascade": 824,
+        "gate": 0.75,
+        "n": 1264,
+        "student": 770,
+        "weight": 0.35
+      }
+    },
+    "20261103-182204-tino-distil-1.7b": {
+      "decision-v7": {
+        "calls": 446,
+        "cascade": 1176,
+        "gate": 0.8,
+        "n": 1440,
+        "student": 1196,
+        "weight": 0.4
+      },
+      "transfer-v4": {
+        "calls": 443,
+        "cascade": 543,
+        "gate": 0.8,
+        "n": 764,
+        "student": 512,
+        "weight": 0.4
+      },
+      "transfer-v9": {
+        "calls": 843,
+        "cascade": 811,
+        "gate": 0.8,
+        "n": 1264,
+        "student": 751,
+        "weight": 0.4
+      }
+    },
+    "20261104-003432-tino-distil-1.7b-s1": {
+      "decision-v7": {
+        "calls": 419,
+        "cascade": 1176,
+        "gate": 0.8,
+        "n": 1440,
+        "student": 1204,
+        "weight": 0.45
+      },
+      "transfer-v4": {
+        "calls": 436,
+        "cascade": 553,
+        "gate": 0.8,
+        "n": 764,
+        "student": 512,
+        "weight": 0.45
+      },
+      "transfer-v9": {
+        "calls": 819,
+        "cascade": 829,
+        "gate": 0.8,
+        "n": 1264,
+        "student": 750,
+        "weight": 0.45
+      }
+    }
+  },
+  "replay_labels": "e3b9803b3b3b674ecaac505fe175cdecfa410024",
+  "runs": {
+    "20261023-085627-tino-adapter": {
+      "base": "Qwen/Qwen3-0.6B-Base",
+      "base_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "cloud_redraw": false,
+      "code": "24edce86ee3ba58bfbea1fed291bdd8674889349",
+      "dtype": "float32",
+      "external_start": false,
+      "group": "label",
+      "seed": 0,
+      "step": 2881,
+      "teacher_T": null,
+      "teacher_weight": 0,
+      "temperature": 2.00929155211,
+      "tests": {
+        "decision-v7": {
+          "calibrated": {
+            "accuracy": 0.810416666667,
+            "brier": 0.260698762154,
+            "confident_error": 0.017361111111,
+            "ece": 0.033527251007,
+            "mean_confidence": 0.829401020009,
+            "nll": 0.504057120402
+          },
+          "raw": {
+            "accuracy": 0.810416666667,
+            "brier": 0.286242022338,
+            "confident_error": 0.058333333333,
+            "ece": 0.097929558022,
+            "mean_confidence": 0.907839103148,
+            "nll": 0.680853331252
+          }
+        },
+        "transfer-v4": {
+          "calibrated": {
+            "accuracy": 0.612565445026,
+            "brier": 0.489715040821,
+            "confident_error": 0.014397905759,
+            "ece": 0.054972620276,
+            "mean_confidence": 0.649822685352,
+            "nll": 0.847190190226
+          },
+          "raw": {
+            "accuracy": 0.612565445026,
+            "brier": 0.529399918085,
+            "confident_error": 0.078534031414,
+            "ece": 0.151597856517,
+            "mean_confidence": 0.761262523238,
+            "nll": 1.044103379237
+          }
+        },
+        "transfer-v9": {
+          "calibrated": {
+            "accuracy": 0.548259493671,
+            "brier": 0.565295257306,
+            "confident_error": 0.016613924051,
+            "ece": 0.070714214882,
+            "mean_confidence": 0.610387233564,
+            "nll": 1.082897671208
+          },
+          "raw": {
+            "accuracy": 0.548259493671,
+            "brier": 0.621981575372,
+            "confident_error": 0.089398734177,
+            "ece": 0.181010577649,
+            "mean_confidence": 0.728979624196,
+            "nll": 1.373699692451
+          }
+        }
+      },
+      "trainable": 10617344
+    },
+    "20261023-153602-tino-distil": {
+      "base": "Qwen/Qwen3-0.6B-Base",
+      "base_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "cloud_redraw": false,
+      "code": "c41ecc3046f7e6117e882c8781ca0307128fc4c4",
+      "dtype": "float32",
+      "external_start": false,
+      "group": "mixed",
+      "seed": 0,
+      "step": 1800,
+      "teacher_T": 8.987205336086,
+      "teacher_weight": 0.5,
+      "temperature": 0.950797184554,
+      "tests": {
+        "decision-v7": {
+          "calibrated": {
+            "accuracy": 0.808333333333,
+            "brier": 0.280747341077,
+            "confident_error": 0.027777777778,
+            "ece": 0.044176096256,
+            "mean_confidence": 0.818570955816,
+            "nll": 0.615196495281
+          },
+          "raw": {
+            "accuracy": 0.808333333333,
+            "brier": 0.28095014673,
+            "confident_error": 0.026388888889,
+            "ece": 0.035535188187,
+            "mean_confidence": 0.809119861122,
+            "nll": 0.609522669346
+          }
+        },
+        "transfer-v4": {
+          "calibrated": {
+            "accuracy": 0.63612565445,
+            "brier": 0.467187788108,
+            "confident_error": 0.003926701571,
+            "ece": 0.045815096363,
+            "mean_confidence": 0.658909856957,
+            "nll": 0.796782314923
+          },
+          "raw": {
+            "accuracy": 0.63612565445,
+            "brier": 0.466002908017,
+            "confident_error": 0.003926701571,
+            "ece": 0.048785571501,
+            "mean_confidence": 0.649422409931,
+            "nll": 0.795712043907
+          }
+        },
+        "transfer-v9": {
+          "calibrated": {
+            "accuracy": 0.554588607595,
+            "brier": 0.547794432036,
+            "confident_error": 0.010284810127,
+            "ece": 0.062862309278,
+            "mean_confidence": 0.613155055845,
+            "nll": 1.036366373979
+          },
+          "raw": {
+            "accuracy": 0.554588607595,
+            "brier": 0.545539894961,
+            "confident_error": 0.008702531646,
+            "ece": 0.052998325859,
+            "mean_confidence": 0.603773045777,
+            "nll": 1.03133843938
+          }
+        }
+      },
+      "trainable": 10617344
+    },
+    "20261024-110527-tino-adapter-s1": {
+      "base": "Qwen/Qwen3-0.6B-Base",
+      "base_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "cloud_redraw": false,
+      "code": "0dc7d0768ebbfde3cbb8d8efd96bdb48c18fcb41",
+      "dtype": "float32",
+      "external_start": false,
+      "group": "label",
+      "seed": 1,
+      "step": 2154,
+      "teacher_T": null,
+      "teacher_weight": 0,
+      "temperature": 1.959003862282,
+      "tests": {
+        "decision-v7": {
+          "calibrated": {
+            "accuracy": 0.818055555556,
+            "brier": 0.251086887554,
+            "confident_error": 0.017361111111,
+            "ece": 0.033678800037,
+            "mean_confidence": 0.833531571033,
+            "nll": 0.475448374399
+          },
+          "raw": {
+            "accuracy": 0.818055555556,
+            "brier": 0.273922227313,
+            "confident_error": 0.055555555556,
+            "ece": 0.087341677304,
+            "mean_confidence": 0.905397232859,
+            "nll": 0.621505037072
+          }
+        },
+        "transfer-v4": {
+          "calibrated": {
+            "accuracy": 0.650523560209,
+            "brier": 0.450236700883,
+            "confident_error": 0.002617801047,
+            "ece": 0.040131389044,
+            "mean_confidence": 0.647410618571,
+            "nll": 0.79094449449
+          },
+          "raw": {
+            "accuracy": 0.650523560209,
+            "brier": 0.484998376173,
+            "confident_error": 0.04057591623,
+            "ece": 0.111041609676,
+            "mean_confidence": 0.757699327954,
+            "nll": 0.919385736882
+          }
+        },
+        "transfer-v9": {
+          "calibrated": {
+            "accuracy": 0.568037974684,
+            "brier": 0.540126568421,
+            "confident_error": 0.010284810127,
+            "ece": 0.048566628985,
+            "mean_confidence": 0.615143026809,
+            "nll": 1.055748907186
+          },
+          "raw": {
+            "accuracy": 0.568037974684,
+            "brier": 0.59650584735,
+            "confident_error": 0.065664556962,
+            "ece": 0.165416064974,
+            "mean_confidence": 0.733454039658,
+            "nll": 1.319960172813
+          }
+        }
+      },
+      "trainable": 10617344
+    },
+    "20261024-222253-tino-distil-a1": {
+      "base": "Qwen/Qwen3-0.6B-Base",
+      "base_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "cloud_redraw": false,
+      "code": "4365a26dfb689f89585adf052c07a95b5dd613a7",
+      "dtype": "float32",
+      "external_start": false,
+      "group": "teacher",
+      "seed": 0,
+      "step": 1440,
+      "teacher_T": 8.987205336086,
+      "teacher_weight": 1.0,
+      "temperature": 0.871371976281,
+      "tests": {
+        "decision-v7": {
+          "calibrated": {
+            "accuracy": 0.75,
+            "brier": 0.350658526744,
+            "confident_error": 0.024305555556,
+            "ece": 0.055018544574,
+            "mean_confidence": 0.759106070989,
+            "nll": 0.712987973573
+          },
+          "raw": {
+            "accuracy": 0.75,
+            "brier": 0.354319006728,
+            "confident_error": 0.019444444444,
+            "ece": 0.072731366636,
+            "mean_confidence": 0.726473745637,
+            "nll": 0.713722908437
+          }
+        },
+        "transfer-v4": {
+          "calibrated": {
+            "accuracy": 0.671465968586,
+            "brier": 0.433542302542,
+            "confident_error": 0.0,
+            "ece": 0.067909727663,
+            "mean_confidence": 0.611320144083,
+            "nll": 0.760951345513
+          },
+          "raw": {
+            "accuracy": 0.671465968586,
+            "brier": 0.440656970223,
+            "confident_error": 0.0,
+            "ece": 0.096894947379,
+            "mean_confidence": 0.586331692116,
+            "nll": 0.777016823163
+          }
+        },
+        "transfer-v9": {
+          "calibrated": {
+            "accuracy": 0.576740506329,
+            "brier": 0.525619830293,
+            "confident_error": 0.008702531646,
+            "ece": 0.036041486479,
+            "mean_confidence": 0.567806593151,
+            "nll": 1.008158252266
+          },
+          "raw": {
+            "accuracy": 0.576740506329,
+            "brier": 0.527472352084,
+            "confident_error": 0.006329113924,
+            "ece": 0.057194457852,
+            "mean_confidence": 0.544067801413,
+            "nll": 1.01205754236
+          }
+        }
+      },
+      "trainable": 10617344
+    },
+    "20261025-014322-tino-distil-s1": {
+      "base": "Qwen/Qwen3-0.6B-Base",
+      "base_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "cloud_redraw": false,
+      "code": "5e4cb08ec24940d6280ada6830939c8ae4d31773",
+      "dtype": "float32",
+      "external_start": false,
+      "group": "mixed",
+      "seed": 1,
+      "step": 2872,
+      "teacher_T": 8.987205336086,
+      "teacher_weight": 0.5,
+      "temperature": 0.843090964254,
+      "tests": {
+        "decision-v7": {
+          "calibrated": {
+            "accuracy": 0.820138888889,
+            "brier": 0.262947655669,
+            "confident_error": 0.029166666667,
+            "ece": 0.048139527151,
+            "mean_confidence": 0.818843300221,
+            "nll": 0.551913521259
+          },
+          "raw": {
+            "accuracy": 0.820138888889,
+            "brier": 0.268039326204,
+            "confident_error": 0.021527777778,
+            "ece": 0.059159850877,
+            "mean_confidence": 0.783662798532,
+            "nll": 0.551409371028
+          }
+        },
+        "transfer-v4": {
+          "calibrated": {
+            "accuracy": 0.625654450262,
+            "brier": 0.473720055082,
+            "confident_error": 0.015706806283,
+            "ece": 0.052732000203,
+            "mean_confidence": 0.642624486301,
+            "nll": 0.823883215327
+          },
+          "raw": {
+            "accuracy": 0.625654450262,
+            "brier": 0.473881267438,
+            "confident_error": 0.015706806283,
+            "ece": 0.040188729507,
+            "mean_confidence": 0.61274463106,
+            "nll": 0.823285208783
+          }
+        },
+        "transfer-v9": {
+          "calibrated": {
+            "accuracy": 0.548259493671,
+            "brier": 0.545247329222,
+            "confident_error": 0.01582278481,
+            "ece": 0.054192282819,
+            "mean_confidence": 0.595326056238,
+            "nll": 1.04714636233
+          },
+          "raw": {
+            "accuracy": 0.548259493671,
+            "brier": 0.542187171719,
+            "confident_error": 0.01582278481,
+            "ece": 0.043513711249,
+            "mean_confidence": 0.566159384416,
+            "nll": 1.036348305206
+          }
+        }
+      },
+      "trainable": 10617344
+    },
+    "20261025-083634-tino-distil-a1-s1": {
+      "base": "Qwen/Qwen3-0.6B-Base",
+      "base_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "cloud_redraw": false,
+      "code": "087a4a314bdb09fc5d0210bc02a515403c68e6af",
+      "dtype": "float32",
+      "external_start": false,
+      "group": "teacher",
+      "seed": 1,
+      "step": 2154,
+      "teacher_T": 8.987205336086,
+      "teacher_weight": 1.0,
+      "temperature": 0.920169617621,
+      "tests": {
+        "decision-v7": {
+          "calibrated": {
+            "accuracy": 0.765972222222,
+            "brier": 0.333590239093,
+            "confident_error": 0.029861111111,
+            "ece": 0.060201301685,
+            "mean_confidence": 0.779608255143,
+            "nll": 0.680488642565
+          },
+          "raw": {
+            "accuracy": 0.765972222222,
+            "brier": 0.335506168679,
+            "confident_error": 0.027777777778,
+            "ece": 0.061835630549,
+            "mean_confidence": 0.760139917245,
+            "nll": 0.678251351511
+          }
+        },
+        "transfer-v4": {
+          "calibrated": {
+            "accuracy": 0.625654450262,
+            "brier": 0.485428987464,
+            "confident_error": 0.020942408377,
+            "ece": 0.052220881836,
+            "mean_confidence": 0.638857624931,
+            "nll": 0.846558095542
+          },
+          "raw": {
+            "accuracy": 0.625654450262,
+            "brier": 0.485200529209,
+            "confident_error": 0.01832460733,
+            "ece": 0.039559739608,
+            "mean_confidence": 0.623059241118,
+            "nll": 0.845888523893
+          }
+        },
+        "transfer-v9": {
+          "calibrated": {
+            "accuracy": 0.542721518987,
+            "brier": 0.562567945525,
+            "confident_error": 0.022943037975,
+            "ece": 0.05509539045,
+            "mean_confidence": 0.588263183709,
+            "nll": 1.07002831021
+          },
+          "raw": {
+            "accuracy": 0.542721518987,
+            "brier": 0.560454804708,
+            "confident_error": 0.019778481013,
+            "ece": 0.043711001082,
+            "mean_confidence": 0.573325378912,
+            "nll": 1.064564321506
+          }
+        }
+      },
+      "trainable": 10617344
+    },
+    "20261029-232613-tino-distil-s2": {
+      "base": "Qwen/Qwen3-0.6B-Base",
+      "base_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "cloud_redraw": false,
+      "code": "13b39fa850c2e2df8dabb1a6aa49a972488cfeca",
+      "dtype": "float32",
+      "external_start": false,
+      "group": "mixed",
+      "seed": 2,
+      "step": 2880,
+      "teacher_T": 8.987205336086,
+      "teacher_weight": 0.5,
+      "temperature": 0.817563165582,
+      "tests": {
+        "decision-v7": {
+          "calibrated": {
+            "accuracy": 0.800694444444,
+            "brier": 0.276610397688,
+            "confident_error": 0.027083333333,
+            "ece": 0.039957236023,
+            "mean_confidence": 0.824614494403,
+            "nll": 0.579102734357
+          },
+          "raw": {
+            "accuracy": 0.800694444444,
+            "brier": 0.278852254884,
+            "confident_error": 0.017361111111,
+            "ece": 0.04041205275,
+            "mean_confidence": 0.783251450375,
+            "nll": 0.571994246506
+          }
+        },
+        "transfer-v4": {
+          "calibrated": {
+            "accuracy": 0.609947643979,
+            "brier": 0.48418125054,
+            "confident_error": 0.013089005236,
+            "ece": 0.058620053819,
+            "mean_confidence": 0.657953790833,
+            "nll": 0.829699025461
+          },
+          "raw": {
+            "accuracy": 0.609947643979,
+            "brier": 0.480004391325,
+            "confident_error": 0.003926701571,
+            "ece": 0.046335071997,
+            "mean_confidence": 0.620476216556,
+            "nll": 0.825687122039
+          }
+        },
+        "transfer-v9": {
+          "calibrated": {
+            "accuracy": 0.543512658228,
+            "brier": 0.556480469023,
+            "confident_error": 0.021360759494,
+            "ece": 0.074137401218,
+            "mean_confidence": 0.611603807891,
+            "nll": 1.05444864403
+          },
+          "raw": {
+            "accuracy": 0.543512658228,
+            "brier": 0.549016974666,
+            "confident_error": 0.011867088608,
+            "ece": 0.044109965008,
+            "mean_confidence": 0.575469355715,
+            "nll": 1.038253701421
+          }
+        }
+      },
+      "trainable": 10617344
+    },
+    "20261030-031703-tino-adapter-s2": {
+      "base": "Qwen/Qwen3-0.6B-Base",
+      "base_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "cloud_redraw": false,
+      "code": "bd579551437608ca7e1e406af1e378fc9289635e",
+      "dtype": "float32",
+      "external_start": false,
+      "group": "label",
+      "seed": 2,
+      "step": 2880,
+      "teacher_T": null,
+      "teacher_weight": 0,
+      "temperature": 1.882326672439,
+      "tests": {
+        "decision-v7": {
+          "calibrated": {
+            "accuracy": 0.803472222222,
+            "brier": 0.261752432315,
+            "confident_error": 0.017361111111,
+            "ece": 0.030306778043,
+            "mean_confidence": 0.825150457685,
+            "nll": 0.487955744567
+          },
+          "raw": {
+            "accuracy": 0.803472222222,
+            "brier": 0.286685651868,
+            "confident_error": 0.053472222222,
+            "ece": 0.096219829857,
+            "mean_confidence": 0.899692052079,
+            "nll": 0.610736983661
+          }
+        },
+        "transfer-v4": {
+          "calibrated": {
+            "accuracy": 0.646596858639,
+            "brier": 0.457716038341,
+            "confident_error": 0.003926701571,
+            "ece": 0.041762076347,
+            "mean_confidence": 0.655823292637,
+            "nll": 0.827264664938
+          },
+          "raw": {
+            "accuracy": 0.646596858639,
+            "brier": 0.484944143055,
+            "confident_error": 0.047120418848,
+            "ece": 0.121911902084,
+            "mean_confidence": 0.761052342686,
+            "nll": 0.988263334737
+          }
+        },
+        "transfer-v9": {
+          "calibrated": {
+            "accuracy": 0.553797468354,
+            "brier": 0.552174988508,
+            "confident_error": 0.011867088608,
+            "ece": 0.074225222673,
+            "mean_confidence": 0.62785576328,
+            "nll": 1.099756037984
+          },
+          "raw": {
+            "accuracy": 0.553797468354,
+            "brier": 0.609715692512,
+            "confident_error": 0.061708860759,
+            "ece": 0.190412456304,
+            "mean_confidence": 0.743746630771,
+            "nll": 1.407224677044
+          }
+        }
+      },
+      "trainable": 10617344
+    },
+    "20261030-094408-tino-distil-a1-s2": {
+      "base": "Qwen/Qwen3-0.6B-Base",
+      "base_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "cloud_redraw": false,
+      "code": "b60acb5234f484627e396beab4d7dd897053b99c",
+      "dtype": "float32",
+      "external_start": false,
+      "group": "teacher",
+      "seed": 2,
+      "step": 2880,
+      "teacher_T": 8.987205336086,
+      "teacher_weight": 1.0,
+      "temperature": 0.886033129896,
+      "tests": {
+        "decision-v7": {
+          "calibrated": {
+            "accuracy": 0.763194444444,
+            "brier": 0.341604594301,
+            "confident_error": 0.03125,
+            "ece": 0.058611396533,
+            "mean_confidence": 0.768958833047,
+            "nll": 0.716538102088
+          },
+          "raw": {
+            "accuracy": 0.763194444444,
+            "brier": 0.345545730067,
+            "confident_error": 0.025694444444,
+            "ece": 0.069295604518,
+            "mean_confidence": 0.739931765415,
+            "nll": 0.713910427764
+          }
+        },
+        "transfer-v4": {
+          "calibrated": {
+            "accuracy": 0.621727748691,
+            "brier": 0.469520619489,
+            "confident_error": 0.0,
+            "ece": 0.052539519903,
+            "mean_confidence": 0.626463274838,
+            "nll": 0.810211128687
+          },
+          "raw": {
+            "accuracy": 0.621727748691,
+            "brier": 0.470808805453,
+            "confident_error": 0.0,
+            "ece": 0.068836284698,
+            "mean_confidence": 0.603534809881,
+            "nll": 0.817031951745
+          }
+        },
+        "transfer-v9": {
+          "calibrated": {
+            "accuracy": 0.537974683544,
+            "brier": 0.554051769516,
+            "confident_error": 0.009493670886,
+            "ece": 0.063754658553,
+            "mean_confidence": 0.584970681756,
+            "nll": 1.050291727181
+          },
+          "raw": {
+            "accuracy": 0.537974683544,
+            "brier": 0.551526407451,
+            "confident_error": 0.006329113924,
+            "ece": 0.070198637314,
+            "mean_confidence": 0.562621365024,
+            "nll": 1.046744838088
+          }
+        }
+      },
+      "trainable": 10617344
+    },
+    "20261030-131321-tino-distil-raw": {
+      "base": "Qwen/Qwen3-0.6B-Base",
+      "base_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "cloud_redraw": false,
+      "code": "1bf30564107bcabf1e4532f36d545ad222130fb8",
+      "dtype": "float32",
+      "external_start": false,
+      "group": "unsoftened",
+      "seed": 0,
+      "step": 2880,
+      "teacher_T": 1.0,
+      "teacher_weight": 0.5,
+      "temperature": 1.47302286296,
+      "tests": {
+        "decision-v7": {
+          "calibrated": {
+            "accuracy": 0.790972222222,
+            "brier": 0.281988986842,
+            "confident_error": 0.020138888889,
+            "ece": 0.034497927372,
+            "mean_confidence": 0.815115495353,
+            "nll": 0.542792283409
+          },
+          "raw": {
+            "accuracy": 0.790972222222,
+            "brier": 0.292636860852,
+            "confident_error": 0.045138888889,
+            "ece": 0.074133576635,
+            "mean_confidence": 0.863058887331,
+            "nll": 0.617763848854
+          }
+        },
+        "transfer-v4": {
+          "calibrated": {
+            "accuracy": 0.645287958115,
+            "brier": 0.45187926033,
+            "confident_error": 0.006544502618,
+            "ece": 0.051448607159,
+            "mean_confidence": 0.661591025875,
+            "nll": 0.77934008174
+          },
+          "raw": {
+            "accuracy": 0.645287958115,
+            "brier": 0.469926395607,
+            "confident_error": 0.015706806283,
+            "ece": 0.088934444308,
+            "mean_confidence": 0.729178171001,
+            "nll": 0.823422111214
+          }
+        },
+        "transfer-v9": {
+          "calibrated": {
+            "accuracy": 0.561708860759,
+            "brier": 0.537283881397,
+            "confident_error": 0.014240506329,
+            "ece": 0.064861017439,
+            "mean_confidence": 0.612421188318,
+            "nll": 1.027433194838
+          },
+          "raw": {
+            "accuracy": 0.561708860759,
+            "brier": 0.564216107217,
+            "confident_error": 0.021360759494,
+            "ece": 0.121550697197,
+            "mean_confidence": 0.681922930409,
+            "nll": 1.115322927865
+          }
+        }
+      },
+      "trainable": 10617344
+    },
+    "20261030-164341-tino-distil-raw-s1": {
+      "base": "Qwen/Qwen3-0.6B-Base",
+      "base_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "cloud_redraw": false,
+      "code": "0c6075b76e6792ac1175c6d50e53c3ae6adf504f",
+      "dtype": "float32",
+      "external_start": false,
+      "group": "unsoftened",
+      "seed": 1,
+      "step": 2878,
+      "teacher_T": 1.0,
+      "teacher_weight": 0.5,
+      "temperature": 1.369943352872,
+      "tests": {
+        "decision-v7": {
+          "calibrated": {
+            "accuracy": 0.802083333333,
+            "brier": 0.270567692708,
+            "confident_error": 0.011805555556,
+            "ece": 0.024332940137,
+            "mean_confidence": 0.803579524024,
+            "nll": 0.504161518823
+          },
+          "raw": {
+            "accuracy": 0.802083333333,
+            "brier": 0.276225835814,
+            "confident_error": 0.026388888889,
+            "ece": 0.054732596134,
+            "mean_confidence": 0.848263235716,
+            "nll": 0.532469409367
+          }
+        },
+        "transfer-v4": {
+          "calibrated": {
+            "accuracy": 0.609947643979,
+            "brier": 0.477705990959,
+            "confident_error": 0.013089005236,
+            "ece": 0.048275700374,
+            "mean_confidence": 0.647132562309,
+            "nll": 0.815168451726
+          },
+          "raw": {
+            "accuracy": 0.609947643979,
+            "brier": 0.49088257038,
+            "confident_error": 0.024869109948,
+            "ece": 0.097211587856,
+            "mean_confidence": 0.703592391906,
+            "nll": 0.845700371642
+          }
+        },
+        "transfer-v9": {
+          "calibrated": {
+            "accuracy": 0.536392405063,
+            "brier": 0.552071140927,
+            "confident_error": 0.018196202532,
+            "ece": 0.06569461764,
+            "mean_confidence": 0.599864376843,
+            "nll": 1.042997478803
+          },
+          "raw": {
+            "accuracy": 0.536392405063,
+            "brier": 0.571458279342,
+            "confident_error": 0.026898734177,
+            "ece": 0.119778121605,
+            "mean_confidence": 0.656170526668,
+            "nll": 1.099394254795
+          }
+        }
+      },
+      "trainable": 10617344
+    },
+    "20261030-200522-tino-distil-a025": {
+      "base": "Qwen/Qwen3-0.6B-Base",
+      "base_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "cloud_redraw": false,
+      "code": "d7c03ca99f77001f7d6474db686c9b58e021312a",
+      "dtype": "float32",
+      "external_start": false,
+      "group": "quarter",
+      "seed": 0,
+      "step": 2880,
+      "teacher_T": 8.987205336086,
+      "teacher_weight": 0.25,
+      "temperature": 0.941963891438,
+      "tests": {
+        "decision-v7": {
+          "calibrated": {
+            "accuracy": 0.831944444444,
+            "brier": 0.254552977819,
+            "confident_error": 0.026388888889,
+            "ece": 0.031127893201,
+            "mean_confidence": 0.838389641958,
+            "nll": 0.549915682064
+          },
+          "raw": {
+            "accuracy": 0.831944444444,
+            "brier": 0.254690930705,
+            "confident_error": 0.024305555556,
+            "ece": 0.037988123853,
+            "mean_confidence": 0.826821887031,
+            "nll": 0.545383730764
+          }
+        },
+        "transfer-v4": {
+          "calibrated": {
+            "accuracy": 0.650523560209,
+            "brier": 0.454976653721,
+            "confident_error": 0.003926701571,
+            "ece": 0.052736106115,
+            "mean_confidence": 0.664368808407,
+            "nll": 0.792219298675
+          },
+          "raw": {
+            "accuracy": 0.650523560209,
+            "brier": 0.454099431765,
+            "confident_error": 0.002617801047,
+            "ece": 0.049418311856,
+            "mean_confidence": 0.65311836504,
+            "nll": 0.790768499533
+          }
+        },
+        "transfer-v9": {
+          "calibrated": {
+            "accuracy": 0.554588607595,
+            "brier": 0.543547759045,
+            "confident_error": 0.011075949367,
+            "ece": 0.074539621546,
+            "mean_confidence": 0.623714623729,
+            "nll": 1.03853706531
+          },
+          "raw": {
+            "accuracy": 0.554588607595,
+            "brier": 0.540660271085,
+            "confident_error": 0.009493670886,
+            "ece": 0.066228589116,
+            "mean_confidence": 0.612309929206,
+            "nll": 1.031645036815
+          }
+        }
+      },
+      "trainable": 10617344
+    },
+    "20261030-233025-tino-distil-a075": {
+      "base": "Qwen/Qwen3-0.6B-Base",
+      "base_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "cloud_redraw": false,
+      "code": "674ebd74dec64fd74b06cdcf8e0bd184544c3665",
+      "dtype": "float32",
+      "external_start": false,
+      "group": "three-quarter",
+      "seed": 0,
+      "step": 2880,
+      "teacher_T": 8.987205336086,
+      "teacher_weight": 0.75,
+      "temperature": 0.828049525142,
+      "tests": {
+        "decision-v7": {
+          "calibrated": {
+            "accuracy": 0.783333333333,
+            "brier": 0.314216670625,
+            "confident_error": 0.026388888889,
+            "ece": 0.041548356759,
+            "mean_confidence": 0.797388809693,
+            "nll": 0.654948049314
+          },
+          "raw": {
+            "accuracy": 0.783333333333,
+            "brier": 0.317727392357,
+            "confident_error": 0.020138888889,
+            "ece": 0.054360074181,
+            "mean_confidence": 0.75591561793,
+            "nll": 0.648405725562
+          }
+        },
+        "transfer-v4": {
+          "calibrated": {
+            "accuracy": 0.61780104712,
+            "brier": 0.479821511142,
+            "confident_error": 0.007853403141,
+            "ece": 0.049095361055,
+            "mean_confidence": 0.646300991788,
+            "nll": 0.817462956888
+          },
+          "raw": {
+            "accuracy": 0.61780104712,
+            "brier": 0.478490416918,
+            "confident_error": 0.001308900524,
+            "ece": 0.05640541345,
+            "mean_confidence": 0.609632498757,
+            "nll": 0.821988167173
+          }
+        },
+        "transfer-v9": {
+          "calibrated": {
+            "accuracy": 0.541930379747,
+            "brier": 0.552300755429,
+            "confident_error": 0.01503164557,
+            "ece": 0.064159938499,
+            "mean_confidence": 0.595442342964,
+            "nll": 1.039468812051
+          },
+          "raw": {
+            "accuracy": 0.541930379747,
+            "brier": 0.547717947843,
+            "confident_error": 0.007911392405,
+            "ece": 0.033166949171,
+            "mean_confidence": 0.560979825168,
+            "nll": 1.033457683483
+          }
+        }
+      },
+      "trainable": 10617344
+    },
+    "20261031-025049-tino-distil-a025-s1": {
+      "base": "Qwen/Qwen3-0.6B-Base",
+      "base_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "cloud_redraw": false,
+      "code": "a13c22bc23b7470ceffa70f889d952692da0c7ff",
+      "dtype": "float32",
+      "external_start": false,
+      "group": "quarter",
+      "seed": 1,
+      "step": 2872,
+      "teacher_T": 8.987205336086,
+      "teacher_weight": 0.25,
+      "temperature": 0.953810195523,
+      "tests": {
+        "decision-v7": {
+          "calibrated": {
+            "accuracy": 0.820833333333,
+            "brier": 0.261761451724,
+            "confident_error": 0.022916666667,
+            "ece": 0.032372216431,
+            "mean_confidence": 0.825262793691,
+            "nll": 0.547166535693
+          },
+          "raw": {
+            "accuracy": 0.820833333333,
+            "brier": 0.261891481886,
+            "confident_error": 0.020833333333,
+            "ece": 0.024934108705,
+            "mean_confidence": 0.816058084346,
+            "nll": 0.544881574169
+          }
+        },
+        "transfer-v4": {
+          "calibrated": {
+            "accuracy": 0.625654450262,
+            "brier": 0.458996706734,
+            "confident_error": 0.006544502618,
+            "ece": 0.056577534525,
+            "mean_confidence": 0.6491011791,
+            "nll": 0.803124570249
+          },
+          "raw": {
+            "accuracy": 0.625654450262,
+            "brier": 0.458774832345,
+            "confident_error": 0.002617801047,
+            "ece": 0.061368801006,
+            "mean_confidence": 0.640498727359,
+            "nll": 0.802879604173
+          }
+        },
+        "transfer-v9": {
+          "calibrated": {
+            "accuracy": 0.551424050633,
+            "brier": 0.539332087133,
+            "confident_error": 0.010284810127,
+            "ece": 0.070816164074,
+            "mean_confidence": 0.608244463582,
+            "nll": 1.035371027287
+          },
+          "raw": {
+            "accuracy": 0.551424050633,
+            "brier": 0.53772752685,
+            "confident_error": 0.007120253165,
+            "ece": 0.066412117788,
+            "mean_confidence": 0.599598214981,
+            "nll": 1.031258561075
+          }
+        }
+      },
+      "trainable": 10617344
+    },
+    "20261031-061030-tino-distil-a075-s1": {
+      "base": "Qwen/Qwen3-0.6B-Base",
+      "base_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "cloud_redraw": false,
+      "code": "ddac62678a0010050ea4470800910ca629c400e6",
+      "dtype": "float32",
+      "external_start": false,
+      "group": "three-quarter",
+      "seed": 1,
+      "step": 2513,
+      "teacher_T": 8.987205336086,
+      "teacher_weight": 0.75,
+      "temperature": 0.778334539069,
+      "tests": {
+        "decision-v7": {
+          "calibrated": {
+            "accuracy": 0.788888888889,
+            "brier": 0.293803928004,
+            "confident_error": 0.027083333333,
+            "ece": 0.03994609636,
+            "mean_confidence": 0.807459489717,
+            "nll": 0.615442843915
+          },
+          "raw": {
+            "accuracy": 0.788888888889,
+            "brier": 0.299917649978,
+            "confident_error": 0.019444444444,
+            "ece": 0.051949276689,
+            "mean_confidence": 0.752354936257,
+            "nll": 0.613943397649
+          }
+        },
+        "transfer-v4": {
+          "calibrated": {
+            "accuracy": 0.620418848168,
+            "brier": 0.480920504918,
+            "confident_error": 0.019633507853,
+            "ece": 0.057109901817,
+            "mean_confidence": 0.653368994353,
+            "nll": 0.829514018208
+          },
+          "raw": {
+            "accuracy": 0.620418848168,
+            "brier": 0.479837505317,
+            "confident_error": 0.009162303665,
+            "ece": 0.040353211585,
+            "mean_confidence": 0.607770751144,
+            "nll": 0.829169642326
+          }
+        },
+        "transfer-v9": {
+          "calibrated": {
+            "accuracy": 0.543512658228,
+            "brier": 0.556311446104,
+            "confident_error": 0.019778481013,
+            "ece": 0.073658554536,
+            "mean_confidence": 0.606791611025,
+            "nll": 1.053736028962
+          },
+          "raw": {
+            "accuracy": 0.543512658228,
+            "brier": 0.549754183862,
+            "confident_error": 0.011075949367,
+            "ece": 0.036148647372,
+            "mean_confidence": 0.562053587708,
+            "nll": 1.039109428101
+          }
+        }
+      },
+      "trainable": 10617344
+    },
+    "20261102-210717-tino-adapter-bf16": {
+      "base": "Qwen/Qwen3-0.6B-Base",
+      "base_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "cloud_redraw": false,
+      "code": "414bff2b5da0785153406bc0bbe87388ed06bf3e",
+      "dtype": "bfloat16",
+      "external_start": false,
+      "group": "precision",
+      "seed": 0,
+      "step": 2881,
+      "teacher_T": null,
+      "teacher_weight": 0,
+      "temperature": 1.932618344998,
+      "tests": {
+        "decision-v7": {
+          "calibrated": {
+            "accuracy": 0.815972222222,
+            "brier": 0.258088529995,
+            "confident_error": 0.015972222222,
+            "ece": 0.037386047288,
+            "mean_confidence": 0.8223593456,
+            "nll": 0.503114337414
+          },
+          "raw": {
+            "accuracy": 0.815972222222,
+            "brier": 0.277904464505,
+            "confident_error": 0.053472222222,
+            "ece": 0.087330616237,
+            "mean_confidence": 0.89827382104,
+            "nll": 0.645228747221
+          }
+        },
+        "transfer-v4": {
+          "calibrated": {
+            "accuracy": 0.660994764398,
+            "brier": 0.454282062737,
+            "confident_error": 0.005235602094,
+            "ece": 0.044343630016,
+            "mean_confidence": 0.650211749676,
+            "nll": 0.803979307799
+          },
+          "raw": {
+            "accuracy": 0.660994764398,
+            "brier": 0.479909128959,
+            "confident_error": 0.053664921466,
+            "ece": 0.113755160167,
+            "mean_confidence": 0.756964205491,
+            "nll": 0.93995422993
+          }
+        },
+        "transfer-v9": {
+          "calibrated": {
+            "accuracy": 0.574367088608,
+            "brier": 0.539051770079,
+            "confident_error": 0.007120253165,
+            "ece": 0.061549849934,
+            "mean_confidence": 0.614884576789,
+            "nll": 1.057255234202
+          },
+          "raw": {
+            "accuracy": 0.574367088608,
+            "brier": 0.585743029206,
+            "confident_error": 0.071993670886,
+            "ece": 0.155055425382,
+            "mean_confidence": 0.72942251399,
+            "nll": 1.305480364505
+          }
+        }
+      },
+      "trainable": 10617344
+    },
+    "20261102-235454-tino-adapter-1.7b": {
+      "base": "Qwen/Qwen3-1.7B-Base",
+      "base_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+      "cloud_redraw": false,
+      "code": "a2139687bf86f1746525fbe659686d59df1afb6d",
+      "dtype": "bfloat16",
+      "external_start": false,
+      "group": "larger-label",
+      "seed": 0,
+      "step": 2880,
+      "teacher_T": null,
+      "teacher_weight": 0,
+      "temperature": 1.574923875475,
+      "tests": {
+        "decision-v7": {
+          "calibrated": {
+            "accuracy": 0.845138888889,
+            "brier": 0.218079518153,
+            "confident_error": 0.018055555556,
+            "ece": 0.02316695383,
+            "mean_confidence": 0.8529331713,
+            "nll": 0.425832549642
+          },
+          "raw": {
+            "accuracy": 0.845138888889,
+            "brier": 0.228762497427,
+            "confident_error": 0.036111111111,
+            "ece": 0.059957094171,
+            "mean_confidence": 0.903828561038,
+            "nll": 0.491303427128
+          }
+        },
+        "transfer-v4": {
+          "calibrated": {
+            "accuracy": 0.65445026178,
+            "brier": 0.457701202489,
+            "confident_error": 0.035340314136,
+            "ece": 0.072705823366,
+            "mean_confidence": 0.708809051597,
+            "nll": 0.798430381704
+          },
+          "raw": {
+            "accuracy": 0.65445026178,
+            "brier": 0.482297518824,
+            "confident_error": 0.073298429319,
+            "ece": 0.134125108565,
+            "mean_confidence": 0.788575370345,
+            "nll": 0.915863339074
+          }
+        },
+        "transfer-v9": {
+          "calibrated": {
+            "accuracy": 0.579905063291,
+            "brier": 0.554939119381,
+            "confident_error": 0.039556962025,
+            "ece": 0.097291387596,
+            "mean_confidence": 0.673864288143,
+            "nll": 1.066030139462
+          },
+          "raw": {
+            "accuracy": 0.579905063291,
+            "brier": 0.595171136386,
+            "confident_error": 0.102848101266,
+            "ece": 0.177083634988,
+            "mean_confidence": 0.756988698279,
+            "nll": 1.266850687436
+          }
+        }
+      },
+      "trainable": 18481664
+    },
+    "20261103-060255-tino-adapter-1.7b-s1": {
+      "base": "Qwen/Qwen3-1.7B-Base",
+      "base_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+      "cloud_redraw": false,
+      "code": "001648cb8760cc153090cb3a67fd012f78e65f05",
+      "dtype": "bfloat16",
+      "external_start": false,
+      "group": "larger-label",
+      "seed": 1,
+      "step": 2878,
+      "teacher_T": null,
+      "teacher_weight": 0,
+      "temperature": 1.552222660526,
+      "tests": {
+        "decision-v7": {
+          "calibrated": {
+            "accuracy": 0.836111111111,
+            "brier": 0.229750091869,
+            "confident_error": 0.019444444444,
+            "ece": 0.024514175942,
+            "mean_confidence": 0.849574819463,
+            "nll": 0.434333792194
+          },
+          "raw": {
+            "accuracy": 0.836111111111,
+            "brier": 0.241054985135,
+            "confident_error": 0.035416666667,
+            "ece": 0.062137310699,
+            "mean_confidence": 0.89824842181,
+            "nll": 0.499509745319
+          }
+        },
+        "transfer-v4": {
+          "calibrated": {
+            "accuracy": 0.668848167539,
+            "brier": 0.408712203438,
+            "confident_error": 0.003926701571,
+            "ece": 0.053608006263,
+            "mean_confidence": 0.717603114032,
+            "nll": 0.706991022888
+          },
+          "raw": {
+            "accuracy": 0.668848167539,
+            "brier": 0.435447131258,
+            "confident_error": 0.04057591623,
+            "ece": 0.125316653105,
+            "mean_confidence": 0.794164820645,
+            "nll": 0.777387905249
+          }
+        },
+        "transfer-v9": {
+          "calibrated": {
+            "accuracy": 0.591772151899,
+            "brier": 0.503575701258,
+            "confident_error": 0.01503164557,
+            "ece": 0.081675185883,
+            "mean_confidence": 0.673447337781,
+            "nll": 0.966588045717
+          },
+          "raw": {
+            "accuracy": 0.591772151899,
+            "brier": 0.539767037606,
+            "confident_error": 0.058544303797,
+            "ece": 0.162067266424,
+            "mean_confidence": 0.753839418323,
+            "nll": 1.103821428157
+          }
+        }
+      },
+      "trainable": 18481664
+    },
+    "20261103-121132-tino-adapter-1.7b-s2": {
+      "base": "Qwen/Qwen3-1.7B-Base",
+      "base_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+      "cloud_redraw": false,
+      "code": "b988097070f2a4ae3264675864fdd9e62cef32a7",
+      "dtype": "bfloat16",
+      "external_start": false,
+      "group": "larger-label",
+      "seed": 2,
+      "step": 2880,
+      "teacher_T": null,
+      "teacher_weight": 0,
+      "temperature": 1.637777526306,
+      "tests": {
+        "decision-v7": {
+          "calibrated": {
+            "accuracy": 0.842361111111,
+            "brier": 0.21687602318,
+            "confident_error": 0.015277777778,
+            "ece": 0.020165407736,
+            "mean_confidence": 0.850685029981,
+            "nll": 0.418822847026
+          },
+          "raw": {
+            "accuracy": 0.842361111111,
+            "brier": 0.227901680237,
+            "confident_error": 0.035416666667,
+            "ece": 0.060384418868,
+            "mean_confidence": 0.902745529979,
+            "nll": 0.488587496842
+          }
+        },
+        "transfer-v4": {
+          "calibrated": {
+            "accuracy": 0.688481675393,
+            "brier": 0.403858562919,
+            "confident_error": 0.011780104712,
+            "ece": 0.061879083909,
+            "mean_confidence": 0.738180090145,
+            "nll": 0.721746562674
+          },
+          "raw": {
+            "accuracy": 0.688481675393,
+            "brier": 0.435455090205,
+            "confident_error": 0.047120418848,
+            "ece": 0.13529829093,
+            "mean_confidence": 0.819184066313,
+            "nll": 0.848443473046
+          }
+        },
+        "transfer-v9": {
+          "calibrated": {
+            "accuracy": 0.60917721519,
+            "brier": 0.497861475198,
+            "confident_error": 0.019778481013,
+            "ece": 0.080158115271,
+            "mean_confidence": 0.685218262213,
+            "nll": 0.970934730108
+          },
+          "raw": {
+            "accuracy": 0.60917721519,
+            "brier": 0.539081414618,
+            "confident_error": 0.061708860759,
+            "ece": 0.163724233907,
+            "mean_confidence": 0.772901449097,
+            "nll": 1.159956758027
+          }
+        }
+      },
+      "trainable": 18481664
+    },
+    "20261103-182204-tino-distil-1.7b": {
+      "base": "Qwen/Qwen3-1.7B-Base",
+      "base_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+      "cloud_redraw": false,
+      "code": "b3dd75a117d5f86f51279f37d7596a08fa5ed25a",
+      "dtype": "bfloat16",
+      "external_start": false,
+      "group": "larger-mixed",
+      "seed": 0,
+      "step": 2881,
+      "teacher_T": 8.987205336086,
+      "teacher_weight": 0.5,
+      "temperature": 0.799224118592,
+      "tests": {
+        "decision-v7": {
+          "calibrated": {
+            "accuracy": 0.830555555556,
+            "brier": 0.241857168871,
+            "confident_error": 0.027777777778,
+            "ece": 0.031677971351,
+            "mean_confidence": 0.839825519595,
+            "nll": 0.516382012259
+          },
+          "raw": {
+            "accuracy": 0.830555555556,
+            "brier": 0.246903465263,
+            "confident_error": 0.013888888889,
+            "ece": 0.041263306801,
+            "mean_confidence": 0.795215083926,
+            "nll": 0.514779824703
+          }
+        },
+        "transfer-v4": {
+          "calibrated": {
+            "accuracy": 0.670157068063,
+            "brier": 0.426359714646,
+            "confident_error": 0.007853403141,
+            "ece": 0.074435102524,
+            "mean_confidence": 0.727083603261,
+            "nll": 0.732987555546
+          },
+          "raw": {
+            "accuracy": 0.670157068063,
+            "brier": 0.420371214422,
+            "confident_error": 0.001308900524,
+            "ece": 0.046165266126,
+            "mean_confidence": 0.680318588992,
+            "nll": 0.728153482605
+          }
+        },
+        "transfer-v9": {
+          "calibrated": {
+            "accuracy": 0.59414556962,
+            "brier": 0.507021286645,
+            "confident_error": 0.009493670886,
+            "ece": 0.074252909553,
+            "mean_confidence": 0.667629891632,
+            "nll": 0.956489599533
+          },
+          "raw": {
+            "accuracy": 0.59414556962,
+            "brier": 0.498428968559,
+            "confident_error": 0.005537974684,
+            "ece": 0.045234975827,
+            "mean_confidence": 0.621641823856,
+            "nll": 0.941639198972
+          }
+        }
+      },
+      "trainable": 18481664
+    },
+    "20261104-003432-tino-distil-1.7b-s1": {
+      "base": "Qwen/Qwen3-1.7B-Base",
+      "base_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+      "cloud_redraw": false,
+      "code": "cf50eb4625c31cb48ff311da1584bb31e43bcd17",
+      "dtype": "bfloat16",
+      "external_start": false,
+      "group": "larger-mixed",
+      "seed": 1,
+      "step": 2154,
+      "teacher_T": 8.987205336086,
+      "teacher_weight": 0.5,
+      "temperature": 0.791093825763,
+      "tests": {
+        "decision-v7": {
+          "calibrated": {
+            "accuracy": 0.836111111111,
+            "brier": 0.233055514698,
+            "confident_error": 0.021527777778,
+            "ece": 0.025315920415,
+            "mean_confidence": 0.849527189984,
+            "nll": 0.485372719095
+          },
+          "raw": {
+            "accuracy": 0.836111111111,
+            "brier": 0.23606743903,
+            "confident_error": 0.0125,
+            "ece": 0.039234648399,
+            "mean_confidence": 0.805903938705,
+            "nll": 0.483488969856
+          }
+        },
+        "transfer-v4": {
+          "calibrated": {
+            "accuracy": 0.670157068063,
+            "brier": 0.426551743701,
+            "confident_error": 0.023560209424,
+            "ece": 0.061098943642,
+            "mean_confidence": 0.719132889032,
+            "nll": 0.728608235728
+          },
+          "raw": {
+            "accuracy": 0.670157068063,
+            "brier": 0.423301986729,
+            "confident_error": 0.003926701571,
+            "ece": 0.056979514329,
+            "mean_confidence": 0.671823293378,
+            "nll": 0.727821914551
+          }
+        },
+        "transfer-v9": {
+          "calibrated": {
+            "accuracy": 0.59335443038,
+            "brier": 0.506922013417,
+            "confident_error": 0.020569620253,
+            "ece": 0.069652348614,
+            "mean_confidence": 0.656258898565,
+            "nll": 0.957792571826
+          },
+          "raw": {
+            "accuracy": 0.59335443038,
+            "brier": 0.501241939755,
+            "confident_error": 0.006329113924,
+            "ece": 0.039167950292,
+            "mean_confidence": 0.61088599026,
+            "nll": 0.945930508194
+          }
+        }
+      },
+      "trainable": 18481664
+    },
+    "20261223-145614-tino-adapter-cloud": {
+      "base": "Qwen/Qwen3-0.6B-Base",
+      "base_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "cloud_redraw": false,
+      "code": "1253c4d20a5a7c631ab0ef11dc617e275f9f8a01",
+      "dtype": "bfloat16",
+      "external_start": false,
+      "group": "cloud-label",
+      "seed": 0,
+      "step": 2881,
+      "teacher_T": null,
+      "teacher_weight": 0,
+      "temperature": 2.051711692822,
+      "tests": {
+        "decision-v7": {
+          "calibrated": {
+            "accuracy": 0.809722222222,
+            "brier": 0.258355915903,
+            "confident_error": 0.015277777778,
+            "ece": 0.026872612327,
+            "mean_confidence": 0.826600345855,
+            "nll": 0.50099518731
+          },
+          "raw": {
+            "accuracy": 0.809722222222,
+            "brier": 0.283868367621,
+            "confident_error": 0.0625,
+            "ece": 0.099787201543,
+            "mean_confidence": 0.907063638034,
+            "nll": 0.679122276223
+          }
+        },
+        "transfer-v4": {
+          "calibrated": {
+            "accuracy": 0.623036649215,
+            "brier": 0.48239560374,
+            "confident_error": 0.002617801047,
+            "ece": 0.076581349389,
+            "mean_confidence": 0.670035075518,
+            "nll": 0.82834639012
+          },
+          "raw": {
+            "accuracy": 0.623036649215,
+            "brier": 0.543450119466,
+            "confident_error": 0.092931937173,
+            "ece": 0.182846689878,
+            "mean_confidence": 0.798163587654,
+            "nll": 1.046101168815
+          }
+        },
+        "transfer-v9": {
+          "calibrated": {
+            "accuracy": 0.541930379747,
+            "brier": 0.569364807623,
+            "confident_error": 0.010284810127,
+            "ece": 0.100977319245,
+            "mean_confidence": 0.63412777134,
+            "nll": 1.084693379024
+          },
+          "raw": {
+            "accuracy": 0.541930379747,
+            "brier": 0.651885823568,
+            "confident_error": 0.113132911392,
+            "ece": 0.227109866483,
+            "mean_confidence": 0.76852099633,
+            "nll": 1.432405783727
+          }
+        }
+      },
+      "trainable": 10617344
+    },
+    "20261223-204236-tino-distil-cloud": {
+      "base": "Qwen/Qwen3-0.6B-Base",
+      "base_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "cloud_redraw": false,
+      "code": "32c15e490ccb8d76a3a727fefdcc04ac020fdedc",
+      "dtype": "bfloat16",
+      "external_start": false,
+      "group": "cloud-mixed",
+      "seed": 0,
+      "step": 2881,
+      "teacher_T": 8.987205336086,
+      "teacher_weight": 0.5,
+      "temperature": 0.822207628131,
+      "tests": {
+        "decision-v7": {
+          "calibrated": {
+            "accuracy": 0.816666666667,
+            "brier": 0.266797163945,
+            "confident_error": 0.029166666667,
+            "ece": 0.034237173917,
+            "mean_confidence": 0.821985130441,
+            "nll": 0.558475110138
+          },
+          "raw": {
+            "accuracy": 0.816666666667,
+            "brier": 0.270710203575,
+            "confident_error": 0.018055555556,
+            "ece": 0.048490002709,
+            "mean_confidence": 0.782543696933,
+            "nll": 0.555485671783
+          }
+        },
+        "transfer-v4": {
+          "calibrated": {
+            "accuracy": 0.608638743455,
+            "brier": 0.471030326396,
+            "confident_error": 0.009162303665,
+            "ece": 0.072382332923,
+            "mean_confidence": 0.657866770823,
+            "nll": 0.805096173939
+          },
+          "raw": {
+            "accuracy": 0.608638743455,
+            "brier": 0.468875978802,
+            "confident_error": 0.0,
+            "ece": 0.053397062112,
+            "mean_confidence": 0.621495770556,
+            "nll": 0.806002351947
+          }
+        },
+        "transfer-v9": {
+          "calibrated": {
+            "accuracy": 0.535601265823,
+            "brier": 0.551065848415,
+            "confident_error": 0.016613924051,
+            "ece": 0.078509285584,
+            "mean_confidence": 0.612906779065,
+            "nll": 1.052403565064
+          },
+          "raw": {
+            "accuracy": 0.535601265823,
+            "brier": 0.544676256141,
+            "confident_error": 0.010284810127,
+            "ece": 0.057293542837,
+            "mean_confidence": 0.577518988087,
+            "nll": 1.037024507233
+          }
+        }
+      },
+      "trainable": 10617344
+    },
+    "20261224-015211-tino-adapter-cloud-ck-s1": {
+      "base": "Qwen/Qwen3-0.6B-Base",
+      "base_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "cloud_redraw": true,
+      "code": "084d4fd06d45ab35dcff3562329c94a99f78657f",
+      "dtype": "bfloat16",
+      "external_start": false,
+      "group": "cloud-label",
+      "seed": 1,
+      "step": 2872,
+      "teacher_T": null,
+      "teacher_weight": 0,
+      "temperature": 1.724019802295,
+      "tests": {
+        "decision-v7": {
+          "calibrated": {
+            "accuracy": 0.818055555556,
+            "brier": 0.248824123785,
+            "confident_error": 0.019444444444,
+            "ece": 0.022042807662,
+            "mean_confidence": 0.829674362872,
+            "nll": 0.465229234725
+          },
+          "raw": {
+            "accuracy": 0.818055555556,
+            "brier": 0.26408181903,
+            "confident_error": 0.04375,
+            "ece": 0.075578738095,
+            "mean_confidence": 0.89363429365,
+            "nll": 0.552179111978
+          }
+        },
+        "transfer-v4": {
+          "calibrated": {
+            "accuracy": 0.591623036649,
+            "brier": 0.487943026369,
+            "confident_error": 0.003926701571,
+            "ece": 0.053874071726,
+            "mean_confidence": 0.63287711724,
+            "nll": 0.853803282062
+          },
+          "raw": {
+            "accuracy": 0.591623036649,
+            "brier": 0.518117840625,
+            "confident_error": 0.044502617801,
+            "ece": 0.13748033653,
+            "mean_confidence": 0.725021753665,
+            "nll": 0.960025713032
+          }
+        },
+        "transfer-v9": {
+          "calibrated": {
+            "accuracy": 0.519778481013,
+            "brier": 0.577541861935,
+            "confident_error": 0.016613924051,
+            "ece": 0.092252381803,
+            "mean_confidence": 0.611122645685,
+            "nll": 1.116916870197
+          },
+          "raw": {
+            "accuracy": 0.519778481013,
+            "brier": 0.626725413224,
+            "confident_error": 0.072784810127,
+            "ece": 0.189571493125,
+            "mean_confidence": 0.709349974137,
+            "nll": 1.336127442116
+          }
+        }
+      },
+      "trainable": 10617344
+    },
+    "20261224-075023-tino-adapter-cloud-macstart-s1": {
+      "base": "Qwen/Qwen3-0.6B-Base",
+      "base_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "cloud_redraw": true,
+      "code": "65e222fb8fc5ee9b6b4d9e369b88077b7cd47335",
+      "dtype": "bfloat16",
+      "external_start": true,
+      "group": "cloud-label",
+      "seed": 1,
+      "step": 2878,
+      "teacher_T": null,
+      "teacher_weight": 0,
+      "temperature": 1.667282858243,
+      "tests": {
+        "decision-v7": {
+          "calibrated": {
+            "accuracy": 0.823611111111,
+            "brier": 0.245509584628,
+            "confident_error": 0.015972222222,
+            "ece": 0.028512272835,
+            "mean_confidence": 0.831149215886,
+            "nll": 0.464412973837
+          },
+          "raw": {
+            "accuracy": 0.823611111111,
+            "brier": 0.25873770766,
+            "confident_error": 0.045833333333,
+            "ece": 0.067374832651,
+            "mean_confidence": 0.890696128061,
+            "nll": 0.542188717458
+          }
+        },
+        "transfer-v4": {
+          "calibrated": {
+            "accuracy": 0.621727748691,
+            "brier": 0.478044379623,
+            "confident_error": 0.005235602094,
+            "ece": 0.052730191937,
+            "mean_confidence": 0.645996208272,
+            "nll": 0.831764942441
+          },
+          "raw": {
+            "accuracy": 0.621727748691,
+            "brier": 0.508707623399,
+            "confident_error": 0.037958115183,
+            "ece": 0.124066132149,
+            "mean_confidence": 0.732418743564,
+            "nll": 0.927550082991
+          }
+        },
+        "transfer-v9": {
+          "calibrated": {
+            "accuracy": 0.550632911392,
+            "brier": 0.553780882856,
+            "confident_error": 0.012658227848,
+            "ece": 0.070725520687,
+            "mean_confidence": 0.611571288306,
+            "nll": 1.05729606329
+          },
+          "raw": {
+            "accuracy": 0.550632911392,
+            "brier": 0.596454812223,
+            "confident_error": 0.04746835443,
+            "ece": 0.15286011577,
+            "mean_confidence": 0.703493027163,
+            "nll": 1.214563899196
+          }
+        }
+      },
+      "trainable": 10617344
+    },
+    "20261224-133904-tino-distil-cloud-macstart-s1": {
+      "base": "Qwen/Qwen3-0.6B-Base",
+      "base_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "cloud_redraw": true,
+      "code": "14decc2fe564af507364cf0129167086c27d43ca",
+      "dtype": "bfloat16",
+      "external_start": true,
+      "group": "cloud-mixed",
+      "seed": 1,
+      "step": 2154,
+      "teacher_T": 8.987205336086,
+      "teacher_weight": 0.5,
+      "temperature": 0.904715791418,
+      "tests": {
+        "decision-v7": {
+          "calibrated": {
+            "accuracy": 0.817361111111,
+            "brier": 0.261546980304,
+            "confident_error": 0.025,
+            "ece": 0.030873123224,
+            "mean_confidence": 0.819285454876,
+            "nll": 0.54708692936
+          },
+          "raw": {
+            "accuracy": 0.817361111111,
+            "brier": 0.263072206582,
+            "confident_error": 0.018055555556,
+            "ece": 0.042928570039,
+            "mean_confidence": 0.799025054412,
+            "nll": 0.545178481565
+          }
+        },
+        "transfer-v4": {
+          "calibrated": {
+            "accuracy": 0.624345549738,
+            "brier": 0.464429442214,
+            "confident_error": 0.010471204188,
+            "ece": 0.042300852175,
+            "mean_confidence": 0.651507677824,
+            "nll": 0.804888402536
+          },
+          "raw": {
+            "accuracy": 0.624345549738,
+            "brier": 0.463824705248,
+            "confident_error": 0.007853403141,
+            "ece": 0.041813880077,
+            "mean_confidence": 0.632874249159,
+            "nll": 0.804474010487
+          }
+        },
+        "transfer-v9": {
+          "calibrated": {
+            "accuracy": 0.553797468354,
+            "brier": 0.541836366739,
+            "confident_error": 0.016613924051,
+            "ece": 0.065501451005,
+            "mean_confidence": 0.60256367766,
+            "nll": 1.033372963255
+          },
+          "raw": {
+            "accuracy": 0.553797468354,
+            "brier": 0.539023729413,
+            "confident_error": 0.013449367089,
+            "ece": 0.048232916012,
+            "mean_confidence": 0.584687829334,
+            "nll": 1.026199357632
+          }
+        }
+      },
+      "trainable": 10617344
+    },
+    "20261225-003547-tino-distil-cloud-macstart-s2": {
+      "base": "Qwen/Qwen3-0.6B-Base",
+      "base_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "cloud_redraw": true,
+      "code": "27f31af360fa75064b0354cf8c0dd9b57a9797bc",
+      "dtype": "bfloat16",
+      "external_start": true,
+      "group": "cloud-mixed",
+      "seed": 2,
+      "step": 2520,
+      "teacher_T": 8.987205336086,
+      "teacher_weight": 0.5,
+      "temperature": 0.763122514859,
+      "tests": {
+        "decision-v7": {
+          "calibrated": {
+            "accuracy": 0.804861111111,
+            "brier": 0.2778562521,
+            "confident_error": 0.028472222222,
+            "ece": 0.037477331535,
+            "mean_confidence": 0.830150650629,
+            "nll": 0.593172546642
+          },
+          "raw": {
+            "accuracy": 0.804861111111,
+            "brier": 0.282326273165,
+            "confident_error": 0.018055555556,
+            "ece": 0.040576015908,
+            "mean_confidence": 0.77280253871,
+            "nll": 0.58373590908
+          }
+        },
+        "transfer-v4": {
+          "calibrated": {
+            "accuracy": 0.619109947644,
+            "brier": 0.488055590031,
+            "confident_error": 0.017015706806,
+            "ece": 0.089368811332,
+            "mean_confidence": 0.676090570396,
+            "nll": 0.838114031823
+          },
+          "raw": {
+            "accuracy": 0.619109947644,
+            "brier": 0.481061096538,
+            "confident_error": 0.003926701571,
+            "ece": 0.062941731691,
+            "mean_confidence": 0.624010450478,
+            "nll": 0.829044148992
+          }
+        },
+        "transfer-v9": {
+          "calibrated": {
+            "accuracy": 0.545094936709,
+            "brier": 0.561325041145,
+            "confident_error": 0.022151898734,
+            "ece": 0.089749045012,
+            "mean_confidence": 0.628738297435,
+            "nll": 1.06505098954
+          },
+          "raw": {
+            "accuracy": 0.545094936709,
+            "brier": 0.549882473012,
+            "confident_error": 0.012658227848,
+            "ece": 0.057765696745,
+            "mean_confidence": 0.57798133701,
+            "nll": 1.038869880352
+          }
+        }
+      },
+      "trainable": 10617344
+    }
+  },
+  "split_metadata": {
+    "decision-v7": {
+      "group_sizes": {
+        "1": 592,
+        "2": 154,
+        "3": 68,
+        "4": 48,
+        "8": 18
+      },
+      "groups": 880,
+      "groups_per_source": {
+        "agnews": 80,
+        "agnews_yn": 80,
+        "amazon": 80,
+        "banking77": 80,
+        "boolq": 80,
+        "contrastive_age_eligibility": 20,
+        "contrastive_quantity_limit": 20,
+        "contrastive_return_window": 20,
+        "contrastive_spend_threshold": 20,
+        "dbpedia14": 80,
+        "imdb": 80,
+        "mnli": 80,
+        "sst5": 80,
+        "trec": 80,
+        "yelp": 80,
+        "yelp_yn": 80
+      },
+      "questions": 1440,
+      "records": 1176
+    },
+    "transfer-v4": {
+      "also_in_development": {
+        "contrastive_authorization": 40,
+        "contrastive_deadline": 40,
+        "emotion": 116,
+        "mmlu": 116,
+        "paws": 80,
+        "qnli": 80,
+        "sciq": 116,
+        "tweet_offensive": 80
+      },
+      "group_sizes": {
+        "1": 444,
+        "2": 40,
+        "4": 60
+      },
+      "groups": 544,
+      "groups_per_source": {
+        "composition_final_combination": 8,
+        "composition_final_exception": 8,
+        "composition_final_negation": 8,
+        "contrastive_authorization": 20,
+        "contrastive_deadline": 20,
+        "emotion": 80,
+        "mmlu": 80,
+        "paws": 80,
+        "qnli": 80,
+        "sciq": 80,
+        "tweet_offensive": 80
+      },
+      "questions": 764,
+      "records": 764
+    },
+    "transfer-v9": {
+      "group_sizes": {
+        "1": 724,
+        "2": 150,
+        "4": 60
+      },
+      "groups": 934,
+      "groups_per_source": {
+        "buried_emotion": 20,
+        "buried_paws": 20,
+        "buried_qnli": 20,
+        "buried_tweet_offensive": 20,
+        "composition_final_combination": 8,
+        "composition_final_exception": 8,
+        "composition_final_negation": 8,
+        "contrastive_authorization": 20,
+        "contrastive_deadline": 20,
+        "emotion": 80,
+        "mmlu": 80,
+        "mmlu_pro": 200,
+        "paws": 80,
+        "qnli": 80,
+        "sciq": 80,
+        "tweet_offensive": 80,
+        "unknowable_age_eligibility": 5,
+        "unknowable_authorization": 5,
+        "unknowable_control_age_eligibility": 5,
+        "unknowable_control_authorization": 5,
+        "unknowable_control_deadline": 5,
+        "unknowable_control_late_fee": 5,
+        "unknowable_control_quantity_limit": 5,
+        "unknowable_control_return_window": 5,
+        "unknowable_control_shipping_delay": 5,
+        "unknowable_control_sla_response": 5,
+        "unknowable_control_spend_threshold": 5,
+        "unknowable_control_volume_discount": 5,
+        "unknowable_control_warranty_claim": 5,
+        "unknowable_deadline": 5,
+        "unknowable_late_fee": 5,
+        "unknowable_quantity_limit": 5,
+        "unknowable_return_window": 5,
+        "unknowable_shipping_delay": 5,
+        "unknowable_sla_response": 5,
+        "unknowable_spend_threshold": 5,
+        "unknowable_volume_discount": 5,
+        "unknowable_warranty_claim": 5
+      },
+      "questions": 1264,
+      "records": 1264
+    }
+  },
+  "stopped_steps": {
+    "20261029-205913-tino-adapter-s2": 689,
+    "20261029-230744-tino-adapter-s2": 289,
+    "20261224-011140-tino-adapter-cloud-s1": 20,
+    "20261224-072908-tino-distil-cloud-ck-s1": 20,
+    "20261224-193500-tino-adapter-cloud-macstart-s2": 522
+  },
+  "suites_revision": "cc4bac803e73112689ec327ffa481c519cbc7a05",
+  "teacher_labels": "31e5bfd7100cb600f8272437c33a7ab755a1cfbe",
+  "teacher_model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+  "teacher_prompt_digest_prefix": "4641f74f5393",
+  "teacher_revision": "50d42775",
+  "teacher_run": "20261023-140510-teacher-qwen3-4b",
+  "teacher_temperature": 8.987205336086,
+  "teacher_test": {
+    "decision-v7": {
+      "correct": 1026,
+      "eligible": 1324,
+      "total": 1440
+    },
+    "transfer-v4": {
+      "correct": 569,
+      "eligible": 764,
+      "total": 764
+    },
+    "transfer-v9": {
+      "correct": 849,
+      "eligible": 1264,
+      "total": 1264
+    }
+  },
+  "v4_by_source": {
+    "20261023-085627-tino-adapter": {
+      "calibrated": {
+        "composition_final_combination": {
+          "confidence": 0.513091473556,
+          "correct": 15,
+          "gap": 0.044341473556,
+          "n": 32
+        },
+        "composition_final_exception": {
+          "confidence": 0.530706831127,
+          "correct": 12,
+          "gap": 0.155706831127,
+          "n": 32
+        },
+        "composition_final_negation": {
+          "confidence": 0.556778023068,
+          "correct": 18,
+          "gap": -0.005721976932,
+          "n": 32
+        },
+        "contrastive_authorization": {
+          "confidence": 0.719766848179,
+          "correct": 23,
+          "gap": 0.144766848179,
+          "n": 40
+        },
+        "contrastive_deadline": {
+          "confidence": 0.883871119444,
+          "correct": 10,
+          "gap": 0.633871119444,
+          "n": 40
+        },
+        "emotion": {
+          "confidence": 0.490088857951,
+          "correct": 60,
+          "gap": -0.02715252136,
+          "n": 116
+        },
+        "mmlu": {
+          "confidence": 0.495883524509,
+          "correct": 49,
+          "gap": 0.073469731405,
+          "n": 116
+        },
+        "paws": {
+          "confidence": 0.580793553793,
+          "correct": 51,
+          "gap": -0.056706446207,
+          "n": 80
+        },
+        "qnli": {
+          "confidence": 0.729529493901,
+          "correct": 65,
+          "gap": -0.082970506099,
+          "n": 80
+        },
+        "sciq": {
+          "confidence": 0.830055835285,
+          "correct": 101,
+          "gap": -0.040633819887,
+          "n": 116
+        },
+        "tweet_offensive": {
+          "confidence": 0.820191716751,
+          "correct": 64,
+          "gap": 0.020191716751,
+          "n": 80
+        }
+      },
+      "raw": {
+        "composition_final_combination": {
+          "confidence": 0.526271169705,
+          "correct": 15,
+          "gap": 0.057521169705,
+          "n": 32
+        },
+        "composition_final_exception": {
+          "confidence": 0.561286328423,
+          "correct": 12,
+          "gap": 0.186286328423,
+          "n": 32
+        },
+        "composition_final_negation": {
+          "confidence": 0.611875559717,
+          "correct": 18,
+          "gap": 0.049375559717,
+          "n": 32
+        },
+        "contrastive_authorization": {
+          "confidence": 0.8312141125,
+          "correct": 23,
+          "gap": 0.2562141125,
+          "n": 40
+        },
+        "contrastive_deadline": {
+          "confidence": 0.98789495097,
+          "correct": 10,
+          "gap": 0.73789495097,
+          "n": 40
+        },
+        "emotion": {
+          "confidence": 0.685838696858,
+          "correct": 60,
+          "gap": 0.168597317548,
+          "n": 116
+        },
+        "mmlu": {
+          "confidence": 0.651626808773,
+          "correct": 49,
+          "gap": 0.22921301567,
+          "n": 116
+        },
+        "paws": {
+          "confidence": 0.652614650101,
+          "correct": 51,
+          "gap": 0.015114650101,
+          "n": 80
+        },
+        "qnli": {
+          "confidence": 0.839271624015,
+          "correct": 65,
+          "gap": 0.026771624015,
+          "n": 80
+        },
+        "sciq": {
+          "confidence": 0.921480009694,
+          "correct": 101,
+          "gap": 0.050790354522,
+          "n": 116
+        },
+        "tweet_offensive": {
+          "confidence": 0.91336903021,
+          "correct": 64,
+          "gap": 0.11336903021,
+          "n": 80
+        }
+      }
+    },
+    "20261023-153602-tino-distil": {
+      "calibrated": {
+        "composition_final_combination": {
+          "confidence": 0.611840841624,
+          "correct": 17,
+          "gap": 0.080590841624,
+          "n": 32
+        },
+        "composition_final_exception": {
+          "confidence": 0.673330281072,
+          "correct": 17,
+          "gap": 0.142080281072,
+          "n": 32
+        },
+        "composition_final_negation": {
+          "confidence": 0.681433277876,
+          "correct": 20,
+          "gap": 0.056433277876,
+          "n": 32
+        },
+        "contrastive_authorization": {
+          "confidence": 0.891319065799,
+          "correct": 20,
+          "gap": 0.391319065799,
+          "n": 40
+        },
+        "contrastive_deadline": {
+          "confidence": 0.698337742161,
+          "correct": 10,
+          "gap": 0.448337742161,
+          "n": 40
+        },
+        "emotion": {
+          "confidence": 0.506861994921,
+          "correct": 59,
+          "gap": -0.001758694735,
+          "n": 116
+        },
+        "mmlu": {
+          "confidence": 0.47716420076,
+          "correct": 54,
+          "gap": 0.011646959381,
+          "n": 116
+        },
+        "paws": {
+          "confidence": 0.552729785575,
+          "correct": 57,
+          "gap": -0.159770214425,
+          "n": 80
+        },
+        "qnli": {
+          "confidence": 0.810404636654,
+          "correct": 63,
+          "gap": 0.022904636654,
+          "n": 80
+        },
+        "sciq": {
+          "confidence": 0.815484306838,
+          "correct": 105,
+          "gap": -0.089688106955,
+          "n": 116
+        },
+        "tweet_offensive": {
+          "confidence": 0.738693445408,
+          "correct": 64,
+          "gap": -0.061306554592,
+          "n": 80
+        }
+      },
+      "raw": {
+        "composition_final_combination": {
+          "confidence": 0.606670210866,
+          "correct": 17,
+          "gap": 0.075420210866,
+          "n": 32
+        },
+        "composition_final_exception": {
+          "confidence": 0.66584300135,
+          "correct": 17,
+          "gap": 0.13459300135,
+          "n": 32
+        },
+        "composition_final_negation": {
+          "confidence": 0.674194555391,
+          "correct": 20,
+          "gap": 0.049194555391,
+          "n": 32
+        },
+        "contrastive_authorization": {
+          "confidence": 0.88419155859,
+          "correct": 20,
+          "gap": 0.38419155859,
+          "n": 40
+        },
+        "contrastive_deadline": {
+          "confidence": 0.68455217005,
+          "correct": 10,
+          "gap": 0.43455217005,
+          "n": 40
+        },
+        "emotion": {
+          "confidence": 0.492526613818,
+          "correct": 59,
+          "gap": -0.016094075837,
+          "n": 116
+        },
+        "mmlu": {
+          "confidence": 0.466783317691,
+          "correct": 54,
+          "gap": 0.001266076312,
+          "n": 116
+        },
+        "paws": {
+          "confidence": 0.550195667118,
+          "correct": 57,
+          "gap": -0.162304332882,
+          "n": 80
+        },
+        "qnli": {
+          "confidence": 0.802040264252,
+          "correct": 63,
+          "gap": 0.014540264252,
+          "n": 80
+        },
+        "sciq": {
+          "confidence": 0.803800558932,
+          "correct": 105,
+          "gap": -0.101371854861,
+          "n": 116
+        },
+        "tweet_offensive": {
+          "confidence": 0.730182042883,
+          "correct": 64,
+          "gap": -0.069817957117,
+          "n": 80
+        }
+      }
+    },
+    "20261024-110527-tino-adapter-s1": {
+      "calibrated": {
+        "composition_final_combination": {
+          "confidence": 0.535657237265,
+          "correct": 17,
+          "gap": 0.004407237265,
+          "n": 32
+        },
+        "composition_final_exception": {
+          "confidence": 0.535175840403,
+          "correct": 12,
+          "gap": 0.160175840403,
+          "n": 32
+        },
+        "composition_final_negation": {
+          "confidence": 0.570780267742,
+          "correct": 18,
+          "gap": 0.008280267742,
+          "n": 32
+        },
+        "contrastive_authorization": {
+          "confidence": 0.795396307092,
+          "correct": 30,
+          "gap": 0.045396307092,
+          "n": 40
+        },
+        "contrastive_deadline": {
+          "confidence": 0.579498130258,
+          "correct": 20,
+          "gap": 0.079498130258,
+          "n": 40
+        },
+        "emotion": {
+          "confidence": 0.510455475287,
+          "correct": 62,
+          "gap": -0.024027283334,
+          "n": 116
+        },
+        "mmlu": {
+          "confidence": 0.507883490507,
+          "correct": 47,
+          "gap": 0.102711076714,
+          "n": 116
+        },
+        "paws": {
+          "confidence": 0.572202398009,
+          "correct": 57,
+          "gap": -0.140297601991,
+          "n": 80
+        },
+        "qnli": {
+          "confidence": 0.789702873503,
+          "correct": 67,
+          "gap": -0.047797126497,
+          "n": 80
+        },
+        "sciq": {
+          "confidence": 0.834762039493,
+          "correct": 103,
+          "gap": -0.053168994989,
+          "n": 116
+        },
+        "tweet_offensive": {
+          "confidence": 0.789774843643,
+          "correct": 64,
+          "gap": -0.010225156357,
+          "n": 80
+        }
+      },
+      "raw": {
+        "composition_final_combination": {
+          "confidence": 0.569203604154,
+          "correct": 17,
+          "gap": 0.037953604154,
+          "n": 32
+        },
+        "composition_final_exception": {
+          "confidence": 0.567869541242,
+          "correct": 12,
+          "gap": 0.192869541242,
+          "n": 32
+        },
+        "composition_final_negation": {
+          "confidence": 0.633253859883,
+          "correct": 18,
+          "gap": 0.070753859883,
+          "n": 32
+        },
+        "contrastive_authorization": {
+          "confidence": 0.863876208127,
+          "correct": 30,
+          "gap": 0.113876208127,
+          "n": 40
+        },
+        "contrastive_deadline": {
+          "confidence": 0.682416494882,
+          "correct": 20,
+          "gap": 0.182416494882,
+          "n": 40
+        },
+        "emotion": {
+          "confidence": 0.709920456015,
+          "correct": 62,
+          "gap": 0.175437697395,
+          "n": 116
+        },
+        "mmlu": {
+          "confidence": 0.676938184582,
+          "correct": 47,
+          "gap": 0.271765770789,
+          "n": 116
+        },
+        "paws": {
+          "confidence": 0.635151078948,
+          "correct": 57,
+          "gap": -0.077348921052,
+          "n": 80
+        },
+        "qnli": {
+          "confidence": 0.889987772169,
+          "correct": 67,
+          "gap": 0.052487772169,
+          "n": 80
+        },
+        "sciq": {
+          "confidence": 0.923451837704,
+          "correct": 103,
+          "gap": 0.035520803221,
+          "n": 116
+        },
+        "tweet_offensive": {
+          "confidence": 0.879659614287,
+          "correct": 64,
+          "gap": 0.079659614287,
+          "n": 80
+        }
+      }
+    },
+    "20261025-014322-tino-distil-s1": {
+      "calibrated": {
+        "composition_final_combination": {
+          "confidence": 0.620334555287,
+          "correct": 19,
+          "gap": 0.026584555287,
+          "n": 32
+        },
+        "composition_final_exception": {
+          "confidence": 0.648997419365,
+          "correct": 20,
+          "gap": 0.023997419365,
+          "n": 32
+        },
+        "composition_final_negation": {
+          "confidence": 0.667620827801,
+          "correct": 20,
+          "gap": 0.042620827801,
+          "n": 32
+        },
+        "contrastive_authorization": {
+          "confidence": 0.909552466646,
+          "correct": 25,
+          "gap": 0.284552466646,
+          "n": 40
+        },
+        "contrastive_deadline": {
+          "confidence": 0.650961568089,
+          "correct": 10,
+          "gap": 0.400961568089,
+          "n": 40
+        },
+        "emotion": {
+          "confidence": 0.438943216633,
+          "correct": 65,
+          "gap": -0.121401610953,
+          "n": 116
+        },
+        "mmlu": {
+          "confidence": 0.471176271042,
+          "correct": 40,
+          "gap": 0.126348684835,
+          "n": 116
+        },
+        "paws": {
+          "confidence": 0.553086891527,
+          "correct": 53,
+          "gap": -0.109413108473,
+          "n": 80
+        },
+        "qnli": {
+          "confidence": 0.794608511704,
+          "correct": 63,
+          "gap": 0.007108511704,
+          "n": 80
+        },
+        "sciq": {
+          "confidence": 0.818928943218,
+          "correct": 100,
+          "gap": -0.043140022299,
+          "n": 116
+        },
+        "tweet_offensive": {
+          "confidence": 0.727207295195,
+          "correct": 63,
+          "gap": -0.060292704805,
+          "n": 80
+        }
+      },
+      "raw": {
+        "composition_final_combination": {
+          "confidence": 0.602757252132,
+          "correct": 19,
+          "gap": 0.009007252132,
+          "n": 32
+        },
+        "composition_final_exception": {
+          "confidence": 0.627640277006,
+          "correct": 20,
+          "gap": 0.002640277006,
+          "n": 32
+        },
+        "composition_final_negation": {
+          "confidence": 0.644748785852,
+          "correct": 20,
+          "gap": 0.019748785852,
+          "n": 32
+        },
+        "contrastive_authorization": {
+          "confidence": 0.890151050712,
+          "correct": 25,
+          "gap": 0.265151050712,
+          "n": 40
+        },
+        "contrastive_deadline": {
+          "confidence": 0.608040487712,
+          "correct": 10,
+          "gap": 0.358040487712,
+          "n": 40
+        },
+        "emotion": {
+          "confidence": 0.396651063871,
+          "correct": 65,
+          "gap": -0.163693763715,
+          "n": 116
+        },
+        "mmlu": {
+          "confidence": 0.438195171119,
+          "correct": 40,
+          "gap": 0.093367584913,
+          "n": 116
+        },
+        "paws": {
+          "confidence": 0.544926789577,
+          "correct": 53,
+          "gap": -0.117573210423,
+          "n": 80
+        },
+        "qnli": {
+          "confidence": 0.767600701001,
+          "correct": 63,
+          "gap": -0.019899298999,
+          "n": 80
+        },
+        "sciq": {
+          "confidence": 0.778827826991,
+          "correct": 100,
+          "gap": -0.083241138526,
+          "n": 116
+        },
+        "tweet_offensive": {
+          "confidence": 0.700199892494,
+          "correct": 63,
+          "gap": -0.087300107506,
+          "n": 80
+        }
+      }
+    },
+    "20261029-232613-tino-distil-s2": {
+      "calibrated": {
+        "composition_final_combination": {
+          "confidence": 0.654329944837,
+          "correct": 20,
+          "gap": 0.029329944837,
+          "n": 32
+        },
+        "composition_final_exception": {
+          "confidence": 0.599848755386,
+          "correct": 20,
+          "gap": -0.025151244614,
+          "n": 32
+        },
+        "composition_final_negation": {
+          "confidence": 0.635821772218,
+          "correct": 20,
+          "gap": 0.010821772218,
+          "n": 32
+        },
+        "contrastive_authorization": {
+          "confidence": 0.886734651955,
+          "correct": 21,
+          "gap": 0.361734651955,
+          "n": 40
+        },
+        "contrastive_deadline": {
+          "confidence": 0.746474285131,
+          "correct": 10,
+          "gap": 0.496474285131,
+          "n": 40
+        },
+        "emotion": {
+          "confidence": 0.485045049082,
+          "correct": 60,
+          "gap": -0.032196330228,
+          "n": 116
+        },
+        "mmlu": {
+          "confidence": 0.474580148336,
+          "correct": 50,
+          "gap": 0.043545665577,
+          "n": 116
+        },
+        "paws": {
+          "confidence": 0.551014377671,
+          "correct": 34,
+          "gap": 0.126014377671,
+          "n": 80
+        },
+        "qnli": {
+          "confidence": 0.807880091921,
+          "correct": 65,
+          "gap": -0.004619908079,
+          "n": 80
+        },
+        "sciq": {
+          "confidence": 0.808246124035,
+          "correct": 100,
+          "gap": -0.053822841482,
+          "n": 116
+        },
+        "tweet_offensive": {
+          "confidence": 0.788546196037,
+          "correct": 66,
+          "gap": -0.036453803963,
+          "n": 80
+        }
+      },
+      "raw": {
+        "composition_final_combination": {
+          "confidence": 0.628859404412,
+          "correct": 20,
+          "gap": 0.003859404412,
+          "n": 32
+        },
+        "composition_final_exception": {
+          "confidence": 0.582684992995,
+          "correct": 20,
+          "gap": -0.042315007005,
+          "n": 32
+        },
+        "composition_final_negation": {
+          "confidence": 0.613119712724,
+          "correct": 20,
+          "gap": -0.011880287276,
+          "n": 32
+        },
+        "contrastive_authorization": {
+          "confidence": 0.859836091986,
+          "correct": 21,
+          "gap": 0.334836091986,
+          "n": 40
+        },
+        "contrastive_deadline": {
+          "confidence": 0.687735813861,
+          "correct": 10,
+          "gap": 0.437735813861,
+          "n": 40
+        },
+        "emotion": {
+          "confidence": 0.430500172388,
+          "correct": 60,
+          "gap": -0.086741206922,
+          "n": 116
+        },
+        "mmlu": {
+          "confidence": 0.434687381355,
+          "correct": 50,
+          "gap": 0.003652898596,
+          "n": 116
+        },
+        "paws": {
+          "confidence": 0.541836582843,
+          "correct": 34,
+          "gap": 0.116836582843,
+          "n": 80
+        },
+        "qnli": {
+          "confidence": 0.775459544537,
+          "correct": 65,
+          "gap": -0.037040455463,
+          "n": 80
+        },
+        "sciq": {
+          "confidence": 0.755960655676,
+          "correct": 100,
+          "gap": -0.106108309841,
+          "n": 116
+        },
+        "tweet_offensive": {
+          "confidence": 0.753935373238,
+          "correct": 66,
+          "gap": -0.071064626762,
+          "n": 80
+        }
+      }
+    },
+    "20261030-031703-tino-adapter-s2": {
+      "calibrated": {
+        "composition_final_combination": {
+          "confidence": 0.556155589218,
+          "correct": 16,
+          "gap": 0.056155589218,
+          "n": 32
+        },
+        "composition_final_exception": {
+          "confidence": 0.574428492468,
+          "correct": 21,
+          "gap": -0.081821507532,
+          "n": 32
+        },
+        "composition_final_negation": {
+          "confidence": 0.591540192289,
+          "correct": 16,
+          "gap": 0.091540192289,
+          "n": 32
+        },
+        "contrastive_authorization": {
+          "confidence": 0.781483396996,
+          "correct": 36,
+          "gap": -0.118516603004,
+          "n": 40
+        },
+        "contrastive_deadline": {
+          "confidence": 0.634801720888,
+          "correct": 17,
+          "gap": 0.209801720888,
+          "n": 40
+        },
+        "emotion": {
+          "confidence": 0.499313497152,
+          "correct": 64,
+          "gap": -0.052410640779,
+          "n": 116
+        },
+        "mmlu": {
+          "confidence": 0.555541868787,
+          "correct": 46,
+          "gap": 0.158990144649,
+          "n": 116
+        },
+        "paws": {
+          "confidence": 0.574324473751,
+          "correct": 49,
+          "gap": -0.038175526249,
+          "n": 80
+        },
+        "qnli": {
+          "confidence": 0.730590425967,
+          "correct": 61,
+          "gap": -0.031909574033,
+          "n": 80
+        },
+        "sciq": {
+          "confidence": 0.871132953316,
+          "correct": 101,
+          "gap": 0.000443298143,
+          "n": 116
+        },
+        "tweet_offensive": {
+          "confidence": 0.768522169616,
+          "correct": 67,
+          "gap": -0.068977830384,
+          "n": 80
+        }
+      },
+      "raw": {
+        "composition_final_combination": {
+          "confidence": 0.601569760677,
+          "correct": 16,
+          "gap": 0.101569760677,
+          "n": 32
+        },
+        "composition_final_exception": {
+          "confidence": 0.635478933512,
+          "correct": 21,
+          "gap": -0.020771066488,
+          "n": 32
+        },
+        "composition_final_negation": {
+          "confidence": 0.659761329494,
+          "correct": 16,
+          "gap": 0.159761329494,
+          "n": 32
+        },
+        "contrastive_authorization": {
+          "confidence": 0.882477445005,
+          "correct": 36,
+          "gap": -0.017522554995,
+          "n": 40
+        },
+        "contrastive_deadline": {
+          "confidence": 0.764168253377,
+          "correct": 17,
+          "gap": 0.339168253377,
+          "n": 40
+        },
+        "emotion": {
+          "confidence": 0.671391693443,
+          "correct": 64,
+          "gap": 0.119667555512,
+          "n": 116
+        },
+        "mmlu": {
+          "confidence": 0.703968775801,
+          "correct": 46,
+          "gap": 0.307417051663,
+          "n": 116
+        },
+        "paws": {
+          "confidence": 0.632129299621,
+          "correct": 49,
+          "gap": 0.019629299621,
+          "n": 80
+        },
+        "qnli": {
+          "confidence": 0.837522554562,
+          "correct": 61,
+          "gap": 0.075022554562,
+          "n": 80
+        },
+        "sciq": {
+          "confidence": 0.940679426653,
+          "correct": 101,
+          "gap": 0.069989771481,
+          "n": 116
+        },
+        "tweet_offensive": {
+          "confidence": 0.858093850695,
+          "correct": 67,
+          "gap": 0.020593850695,
+          "n": 80
+        }
+      }
+    }
+  },
+  "v4_max_abs_rounding_error_main": {
+    "accuracy": 0.0,
+    "brier": 9.09703e-07,
+    "confident_error": 0.0,
+    "ece": 9.0847e-07,
+    "mean_confidence": 4.38226e-07,
+    "nll": 1.33887e-06
+  },
+  "v4_unsoftened_raw_ece_rounded_logits": [
+    0.088935039452,
+    0.098084562275
+  ]
+}

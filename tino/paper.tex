@@ -1,0 +1,77 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.12in,right=1.12in,top=.91in,bottom=.94in,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[sc]{mathpazo}
+\renewcommand{\sfdefault}{lmss}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype,booktabs,xcolor,tikz,caption}
+\usepackage[unicode]{hyperref}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{172B38}
+\definecolor{navy}{HTML}{164F74}
+\definecolor{rust}{HTML}{9E4318}
+\definecolor{gridline}{HTML}{C5D0D6}
+\hypersetup{pdftitle={Teacher Targets and Temperature Scaling in a Small Decision Model},
+pdfsubject={A retrospective audit of Tino's archived training and calibration results},
+pdfauthor={Tino},pdflang={en-US},colorlinks=true,linkcolor=navy,urlcolor=navy,citecolor=navy,
+pdfdisplaydoctitle=true}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\captionsetup{hypcap=false,font=small,labelfont=bf,labelsep=period,justification=justified,
+ singlelinecheck=false,skip=6pt}
+\captionsetup[table]{position=top}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.4pt plus .6pt minus .5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.3em}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\tabcolsep}{3pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\makeatletter
+\let\tableinput\@@input
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-1.6ex plus -.25ex minus -.2ex}{.62ex plus .1ex}{\normalfont\Large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-1.4ex plus -.2ex minus -.1ex}{.4ex plus .1ex}{\normalfont\large\bfseries}}
+\makeatother
+\newcommand{\lead}[1]{\par\noindent\textbf{#1}\enspace}
+\newcommand{\sourcebase}{https://github.com/BrandeisPatrick/tino}
+\newcommand{\rev}{989f4081f122525f251e92ca4d1afd0282949ba8}
+\newcommand{\src}[2]{\href{\sourcebase/blob/\rev/#1}{#2}}
+\newcommand{\figart}[2]{\par\begingroup\centering
+\input{generated/#1.tex}\par\vspace{1pt}\captionof{figure}{#2}\label{fig:#1}\par\endgroup}
+\newcommand{\tabart}[2]{\par\vspace{4pt}\begingroup\centering\small
+\captionof{table}{#2}\label{tab:#1}
+\input{table-#1.tex}\par\endgroup\vspace{2pt}}
+\newcommand{\headline}[1]{\begin{center}\vspace*{-13pt}\hrule height 1.3pt\vspace{9pt}
+{\fontsize{20}{23}\selectfont\bfseries #1\par}
+\vspace{7pt}\hrule height .5pt\vspace{8pt}
+Tino\quad$\cdot$\quad Working paper\quad$\cdot$\quad December 2026\par
+\small \href{\sourcebase/tree/\rev/runs}{Run archive}\quad$\cdot$\quad
+\src{docs/PHASE2.md}{Study plan}\quad$\cdot$\quad
+\src{docs/seed_compare.json}{Paired comparisons}\quad$\cdot$\quad
+\src{scripts/insights.py}{Cascade code}
+\end{center}\vspace{-4pt}}
+\newenvironment{summary}{\begin{center}\begin{minipage}{.94\linewidth}
+\centering\textbf{Abstract}\par\smallskip
+\small\noindent\leftskip=0pt\rightskip=0pt\parfillskip=0pt plus 1fil}
+{\end{minipage}\end{center}\vspace{-1pt}}
+\begin{document}
+\input{body}
+\clearpage
+\begingroup
+\small
+\setlength{\parskip}{0pt}
+\interlinepenalty=10000
+\raggedright
+\pdfbookmark[1]{References}{refs}
+\input{references}
+\endgroup
+\end{document}

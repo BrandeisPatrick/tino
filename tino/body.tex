@@ -1,0 +1,107 @@
+\headline{Teacher Targets and Temperature Scaling\\in a Small Decision Model}
+
+\begin{summary}
+Does a teacher improve calibration once a student can fit its own temperature? We audit Tino, a 0.6B-parameter model that chooses among supplied options. On 764 transfer-v4 questions, mean accuracy over three Mac runs per objective was 63.66\% with labels alone and 62.39\% with an equal mix of labels and teacher targets. The ordering changed across seeds. Raw expected calibration error averaged 12.82\% and 4.51\%. Fitting one temperature per student brought the means to 4.56\% and 5.24\%. Both approaches remained overconfident on deadline decisions. In a two-run replay with 25\% teacher weight in training, a 4B fallback gained 8.57 percentage points on transfer-v4 at a projected 64\% call rate. The gain on decision-v7 was 0.07 points. This policy awaits evaluation on questions held out from its selection.
+\end{summary}
+
+\section{Which probabilities reach the user?}
+
+A model can choose the right option and still attach too much confidence to that choice. Consider a model that judges whether a request meets a deadline. If it gives its chosen answer a probability of 0.8, how often is that answer right?
+
+\figart{calibration}{Expected calibration error (ECE, 15 bins) on transfer-v4. Lower is better. Circles denote labels alone and squares denote an equal mixture. Each row shows three runs in the same order in both panels. Seeds run from 0 to 2 down each row except for cloud labels, which repeat seed 1 (Table~4). Means give each run equal weight.}
+
+Tino can change its probabilities at two stages. During training, a small student can learn from a teacher's distribution over options as well as from the answer key. After training, either student can divide its logits by a positive number fitted on separate calibration questions. This scaling preserves every top choice. The apparent advantage of mixed training in raw ECE largely disappears after this step.
+
+\lead{Which confidence?} Throughout, including in the 4B replay, confidence means the largest option probability. Tino's \src{tino/api.py}{interface} scales probabilities by default. Its separate confidence field adjusts for chance on categorical questions and uses dispersion on ordered questions. The replay thresholds apply to the probabilities themselves.
+
+\clearpage
+\section{What the archive compares}
+
+\lead{Study design.} We audit predictions at \src{HANDOFF.md}{Tino revision 989f408}. The \src{docs/PHASE2.md}{study plan}, written after initial runs, made transfer-v4 accuracy primary and calibration secondary. We focus on two objectives repeated on both machines. The tests have been inspected repeatedly. The source breakdown and the later cascade analysis are exploratory. We ran no models for this audit.
+
+\subsection{A common student with two training objectives}
+
+Each question supplies a state, instructions and alternatives. Following Kev~\cite{kev}, the student reads them in order. A 256-dimensional pointer head compares a final decision representation with each option's end representation by scaled dot product. A softmax gives probabilities in one pass. We score the most probable option on binary, categorical and ordered tasks. For ordered tasks we require the exact level, though the interface reports the expectation.
+
+The main Mac runs adapted Qwen3-0.6B-Base~\cite{qwen} on an Apple M4 with MLX and a float32 backbone. Rank-16 LoRA updates~\cite{lora} covered attention and feed-forward projections. The adapters and head had 10,617,344 trainable parameters. Both objectives used two epochs, a 2,048-token batch budget and AdamW. Peak learning rates were $10^{-4}$ for the adapters and $2\times10^{-4}$ for the head.
+
+\lead{Labels.} Write $p$ for the student's probability vector and $y$ for the correct option. Training on labels alone minimizes $-\log p_y$.
+
+\lead{Mixed targets.} Distillation adds a teacher distribution~\cite{hinton}. A \src{configs/teacher-qwen3-4b.json}{four-bit Qwen3-4B-Instruct-2507} scored next-token option letters without generating text. Its \src{tino/teacher.py}{chat prompt} includes the full state. In training and archived evaluations, the \src{tino/format.py}{student} saw at most 383 state tokens plus a marker. The API allows longer states. Only the teacher is softened during training~\cite{hguo}. Dividing its letter logits by 8.987, fitted on 1,088 calibration questions, and applying softmax gives $q$. The loss is
+\[
+ L_\alpha=(1-\alpha)(-\log p_y)+\alpha\,D_{\mathrm{KL}}(q\Vert p).
+\]
+Our main mixture uses $\alpha=0.50$. The 12,576 decision-v7 training records contain 15,576 questions. The teacher covers 14,576. The other 1,000 have more than 26 options and use labels alone. Mixed training thus uses calibration labels indirectly.
+
+\subsection{Selection and evaluation}
+
+Tino uses both synthetic subsets and selects the earliest checkpoint maximizing accuracy on 1,468 development questions. Kev specifies one synthetic subset and macro-averaged development log loss~\cite{kev}. For each student, the trainer fits a temperature $T$ by minimizing log loss~\cite{guo} on the same 1,148-question calibration split used for the teacher.
+
+Decision-v7 tests 1,440 questions from familiar sources. Transfer-v4 tests 764 from 11 sources or rule families held out of adaptation by design. Transfer-v9 repeats all 764 and adds 500. Tino scores all items for accuracy, including 110 with deciding evidence removed. For these items, Kev specifies a confidence comparison with intact controls~\cite{kev}. Transfer-v9 is a stress test with substantial overlap.
+
+\clearpage
+\section{What remains after temperature scaling?}
+
+\lead{Accuracy.} On transfer-v4, the mixed student got 18 more answers right at seed 0, then 19 and 28 fewer at seeds 1 and 2. The mean difference was $-1.27$ percentage points. The archived 95\% bootstrap interval spans $-3.36$ to $+0.87$ points. The two-sided sign-flip test gave $p=0.255$ and the Holm adjustment gave $p=1.00$. Both procedures treat questions as independent and hold training runs fixed (Appendix~A). These comparisons establish neither an accuracy gain nor equivalence.
+
+\lead{Confidence.} Expected calibration error (ECE) divides the unit interval into 15 equal-width bins. In each bin it takes the absolute difference between mean confidence and accuracy. We weight those differences by the fraction of questions in each bin and then average ECE across runs. Bin boundaries and sample size matter~\cite{roelofs}.
+
+\tabart{scores}{Transfer-v4 means, three runs per row. Confidence is the mean largest probability. Log loss in nats and the multiclass Brier score use all options. Lower values are better for both losses. Scaling preserves accuracy.}
+
+On the Mac, before scaling, the label student averaged 76.00\% confidence at 63.66\% accuracy. Mixed training lowered both log loss and Brier score in each seed. After scaling, labels had slightly lower mean Brier score and mixed training had slightly lower mean log loss. Cloud runs show a similar drop in raw ECE. Both scaled losses favor mixed targets there, while scaled ECE favors labels.
+
+\tabart{weights}{Mac training at 0.6B. Weight is the teacher's share on eligible items. The last row uses the teacher's original logits at temperature 1. Mean $T$ is the fitted student temperature. Seeds start at 0. The v9 test includes all of v4.}
+
+\lead{Did softening matter?} The unsoftened pair averaged 9.31\% raw ECE versus 4.45\% for the same two seeds with a softened teacher at $\alpha=0.50$. Both temperature predictions in hypothesis H4 failed. Unsoftened runs gave $T=1.47$ and $1.37$, below 1.5. The softened range of 0.8 to 1.1 also had a counterexample ($T=0.778$, weight 0.75, seed 1). A control with equally soft targets unrelated to teacher judgments would help separate smoothing from the information in those judgments~\cite{desai}.
+
+\clearpage
+\section{Which errors does a pooled number hide?}
+
+After scaling, the mixed student's mean confidence exceeded accuracy by 2.93 percentage points on transfer-v4. On the 40 deadline questions, the excess was 44.86 points. On 116 SciQ questions, confidence fell 6.22 points short of accuracy. Averaging across questions cancels errors in opposite directions.
+
+\figart{gaps}{Source gaps after scaling, averaged over three Mac seeds. A positive value means overconfidence. Each mark compares mean confidence with accuracy on the same items. Group counts use the benchmark's identifiers. The last three rows test logical composition. The right columns give signed gaps in percentage points (pp).}
+
+\lead{A check across all sources.} Let $r_i$ be confidence minus the indicator of a correct choice on question $i$. For a partition $\mathcal{P}$ of the $n$ questions, define
+\[
+ D(\mathcal{P})=\frac{1}{n}\sum_{A\in\mathcal{P}}\left|\sum_{i\in A}r_i\right|.
+\]
+Confidence bins give ECE. Using sources gives a weighted mean absolute source gap. We take absolute values within each run before averaging across runs, giving 7.43 points for labels and 9.47 for mixed targets after scaling. Figure~2 instead displays signed means. Splitting by both source and bin must yield at least the larger of the two errors by the triangle inequality, even with identical predictions.
+
+\lead{Limits.} On deadlines, confidence averaged 69.94\% and 69.86\% with labels and mixed targets, while accuracy was 39.17\% and 25.00\%. The gaps ranged from 7.95 to 63.39 points for labels and 40.10 to 49.65 for mixed targets across seeds. These 40 items come from just 20 groups. They cannot establish a safe action threshold.
+
+\clearpage
+\section{When should the smaller model ask for help?}
+
+The 4B model can also help at inference. When the student's largest scaled probability is below $g$ and the teacher can score all options, the cascade chooses the option maximizing
+\[
+ (1-w)\log p_j(T)+w\log q_j(9).
+\]
+Here $p_j(T)$ is the scaled student probability and $q_j(9)$ uses the teacher's rounded temperature of 9. Otherwise the student decides alone. The training weight $\alpha$ and the inference weight $w$ serve different purposes.
+
+\lead{Selection.} For each run, the \src{scripts/insights.py}{original analysis} tried 21 values each of $w$ and $g$ from 0 to 1 in steps of 0.05. It weighted decision-v7 and transfer-v4 development equally, then minimized the mean call rate within half a percentage point of the best accuracy. Eight of 11 transfer-v4 test sources also occur in its development set, covering 668 of 764 test items. Students were highlighted after inspecting results. We replayed the recorded settings without a new search.
+
+\tabart{cascade}{Four of five settings in the archived replay had multiple Mac seeds. Alone and gated are accuracies (\%). Change uses unrounded accuracies, gated minus alone in percentage points. The call rate is the percentage of all questions sent to the 4B model. The 1.7B backbone used bfloat16.}
+
+Among the two 0.6B rows, $\alpha=0.25$ used fewer calls and retained decision-v7 accuracy on average. Seeds 0 and 1 used $w=0.35$ with gates of 0.75 and 0.70, respectively. On transfer-v4 they went from 497 to 552 and from 478 to 554 correct out of 764, with 978 calls in 1,528 decisions. The teacher alone scored 569 of 764 (74.48\%), above every cascade mean in Table~3. On decision-v7, seed 0 gained three answers and seed 1 lost one. The teacher covered 1,324 of 1,440 questions.
+
+\subsection{What a fresh comparison would need}
+
+A useful gate depends on what the teacher adds on selected items~\cite{jit}. Chen and colleagues compare routing to reasoning against random routing~\cite{chen}. Here a random gate at the same call rate with the same blend would test selection. Using only the teacher on the same selected items would test the blend. Calls alone cannot establish latency, memory or cost savings.
+
+The \src{TAKEOVER_PROMPT.md}{proposed check} would freeze both $\alpha=0.25$ policies and average paired accuracy changes equally over five suites (3,293 questions). Student results there are known. These suites were held out from gate selection. The 4B comparison has yet to run. A change of teacher precision needs a check against historical predictions. The expected gain, grouping and handling of ineligible items should be recorded before scoring. This follow-up awaits separate approval.
+
+\clearpage
+\section{Interpretation and limits}
+
+\lead{Prior evidence.} A softened teacher can transfer calibration~\cite{hguo}. Shrestha's model cards compare an extra epoch on Kev-0.8B with a 50\,/\,50 mix from Kev-4B or with labels alone~\cite{shrestha}. Geuter and colleagues mix targets on public data and use confidence to trigger reasoning, averaging log probabilities across passes~\cite{geuter}. In larger models, Chen and colleagues also find that scaling narrows transfer ECE gaps. Their methods retain a Brier advantage~\cite{chen}. Sifa and colleagues find low scaled ECE can coexist with poor separation of correct and incorrect answers~\cite{sifa}. Other preprints study entropy-based escalation within one model~\cite{zhong} and compare soft targets with reasoning traces~\cite{fu}.
+
+\lead{What the evidence supports.} When labeled calibration data are available, a label-only model with a fitted temperature is a useful baseline. In Tino's repeated runs, scaling largely erased the raw ECE advantage of mixed training. No recipe led on every metric. Low overall error in confidence gives little assurance about a particular source. Testing the 4B cascade requires evidence outside its selection process.
+
+\appendix
+\section{Run accounting and inference}
+
+\tabart{runs}{Main transfer-v4 runs. Correct counts are out of 764. Raw and scaled columns give ECE (\%). Start names the initialization. Redraw marks cloud runs that redraw dropout masks during backward recomputation, matching the Mac convention.}
+
+We summarize the PyTorch bfloat16 cloud runs separately. The two seed-1 label runs share a question order. One seed-2 label run collapsed, reaching development log loss 1.4785 near uniform prediction, and stopped at step 522. It contributes no test score. Two cloud starts stopped before evaluation. Two Mac label starts stopped under memory limits. We exclude a separate Mac bfloat16 repeat of seed 0 from the means.
+
+The plan named McNemar's test and corrected intervals. The \src{scripts/seed_compare.py}{implemented test} averages correctness across seeds per question, then uses 20,000 paired sign flips and 5,000 percentile bootstrap samples of questions. It applies Holm correction to 15 accuracy tests under RQ4 and separates three H4 tests grouped with RQ4 in the plan. Intervals are unadjusted. The 764 items form 544 groups (444 singles, 40 pairs and 60 quartets). Neither procedure accounts for grouping or variation across training runs. Calibration and source contrasts are descriptive.
