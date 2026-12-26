@@ -5,6 +5,7 @@ the cloud's average minus the Mac's within each recipe, then averaged over the t
 test over questions with a bootstrap 95% interval, which leaves out the variation between runs. The run-level p value
 includes it: it shuffles which runs count as cloud, within recipe, over every possible split. Runs that share a seed are
 treated as independent there. Collapsed runs have no test scores and are not in either view.
+For scale, it also compares the Mac's two runs of seed 0, which differ only in precision.
 
     uv run --no-sync python scripts/cloud_compare.py     # prints a summary, writes docs/cloud_compare.json
 """
@@ -29,6 +30,7 @@ RUNS = {
 PAIRS = {"label, seed 1": ("20261224-075023-tino-adapter-cloud-macstart-s1", "20261024-110527-tino-adapter-s1"),
          "teacher, seed 1": ("20261224-133904-tino-distil-cloud-macstart-s1", "20261025-014322-tino-distil-s1"),
          "teacher, seed 2": ("20261225-003547-tino-distil-cloud-macstart-s2", "20261029-232613-tino-distil-s2")}
+NOISE = ("20261102-210717-tino-adapter-bf16", "20261023-085627-tino-adapter")  # one seed twice on the Mac: bf16 minus fp32
 rng = np.random.default_rng(0)
 
 
@@ -57,7 +59,7 @@ def run_level_p(groups):
 
 
 def main():
-    out = {"matched_pairs": {}, "all_runs": {}, "teacher_minus_label": {}, "calibration": {}}
+    out = {"matched_pairs": {}, "all_runs": {}, "teacher_minus_label": {}, "calibration": {}, "mac_seed_0_twice": {}}
     for split in SPLITS:
         scores = {r: correct(r, split) for g in RUNS.values() for rs in g.values() for r in rs}
         ids = sorted(next(iter(scores.values())))
@@ -71,6 +73,9 @@ def main():
         out["all_runs"][split] = {k: test(d) for k, d in gap.items()} | {
             "average": test(np.mean(list(gap.values()), 0)) | {"run_level_p": run_level_p(acc)}}
         out["teacher_minus_label"][split] = {w: test(mean["teacher", w] - mean["label", w]) for w in ("mac", "cloud")}
+    for split in SPLITS:
+        a, b = (correct(r, split) for r in NOISE)
+        out["mac_seed_0_twice"][split] = {"bf16 minus fp32": test(np.array([a[i] - b[i] for i in sorted(a)]))}
     for k, g in RUNS.items():
         for w, rs in g.items():
             F = [json.load(open(os.path.join(ROOT, "runs", r, "final.json"))) for r in rs]

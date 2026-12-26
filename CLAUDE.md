@@ -1,6 +1,6 @@
 # Working on tino
 
-Read [JOURNAL.md](JOURNAL.md) first: its **Now** section holds the current state and what comes next. [docs/TRACKING.md](docs/TRACKING.md) says where everything lives. [docs/PHASE2.md](docs/PHASE2.md) holds the plan and the hypotheses written before any run.
+Taking the project over? [HANDOFF.md](HANDOFF.md) (December 26) has the state, how to run things and the open decisions. Otherwise read [JOURNAL.md](JOURNAL.md) first: its **Now** section holds the current state and what comes next. [docs/TRACKING.md](docs/TRACKING.md) says where everything lives. [docs/PHASE2.md](docs/PHASE2.md) holds the plan and the hypotheses written before any run.
 
 ## Keep the record
 

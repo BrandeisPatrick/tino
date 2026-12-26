@@ -9,6 +9,7 @@ What we are doing, why, and what comes next, one entry per working day. **Now** 
   - **No gap between the machines is shown, but one is not excluded for the label recipe.** The three matched pairs differ by +0.2, -0.7 and -0.3 points on average, with mixed signs. Over all runs the label recipe is 3.1 points lower here on transfer-v4 and 2.4 on transfer-v9; the teacher recipe is 0.7 and 0.4 lower.
   - **So train both sides of any new comparison on the same machine,** and do not average cloud and Mac runs of the label recipe.
   - **Seed 2 of the label recipe collapsed here.** That start is fragile in either precision (2 of 8 attempts failed). The trainer now ends a collapsed run at its first evaluation.
+- **The project is being handed over to another model** (December 26). [HANDOFF.md](HANDOFF.md) is the place to start. Training is paused.
 - **Waiting for Patrick:** whether to rerun more of the 62 Mac runs (suggested: no, go on to new experiments), and whether to upload the cloud models. The six finished ones (52 MB each) are only in `checkpoints/` on the cloud machine's temporary disk. Until December 29 a scheduled check wakes that machine every three hours (December 26 below); this lowers the risk of losing them but does not remove it.
 - **On the Mac nothing is running.** The Phase 2 queue and the generative arm finished on November 5; the queue's log is archived in [docs/queue/](docs/queue/).
 - **The project is public.** Since December 2 the five released models and the teacher-labels dataset are public on the Hugging Face Hub, at the same revisions as before. The repository carries an Apache-2.0 [LICENSE](LICENSE). The README is rewritten as "train your own decision model on a Mac mini", in English ([README.md](README.md)) and Chinese ([README_zh.md](README_zh.md)), with figures built from the run records by `scripts/readme_figures.py`. Keep the two READMEs in step.
@@ -16,7 +17,7 @@ What we are doing, why, and what comes next, one entry per working day. **Now** 
 - **Next, when Patrick asks:**
   1. The final Phase 2 write-up (on November 5 he said "not now"). It resolves H1–H6 in docs/PHASE2.md, using the never-seen-suite evaluation of 23 models ([run](runs/20261104-064327-suite-eval-phase2)) for H6. It also updates LESSONS.md, the figures (`scripts/figures.py`), the article (`scripts/build_article.py`) and the published pages. LESSONS.md and the article still quote two-seed means; the README figures use all three seeds.
   2. Open items from going public, none started:
-     - The usage example on the five model cards (a refund on a 40-day-old order under a 30-day policy) is answered wrong by `tino-distil`: "refund" at 0.83. The README uses a support-ticket example the model answers sensibly. Changing the cards means editing `scripts/publish.py` and re-uploading each card.
+     - (Fixed on December 2 on the unmerged branch `claude/modest-goldberg-iqs7zf`, and live on the Hub.) The usage example on the five model cards (a refund on a 40-day-old order under a 30-day policy) is answered wrong by `tino-distil`: "refund" at 0.83. The README uses a support-ticket example the model answers sensibly. Changing the cards means editing `scripts/publish.py` and re-uploading each card.
      - "Train your own" still means the `kev-suites` data: `tino/data.py` has no option for a local JSONL file.
      - The 1.7B weights are only on the Mac.
      - The GitHub "About" text still describes the old framing.
@@ -232,3 +233,8 @@ What we are doing, why, and what comes next, one entry per working day. **Now** 
 - Patrick asked to keep the cloud machine a little active for a few days, so the six finished models stay on its disk. A scheduled task named "Keep tino's cloud machine active" wakes the session every three hours until 9:23 pm New York time on December 29. It only checks that the six files are there. No training was started and nothing was uploaded.
 - The machine had shut down after the last run and came back with its disk intact. All six models were opened and are readable.
 - **Next:** unchanged. The upload to a private Hugging Face repository is the safe way to keep the models, and it waits for Patrick's yes.
+- Later that day Patrick asked, for all projects, to commit what we have and the future directions, because another model will read the repositories and take over. He also wants a prompt per project and the sessions archived.
+  - [HANDOFF.md](HANDOFF.md) is the handover, with the prompt at its end.
+  - The scripts of the collapse probe moved from the temporary machine into `scripts/`. `scripts/cloud_compare.py` now also computes the 4.8-point difference between the Mac's two runs of seed 0.
+  - Found on the way: the branch `claude/modest-goldberg-iqs7zf` (December 2, 25 commits) was never merged. It holds the new model cards, which are live on the Hub.
+  - **Archiving the cloud session releases its machine, and the six models with it.** The upload has to be decided first.
