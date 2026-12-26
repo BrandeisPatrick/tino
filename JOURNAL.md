@@ -2,14 +2,14 @@
 
 What we are doing, why, and what comes next, one entry per working day. **Now** is kept current, and new entries go at the end. Earlier days (October 21–29) are told in [docs/TIMELINE.md](docs/TIMELINE.md). Per-run facts are in [runs/INDEX.md](runs/INDEX.md). Results and their significance tests are in [RESEARCH.md](RESEARCH.md) and [docs/PHASE2.md](docs/PHASE2.md).
 
-## Now (December 25)
+## Now (December 26)
 
 - **The core set is rerun on the cloud machine; nothing is running.** On December 23 Patrick asked to rerun everything on the cloud computer and work from there. `scripts/train_torch.py` is the PyTorch version of `scripts/train.py`; `scripts/cloud_queue.py` runs the jobs in [`scripts/cloud.jobs`](scripts/cloud.jobs) in legs of about 95 minutes, because the machine is temporary. Seven runs of the two main 0.6B recipes were made: six finished and one collapsed. [`scripts/cloud_compare.py`](scripts/cloud_compare.py) compares them with the Mac's ([numbers](docs/cloud_compare.json)); the account is under December 25 below.
   - **The main result repeats:** training on the 4B teacher's probabilities fixes overconfidence and does not change accuracy, on every cloud run as on every Mac run.
   - **No gap between the machines is shown, but one is not excluded for the label recipe.** The three matched pairs differ by +0.2, -0.7 and -0.3 points on average, with mixed signs. Over all runs the label recipe is 3.1 points lower here on transfer-v4 and 2.4 on transfer-v9; the teacher recipe is 0.7 and 0.4 lower.
   - **So train both sides of any new comparison on the same machine,** and do not average cloud and Mac runs of the label recipe.
   - **Seed 2 of the label recipe collapsed here.** That start is fragile in either precision (2 of 8 attempts failed). The trainer now ends a collapsed run at its first evaluation.
-- **Waiting for Patrick:** whether to rerun more of the 62 Mac runs (suggested: no, go on to new experiments), and whether to upload the cloud models. The six finished ones (52 MB each) are only in `checkpoints/` on the cloud machine's temporary disk.
+- **Waiting for Patrick:** whether to rerun more of the 62 Mac runs (suggested: no, go on to new experiments), and whether to upload the cloud models. The six finished ones (52 MB each) are only in `checkpoints/` on the cloud machine's temporary disk. Until December 29 a scheduled check wakes that machine every three hours (December 26 below); this lowers the risk of losing them but does not remove it.
 - **On the Mac nothing is running.** The Phase 2 queue and the generative arm finished on November 5; the queue's log is archived in [docs/queue/](docs/queue/).
 - **The project is public.** Since December 2 the five released models and the teacher-labels dataset are public on the Hugging Face Hub, at the same revisions as before. The repository carries an Apache-2.0 [LICENSE](LICENSE). The README is rewritten as "train your own decision model on a Mac mini", in English ([README.md](README.md)) and Chinese ([README_zh.md](README_zh.md)), with figures built from the run records by `scripts/readme_figures.py`. Keep the two READMEs in step.
 - **New analysis, December 23:** [docs/insights/](docs/insights/README.md) holds what the finished runs say beyond the planned tests, a verdict on H1–H6, two new inference probes, and a priced list of next experiments. It is exploratory. The final write-up below can start from it.
@@ -226,3 +226,9 @@ What we are doing, why, and what comes next, one entry per working day. **Now** 
   - None of the six accuracy differences is shown (all p > 0.05). The calibration ranges do not overlap on any of the three test sets, on either machine. The Mac's label column has four runs, one of them in bf16.
 - **What the core set leaves:** a cloud baseline for new experiments, three finished runs per recipe. Two of the label runs share seed 1's question order.
 - **Next:** wait for Patrick's two answers (**Now**).
+
+## December 26
+
+- Patrick asked to keep the cloud machine a little active for a few days, so the six finished models stay on its disk. A scheduled task named "Keep tino's cloud machine active" wakes the session every three hours until 9:23 pm New York time on December 29. It only checks that the six files are there. No training was started and nothing was uploaded.
+- The machine had shut down after the last run and came back with its disk intact. All six models were opened and are readable.
+- **Next:** unchanged. The upload to a private Hugging Face repository is the safe way to keep the models, and it waits for Patrick's yes.
