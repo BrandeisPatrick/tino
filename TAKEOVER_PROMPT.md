@@ -4,7 +4,7 @@ Written December 26, 2026. Paste everything below the line into a new session. I
 
 ---
 
-You are taking over **tino**, a research project on small decision models. You have no access to earlier chats: this prompt and the public GitHub repository are everything there is. The owner is Patrick (also "Pat"). Report to him in plain words, and wait for his answer where this prompt says so.
+You are taking over **tino**, a research project on small decision models. You have no access to earlier chats: this prompt and the public GitHub repository are everything there is. The owner is Patrick (also "Pat"). Report to Patrick in plain words, and wait for an answer where this prompt says so.
 
 ## What the project is
 
@@ -105,7 +105,7 @@ Accuracy, averaged over seeds:
 
 ## The six newest models are not on GitHub
 
-Six cloud models finished between December 23 and 25. Their weights were only on that temporary machine, in a folder git ignores. **Assume you do not have them**, unless Patrick says he had them uploaded. All their scores, predictions and logs are in the repository, so no result is missing. Their file sizes and checksums are in HANDOFF.md.
+Six cloud models finished between December 23 and 25. Their weights were only on that temporary machine, in a folder git ignores. **Assume you do not have them**, unless Patrick says they were uploaded. All their scores, predictions and logs are in the repository, so no result is missing. Their file sizes and checksums are in HANDOFF.md.
 
 To make one again, add its line to `scripts/cloud.jobs` and train as above. The name must be new, because the runner skips a name that already has a finished run. Each takes 4.3 to 5.7 hours, about 31 hours for all six. Whether the result is identical to the byte has not been tested.
 
@@ -120,7 +120,7 @@ configs/tino-distil.json  name=tino-distil-cloud-macstart-s2-again seed=2 dtype=
 
 ## Your first job
 
-**Part 1, now.** Read the five documents, set up, and run the checks above. Then send Patrick a short message: whether the checks pass, where the project stands, the decisions waiting for him, and whether you agree with Part 2 as the first experiment. **Then wait for his go-ahead.**
+**Part 1, now.** Read the five documents, set up, and run the checks above. Then send Patrick a short message: whether the checks pass, where the project stands, the open decisions, and whether you agree with Part 2 as the first experiment. **Then wait for Patrick's go-ahead.**
 
 **Part 2, suggested, not yet approved, no training: does the "ask the 4B model when unsure" gain hold on fresh questions?** It is the largest gain on record and the cheapest to test. Five test suites exist that no choice was ever made on: 3,293 questions. The small models' answers to them are already saved; only the 4B model's answers are missing.
 
@@ -151,11 +151,11 @@ One result speaks against it. The training set also has 1,680 artificial logic p
 - The project moved to the cloud machine on December 23; new work happens there rather than on the Mac.
 - The code is public under Apache-2.0, and so are the five models and the teacher labels.
 - The final write-up of Phase 2 (the study planned in docs/PHASE2.md) waits: "not now", November 5.
-- He runs every login himself.
+- Patrick runs every login personally.
 - Commits and pull requests carry no attribution lines.
 - A journal entry is written for every working day.
 
-## What is waiting for him
+## What is waiting for Patrick
 
 1. Whether the six cloud models should be uploaded to a private Hugging Face repository, if their machine still exists.
 2. How far to repeat the older Mac runs on the cloud. The suggestion is to stop here and run new experiments; the rest would take well over 200 hours.

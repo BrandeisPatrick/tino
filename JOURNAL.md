@@ -233,7 +233,7 @@ What we are doing, why, and what comes next, one entry per working day. **Now** 
 - Patrick asked to keep the cloud machine a little active for a few days, so the six finished models stay on its disk. A scheduled task named "Keep tino's cloud machine active" wakes the session every three hours until 9:23 pm New York time on December 29. It only checks that the six files are there. No training was started and nothing was uploaded.
 - The machine had shut down after the last run and came back with its disk intact. All six models were opened and are readable.
 - **Next:** unchanged. The upload to a private Hugging Face repository is the safe way to keep the models, and it waits for Patrick's yes.
-- Later that day Patrick asked, for all projects, to commit what we have and the future directions, because another model will read the repositories and take over. He also wants a prompt per project and the sessions archived.
+- Later that day Patrick asked, for all projects, to commit what we have and the future directions, because another model will read the repositories and take over. The request includes a prompt per project and archiving the sessions.
   - [HANDOFF.md](HANDOFF.md) is the handover, with the prompt at its end.
   - The scripts of the collapse probe moved from the temporary machine into `scripts/`. `scripts/cloud_compare.py` now also computes the 4.8-point difference between the Mac's two runs of seed 0.
   - Patrick then asked for the prompt to be fully specific, since the next model starts with zero context. It is [TAKEOVER_PROMPT.md](TAKEOVER_PROMPT.md).

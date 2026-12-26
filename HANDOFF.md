@@ -138,7 +138,7 @@ The same machine also holds the training state of the collapsed run (`20261224-1
 2. **How far should the rerun go?** The two main recipes are done. The Mac's other finished runs would take well over 200 hours here. Suggested: stop, and run new experiments instead.
 3. **Merge to `main`?** Neither unmerged branch has been requested there.
 4. **The weights of 58 other runs** (15.3 GB, the 1.7B models among them) exist only on the Mac. Upload them?
-5. **The final Phase 2 write-up.** On November 5 he said "not now". [docs/insights/](docs/insights/README.md) has the H1 to H6 verdicts to start from.
+5. **The final Phase 2 write-up.** On November 5 Patrick said "not now". [docs/insights/](docs/insights/README.md) has the H1 to H6 verdicts to start from.
 6. **Which new experiment comes first?** See below.
 
 ## Known problems
@@ -162,7 +162,7 @@ The same machine also holds the training state of the collapsed run (`20261224-1
 - December 23: rerun on the cloud machine and work from there.
 - December 2: the five models, the teacher labels and the code are public (Apache-2.0).
 - November 5: the final Phase 2 write-up waits ("not now").
-- He runs every login himself. Commits and pull requests carry no attribution lines.
+- Patrick runs every login personally. Commits and pull requests carry no attribution lines.
 - December 26: hand the project over, with everything in this repository.
 
 ## Future directions
