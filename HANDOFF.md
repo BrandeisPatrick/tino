@@ -85,7 +85,7 @@ Accuracy on three test sets: decision-v7 (sources seen in training), transfer-v4
 | Qwen3-4B teacher, not fine-tuned | – | 0.775 | 0.745 | 0.672 |
 
 1. **An adapter does as well as a full fine-tune,** in a 43 MB file.
-2. **Training on a teacher's probabilities buys honest confidence, not accuracy.** This repeated on the cloud: calibration error on new sources is 0.04 to 0.06 against 0.12 to 0.18, and accuracy is about the same.
+2. **Training on a teacher's probabilities buys honest confidence, not accuracy.** This repeated on the cloud: calibration error on new sources is 0.04 to 0.06 against 0.12 to 0.18, and accuracy is about the same. These are the errors before a temperature is fitted. Fitting one brings the label recipe to 0.05 to 0.08 and the teacher recipe to 0.04 to 0.09, so the gap mostly disappears, as it did on the Mac.
 3. **Asking the 4B model only when the small one is unsure** adds 4.7 to 10.3 points on new sources. This is the largest gain found and it needs no training. It was found after the runs, so it needs a fresh test.
 4. **1.7B gains 3 to 13 points** over 0.6B on suites nobody tuned on.
 5. **More questions from the same sources no longer help:** 15 times the data gave +12 points on trained sources and +2 on new ones.
@@ -98,11 +98,13 @@ Details: [RESEARCH.md](RESEARCH.md), [docs/PHASE2.md](docs/PHASE2.md), [docs/ins
 
 Six runs finished and one collapsed. Three finished runs have a Mac partner with the same seed and starting weights. They differ from it by +0.2, -0.7 and -0.3 points on the three test sets, with mixed signs, so no gap between the machines is shown. For the label recipe one is not excluded: its cloud runs average 3.1 points lower on transfer-v4. **Train both sides of a new comparison on the same machine.**
 
-## The six finished cloud models: they exist only on one temporary machine
+## The six finished cloud models: in a private repository
 
-They are in `checkpoints/`, which git ignores, on the cloud machine of the session that made them. **They are not on the Hub, not on the Mac and not in git. They are lost when that machine is released, which archiving its session does.** Patrick has been asked about uploading them to a private repository and has not answered. Do not upload them without a yes, and do not commit them: this repository is public.
+Since December 28 they are in a **private** Hugging Face repository on Patrick's account, `BrandeisPatrick/tino-cloud-runs` (revision `ba58d6fb`), one folder per run id with the model, its tokenizer, and the run record under `run/`. `SHA256SUMS` there lists every file. Patrick approved this; making it public is a separate decision. The five released models were not touched.
 
-If they are gone, no result is lost. Every score, per-question prediction, config and log is in `runs/<id>/`. Only re-scoring or using these exact models needs the weights. Making them again takes about 31 hours of training for all six. Whether that gives the same bytes has not been tested; a resumed run did repeat its log lines exactly.
+To get one: `hf download BrandeisPatrick/tino-cloud-runs --include "<run id>/*" --local-dir checkpoints/cloud-runs`, signed in to Patrick's account, then `Decider.load("checkpoints/cloud-runs/<run id>")`. The `tino` cloud environment is signed in already, but its network must also allow the download host `cdn-lfs-us-1.hf.co`.
+
+No result depends on them. Every score, per-question prediction, config and log is in `runs/<id>/`. Only re-scoring or using these exact models needs the weights. Making them again takes about 31 hours of training for all six. Whether that gives the same bytes has not been tested; a resumed run did repeat its log lines exactly.
 
 Path: `checkpoints/<run id>/publish/model.safetensors`. Each file is 42,513,432 bytes, and each `publish` folder is 52 MB with its tokenizer and config. The adapter needs `Qwen/Qwen3-0.6B-Base` at revision `da87bfb6`.
 
@@ -134,7 +136,7 @@ The same machine also holds the training state of the collapsed run (`20261224-1
 
 ## Decisions waiting for Patrick
 
-1. **Upload the six cloud models** to a private Hugging Face repository? This has to be settled before the machine is released.
+1. (Settled on December 28: the six cloud models are uploaded, privately.)
 2. **How far should the rerun go?** The two main recipes are done. The Mac's other finished runs would take well over 200 hours here. Suggested: stop, and run new experiments instead.
 3. **Merge to `main`?** Neither unmerged branch has been requested there.
 4. **The weights of 58 other runs** (15.3 GB, the 1.7B models among them) exist only on the Mac. Upload them?
@@ -164,10 +166,11 @@ The same machine also holds the training state of the collapsed run (`20261224-1
 - November 5: the final Phase 2 write-up waits ("not now").
 - Patrick runs every login personally. Commits and pull requests carry no attribution lines.
 - December 26: hand the project over, with everything in this repository.
+- December 28: one repository per research project, no separate private one; private models and data go to Hugging Face.
 
 ## Future directions
 
-In the order suggested. Mac hours are for three seeds of one 0.6B recipe; on the cloud machine allow about twice that, and as much again for a baseline whose weights are needed, if the six models are gone.
+In the order suggested. Mac hours are for three seeds of one 0.6B recipe; on the cloud machine allow about twice that, and as much again for a baseline whose weights are needed (the six cloud models can serve as baselines on the cloud machine).
 
 1. **Confirm the 4B helper on the never-seen suites** (no training), then build it into `tino/api.py`. Finding 3 is the largest gain on record and has not been confirmed. The small models' answers on those suites are saved in `runs/20261104-064327-suite-eval-phase2/`; only the 4B model's are missing. About 20 minutes on the Mac. On Linux the teacher prompt has to be ported to PyTorch first; perhaps one to two hours of computing, not tried.
 2. **Many kinds of policy instead of eight** (about 8 h, plus writing a generator). Train on many, test on held-out ones. Finding 6 is the reason. One result speaks against it: the training set's 1,680 artificial logic policies come in 60 shapes, and on unseen shapes the 0.6B label recipe is still at chance (47 to 49%). So score the released model on the new test before training anything.

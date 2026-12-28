@@ -126,6 +126,7 @@ Six runs of the two main recipes have now finished here (December 25), three wit
 |---|---|---|
 | Accuracy | 0.592 to 0.623 | 0.609 to 0.624 |
 | Raw calibration error | 0.124 to 0.183 | 0.042 to 0.063 |
+| Calibration error after the fitted temperature | 0.053 to 0.077 | 0.042 to 0.089 |
 | Fitted temperature | 1.67 to 2.05 | 0.76 to 0.90 |
 
 **Cloud against Mac.** The three matched pairs differ by +0.2 points on decision-v7, -0.7 (-2.3 to +0.9) on transfer-v4 and -0.3 (-1.5 to +0.8) on transfer-v9, with mixed signs, so they show no gap. Over all runs the label recipe is still 3.1 and 2.4 points lower on the two new-source sets, against 0.7 and 0.4 for the teacher recipe (both recipes together: p = 0.07 and 0.05 when whole runs are shuffled). Only one label pair has scores, because the other one's cloud run collapsed, so a gap for that recipe is not excluded. New comparisons should train both sides on the same machine.

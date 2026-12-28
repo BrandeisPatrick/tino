@@ -96,16 +96,16 @@ Accuracy, averaged over seeds:
 | Qwen3-4B itself, not fine-tuned | – | 77.5% | 74.5% | 67.2% |
 
 1. A 43 MB adapter does as well as training all the weights (2 GB).
-2. The teacher recipe makes confidence honest without changing accuracy. Calibration error on transfer-v4 is 4 to 6 points against 12 to 18. This was repeated on the cloud machine.
+2. The teacher recipe makes confidence honest without changing accuracy. Calibration error on transfer-v4 is 4 to 6 points against 12 to 18, before a temperature is fitted. This was repeated on the cloud machine. Fitting a temperature on held-out questions, which tino does by default, brings the label recipe to 5 to 8 points, about level with the teacher recipe (4 to 9).
 3. The largest gain found needs no training: let the small model answer, and ask the 4B model only when it is unsure. That adds 4.7 to 10.3 points on new sources. It was found after the fact and still has to be confirmed on fresh questions (Part 2 of your first job).
 4. Fifteen times more questions from the same sources add 12 points on those sources and only 2 on new ones.
 5. The label recipe does well on kinds of policy it trained on (71 to 100% on the test set) and badly on kinds it did not (deadline 32 to 39%, authorization 58 to 74%).
 6. Cloud and Mac runs that share a seed and starting weights show no clear difference. The label recipe averages 3.1 points lower on the cloud, so train both sides of any comparison on the same machine.
 7. Single runs are noisy: the Mac trained one seed twice, changing only the number precision, and the two differ by 4.8 points on transfer-v4.
 
-## The six newest models are not on GitHub
+## The six newest models are in a private repository
 
-Six cloud models finished between December 23 and 25. Their weights were only on that temporary machine, in a folder git ignores. **Assume you do not have them**, unless Patrick says they were uploaded. All their scores, predictions and logs are in the repository, so no result is missing. Their file sizes and checksums are in HANDOFF.md.
+Six cloud models finished between December 23 and 25. Since December 28 their weights are in a private Hugging Face repository on Patrick's account, `BrandeisPatrick/tino-cloud-runs`, one folder per run. You need Patrick's sign-in to download them, and the network must allow `cdn-lfs-us-1.hf.co`. **If you cannot open it, ask Patrick; do not train them again just to have them.** All their scores, predictions and logs are in the repository, so no result is missing. Their file sizes and checksums are in HANDOFF.md.
 
 To make one again, add its line to `scripts/cloud.jobs` and train as above. The name must be new, because the runner skips a name that already has a finished run. Each takes 4.3 to 5.7 hours, about 31 hours for all six. Whether the result is identical to the byte has not been tested.
 
@@ -154,10 +154,11 @@ One result speaks against it. The training set also has 1,680 artificial logic p
 - Patrick runs every login personally.
 - Commits and pull requests carry no attribution lines.
 - A journal entry is written for every working day.
+- One repository per research project, no separate private one. Private models and data go to Hugging Face (December 28).
 
 ## What is waiting for Patrick
 
-1. Whether the six cloud models should be uploaded to a private Hugging Face repository, if their machine still exists.
+1. (Settled on December 28: the six cloud models are uploaded, privately.)
 2. How far to repeat the older Mac runs on the cloud. The suggestion is to stop here and run new experiments; the rest would take well over 200 hours.
 3. Whether to merge this branch into `main`, and also `claude/modest-goldberg-iqs7zf` (December 2, new model cards and social images): https://github.com/BrandeisPatrick/tino/tree/claude/modest-goldberg-iqs7zf
 4. Whether to upload the weights of 58 other runs (15.3 GB, including all 1.7B models), which exist only on the Mac.

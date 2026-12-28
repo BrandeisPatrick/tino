@@ -1,4 +1,9 @@
 {
  "local_dir": "checkpoints/20261224-015211-tino-adapter-cloud-ck-s1/publish",
- "published": null
+ "published": null,
+ "private_copy": {
+  "repo": "BrandeisPatrick/tino-cloud-runs",
+  "revision": "ba58d6fb566259de9a4b4254be7cb46292051224",
+  "folder": "20261224-015211-tino-adapter-cloud-ck-s1"
+ }
 }

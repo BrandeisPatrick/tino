@@ -2,15 +2,16 @@
 
 What we are doing, why, and what comes next, one entry per working day. **Now** is kept current, and new entries go at the end. Earlier days (October 21–29) are told in [docs/TIMELINE.md](docs/TIMELINE.md). Per-run facts are in [runs/INDEX.md](runs/INDEX.md). Results and their significance tests are in [RESEARCH.md](RESEARCH.md) and [docs/PHASE2.md](docs/PHASE2.md).
 
-## Now (December 26)
+## Now (December 28)
 
 - **The core set is rerun on the cloud machine; nothing is running.** On December 23 Patrick asked to rerun everything on the cloud computer and work from there. `scripts/train_torch.py` is the PyTorch version of `scripts/train.py`; `scripts/cloud_queue.py` runs the jobs in [`scripts/cloud.jobs`](scripts/cloud.jobs) in legs of about 95 minutes, because the machine is temporary. Seven runs of the two main 0.6B recipes were made: six finished and one collapsed. [`scripts/cloud_compare.py`](scripts/cloud_compare.py) compares them with the Mac's ([numbers](docs/cloud_compare.json)); the account is under December 25 below.
-  - **The main result repeats:** training on the 4B teacher's probabilities fixes overconfidence and does not change accuracy, on every cloud run as on every Mac run.
+  - **The main result repeats:** training on the 4B teacher's probabilities fixes overconfidence and does not change accuracy, on every cloud run as on every Mac run. As on the Mac, fitting a temperature closes most of that gap for the label recipe.
   - **No gap between the machines is shown, but one is not excluded for the label recipe.** The three matched pairs differ by +0.2, -0.7 and -0.3 points on average, with mixed signs. Over all runs the label recipe is 3.1 points lower here on transfer-v4 and 2.4 on transfer-v9; the teacher recipe is 0.7 and 0.4 lower.
   - **So train both sides of any new comparison on the same machine,** and do not average cloud and Mac runs of the label recipe.
   - **Seed 2 of the label recipe collapsed here.** That start is fragile in either precision (2 of 8 attempts failed). The trainer now ends a collapsed run at its first evaluation.
 - **The project is being handed over to another model** (December 26). [HANDOFF.md](HANDOFF.md) is the place to start. Training is paused.
-- **Waiting for Patrick:** whether to rerun more of the 62 Mac runs (suggested: no, go on to new experiments), and whether to upload the cloud models. The six finished ones (52 MB each) are only in `checkpoints/` on the cloud machine's temporary disk. Until December 29 a scheduled check wakes that machine every three hours (December 26 below); this lowers the risk of losing them but does not remove it.
+- **Waiting for Patrick:** whether to rerun more of the 62 Mac runs (suggested: no, go on to new experiments).
+- **The six cloud models are saved** (December 28) in the private Hugging Face repository `BrandeisPatrick/tino-cloud-runs`. They are also still in `checkpoints/` on the cloud machine's temporary disk.
 - **On the Mac nothing is running.** The Phase 2 queue and the generative arm finished on November 5; the queue's log is archived in [docs/queue/](docs/queue/).
 - **The project is public.** Since December 2 the five released models and the teacher-labels dataset are public on the Hugging Face Hub, at the same revisions as before. The repository carries an Apache-2.0 [LICENSE](LICENSE). The README is rewritten as "train your own decision model on a Mac mini", in English ([README.md](README.md)) and Chinese ([README_zh.md](README_zh.md)), with figures built from the run records by `scripts/readme_figures.py`. Keep the two READMEs in step.
 - **New analysis, December 23:** [docs/insights/](docs/insights/README.md) holds what the finished runs say beyond the planned tests, a verdict on H1–H6, two new inference probes, and a priced list of next experiments. It is exploratory. The final write-up below can start from it.
@@ -240,3 +241,10 @@ What we are doing, why, and what comes next, one entry per working day. **Now** 
   - **A correction that changes the suggested order.** docs/insights said the training set has only eight rule templates. It has eight kinds of everyday policy and also 1,680 artificial logic policies in 60 shapes, and on unseen shapes the 0.6B label recipe is at chance. That weakens the case for the many-templates experiment, so the first suggestion is now to confirm the 4B helper on the never-seen suites, which needs no training.
   - Found on the way: the branch `claude/modest-goldberg-iqs7zf` (December 2, 25 commits) was never merged. It holds the new model cards, which are live on the Hub.
   - **Archiving the cloud session releases its machine, and the six models with it.** The upload has to be decided first.
+
+## December 28
+
+- Patrick approved uploading the six finished cloud models to a private Hugging Face repository, and set the rule for all projects: one repository per research project, no separate private one, and private models and data go to Hugging Face.
+- Created `BrandeisPatrick/tino-cloud-runs`, private, at revision `ba58d6fb`: 121 files from the six runs (model, tokenizer, settings, scores, predictions, logs), a description and a checksum list. Each run's `checkpoint.json` records it under `private_copy`. The five released models were not touched, and the originals are still on the machine.
+- Checked: the repository is private, and the checksum Hugging Face records for each file equals the original's, for all 123. Downloading the files back failed at first because the environment's network does not allow the host `cdn-lfs-us-1.hf.co`.
+- Corrected in the handover and the prompt: the teacher recipe's lower calibration error (0.04 to 0.06 against 0.12 to 0.18) is measured before a temperature is fitted. After fitting, the label recipe is at 0.05 to 0.08 and the teacher recipe at 0.04 to 0.09. The journal said this for the Mac on November 4; the handover had left it out.

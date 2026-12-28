@@ -34,7 +34,7 @@ The rule: nothing about an experiment lives only on a laptop or in a chat. Every
 | Thing | Where | How it is pinned |
 |---|---|---|
 | Code, configs, run records, write-ups | GitHub `BrandeisPatrick/tino` | every run's `provenance.json` records the commit it ran from; training refuses to start from uncommitted code |
-| Model weights | public Hugging Face repos `BrandeisPatrick/tino-*` (new uploads start private; see `scripts/publish.py`) | `runs/<id>/checkpoint.json` records the repo and revision; `docs/MODELS.md` lists them |
+| Model weights | public Hugging Face repos `BrandeisPatrick/tino-*` (new uploads start private; see `scripts/publish.py`) | `runs/<id>/checkpoint.json` records the repo and revision; `docs/MODELS.md` lists them. The six cloud models are in the private `BrandeisPatrick/tino-cloud-runs`, one folder per run |
 | Training and evaluation data | `jaredpalmer/kev-suites` on the Hub | revision `cc4bac80` in `tino/data.py`; every file's SHA-256 is checked against the suite's manifest on load |
 | Teacher labels | public dataset `BrandeisPatrick/tino-teacher-labels` | revision `31e5bfd7`; the manifest records the teacher, its revision, the prompt hash and the fitted temperature; student configs pin the revision |
 | Training metrics while running | the run directory (always); Weights & Biases when the machine is logged in | `tino/track.py` |
