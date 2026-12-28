@@ -1,6 +1,6 @@
 # Phase 3: two routes to a small decision model
 
-**Status, December 28, 2026: approved by Patrick as a whole ("Approve, don't start"), not started. Nothing here has run, and nothing runs before Patrick says to start.** This is the second version. Two independent AI critics back it. The first version, a transfer study, is in this file's history; it is now the side study. The evidence is in [docs/review/](review/README.md). How to build it, task by task, is in [PHASE3_BUILD.md](PHASE3_BUILD.md). New to the project? Start at [START_HERE.md](../START_HERE.md).
+**Status, December 28, 2026: approved by Patrick as a whole ("Approve, don't start"), not started. Nothing here has run, and nothing runs before Patrick says to start.** This is the second version. Two independent AI critics back it. The first version, a transfer study, is in this file's history; it is now the side study. The evidence is in [docs/review/](../docs/review/README.md). How to build it, task by task, is in [work/build.md](../work/build.md). New to the project? Start at [HANDOFF.md](../HANDOFF.md).
 
 ## Question
 
@@ -69,14 +69,14 @@ In simulation a true 3-point gap is found at least 85% of the time at Tino's run
 
 ## Data
 
-Every source is pinned to a version, with its stated licence and what to watch for, in [phase3_sources.json](phase3_sources.json).
+Every source is pinned to a version, with its stated licence and what to watch for, in [sources.json](sources.json).
 
 - **Usual 10:** AG News, TREC, SST-5, IMDB, Yelp, Amazon reviews, BANKING77, BoolQ, DBpedia, MultiNLI.
 - **Varied 22:** the last four above, with SNLI, TabFact, SQuAD 2.0, QuAC, Circa, CosmosQA, Social IQa, MASSIVE, Amazon ESCI, CFPB complaints, Civil Comments, GoEmotions, Measuring Hate Speech, HelpSteer2, HelpSteer3, LEDGAR, UNFAIR-ToS, RuleTaker.
 - **Open test, 8 × 625:** CLINC150, HateXplain, ARC, CommonsenseQA, MMLU, SciQ, PAWS, TweetEval offensive.
 - **Locked test, 8 × 625, opened once:** WANLI, CaseHOLD, MedMCQA, PubMedQA, StrategyQA, DICES, Schema-Guided Dialogue, Moral Stories. GPT-3 wrote WANLI from MultiNLI examples, so it counts as a trained kind of question.
 - `kev-suites` question wording was generated with an AI coding assistant whose model is not named, and six of its ten sources state no usable licence. The wording is rebuilt from templates written by people; Patrick approved this with the plan.
-- Left out: procedural-typed-decisions (written with Claude), assay-synthetic, VitaminC, DynaSent, Aegis 2.0. Reasons in [data_provenance.md](review/data_provenance.md). Nothing Claude wrote may train a model.
+- Left out: procedural-typed-decisions (written with Claude), assay-synthetic, VitaminC, DynaSent, Aegis 2.0. Reasons in [data_provenance.md](../docs/review/data_provenance.md). Nothing Claude wrote may train a model.
 
 ## The 18 proposed methods
 
@@ -103,7 +103,7 @@ Why some runs are repeated at full size: in Tino's 4,000-question runs full tuni
 
 ## What is a hard question
 
-One the small model gets wrong and a bigger model gets right. The sign used is the small model's own confidence after one temperature. The fair rival is random asking at the same rate within each source. The numbers from Tino's saved answers are in [tino_recheck.md](review/tino_recheck.md).
+One the small model gets wrong and a bigger model gets right. The sign used is the small model's own confidence after one temperature. The fair rival is random asking at the same rate within each source. The numbers from Tino's saved answers are in [tino_recheck.md](../docs/review/tino_recheck.md).
 
 ## Side study: does one category carry over?
 

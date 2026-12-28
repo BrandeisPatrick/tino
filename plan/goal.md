@@ -1,6 +1,6 @@
 # Goal
 
-**Approved by Patrick on December 28, 2026: "Approve, don't start". Not started.** Only Patrick changes this page. The full plan is [docs/PHASE3.md](docs/PHASE3.md).
+**Approved by Patrick on December 28, 2026: "Approve, don't start". Not started.** Only Patrick changes this page. The full plan is [plan/design.md](design.md).
 
 - **Question:** which makes the better small decision model, an ordinary LLM (a decoder) turned into one, or an encoder trained directly? And how good a one can we build?
 - **Result we want:** a paper with a controlled comparison and the evidence review inside, and our own recipe.

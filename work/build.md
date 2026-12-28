@@ -1,12 +1,12 @@
 # How to build Phase 3
 
-**Status, December 28, 2026: the plan is approved, the start is not. Nothing below has been started.** What and why is in [PHASE3.md](PHASE3.md). This file is how. Names of new files are suggestions. Lines marked *suggested* are not part of the approved plan; the choice is open until it is written here as decided.
+**Status, December 28, 2026: the plan is approved, the start is not. Nothing below has been started.** What and why is in [plan/design.md](../plan/design.md). This file is how. Names of new files are suggestions. Lines marked *suggested* are not part of the approved plan; the choice is open until it is written here as decided.
 
 ## Before anything
 
-1. Look in [START_HERE.md](../START_HERE.md) for Patrick's word to start step 1. Without it, stop.
+1. Look in [HANDOFF.md](../HANDOFF.md) for Patrick's word to start step 1. Without it, stop.
 2. The question wording is settled: Patrick approved replacing it with templates written by people. No `kev-suites` wording is used for training.
-3. Run the five setup checks in [TAKEOVER_PROMPT.md](../TAKEOVER_PROMPT.md) ("Set up and check"). All passed on December 28.
+3. Run the five setup checks in [work/README.md](README.md) ("Set up and check"). All passed on December 28.
 
 ## What exists and what has to change
 
@@ -26,7 +26,7 @@ No rented computer. Each task ends with a check. Do not start the next one until
 
 ### A. The question files
 
-**Make** `scripts/build_phase3_data.py`. It reads [phase3_sources.json](phase3_sources.json), loads each source at its pinned version, and writes one JSON line per question in the `kev-suites` shape that `tino/format.py` already reads:
+**Make** `scripts/build_phase3_data.py`. It reads [plan/sources.json](../plan/sources.json), loads each source at its pinned version, and writes one JSON line per question in the `kev-suites` shape that `tino/format.py` already reads:
 
 ```json
 {"state": {"text": "..."},
@@ -50,7 +50,7 @@ Files with rows from sources without a usable licence are not committed and not 
 
 ### B. The question wording
 
-Use templates written by people, cut by code and **never reworded, by you or any model**: PromptSource, Super-NaturalInstructions and FLAN, pinned in [phase3_sources.json](phase3_sources.json). Which source has which kind is in [data_provenance.md](review/data_provenance.md). LEDGAR, HelpSteer2, HelpSteer3 and CFPB have no human question sentence, so **Patrick writes one for each.**
+Use templates written by people, cut by code and **never reworded, by you or any model**: PromptSource, Super-NaturalInstructions and FLAN, pinned in [plan/sources.json](../plan/sources.json). Which source has which kind is in [data_provenance.md](../docs/review/data_provenance.md). LEDGAR, HelpSteer2, HelpSteer3 and CFPB have no human question sentence, so **Patrick writes one for each.**
 
 **Check:** a table with every source, its template, the template's file, and the date of its last edit. A person reads three rendered questions per source.
 
@@ -89,7 +89,7 @@ What this means:
 
 ### E. Scoring and the claim rule
 
-**Make** `scripts/phase3_eval.py` (all scores in [PHASE3.md](PHASE3.md), per source, then every source counting the same) and `scripts/phase3_compare.py` (the claim rule, word for word).
+**Make** `scripts/phase3_eval.py` (all scores in [plan/design.md](../plan/design.md), per source, then every source counting the same) and `scripts/phase3_compare.py` (the claim rule, word for word).
 
 **Check on made-up runs, before any real one:** with no gap planted, claims come out in at most 5% of 1,000 tries. With a 3-point gap, the share found is close to [`scripts/phase3_power.py`](../scripts/phase3_power.py). A model that always gives the same answer cannot win on consistency. A collapsed run is found and handled as the rule says.
 
@@ -103,7 +103,7 @@ Untrained Qwen3 at 0.6B, 1.7B and 4B, read four ways, and the four published mod
 
 About 4 hours each on the cloud machine, one at a time, full pipeline at 4,200 questions. *Suggested:* Ettin encoder with an adapter, Ettin decoder with an adapter, Qwen3-0.6B with an adapter and head, Qwen3-0.6B with an adapter and letters. They show that the pipeline works. **No claim is made from them.**
 
-**Check:** each beats the commonest answer on its own sources, and each run folder is complete ([TRACKING.md](TRACKING.md)).
+**Check:** each beats the commonest answer on its own sources, and each run folder is complete ([TRACKING.md](../docs/TRACKING.md)).
 
 **Then stop.** Report to Patrick: what was built, the checks, the guess levels, the baselines, and what step 2 needs.
 
@@ -144,12 +144,6 @@ Settle these in step 1, write the choice here with a reason, and do it before th
 5. **The compressed form of the untrained 32B.** The source file names one candidate.
 6. **The four practice runs** (task G).
 
-## Traps found so far
+## Traps
 
-- `huggingface.co/api/.../refs/convert/parquet` gives 404 from the cloud machine. The same files load by the commit in the source file.
-- `datasets-server.huggingface.co` is blocked there.
-- TabFact and QuAC are long: about 92% of their questions fit 1,024 Qwen tokens. In HelpSteer3 only about 40% fit. The 17 other sources counted so far are at 97% or more. Not counted yet: CFPB, DICES, Amazon ESCI, Civil Comments, and the usual short ones.
-- The public test splits of CommonsenseQA and MedMCQA have no answers.
-- **The cloud machine's processor changes between days, and with it the speed.** With `amx_bf16` in `lscpu`, half precision (bf16) was about twice as fast as full precision (fp32). Without it, about five times slower. Look before choosing `dtype`, and keep one precision for both sides of a comparison.
-- Seed 2 of the old label recipe collapses in 2 of 8 tries. Watch the first evaluation: a log-loss equal to guessing means collapse.
-- `transfer-v9` contains all of `transfer-v4`, and both have been read many times. Do not use them for a new claim.
+They are in [HANDOFF.md](../HANDOFF.md), under Traps. Add new ones there.

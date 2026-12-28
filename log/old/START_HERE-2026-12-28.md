@@ -1,5 +1,7 @@
 # Start here
 
+> **Out of date since later on December 28, 2026.** The current page is [HANDOFF.md](../../HANDOFF.md).
+
 For anyone, person or AI agent, who picks up **tino** with no earlier context. Written December 28, 2026.
 
 > **Approved, not started.** On December 28, 2026, Patrick, the owner, approved the plan below as a whole, in these words: "Approve, don't start". **So launch nothing yet:** no training (practice runs included), no building of step 1, no rented computer, no paid service, no upload of models, no pull request and no merge. The start needs a new word from Patrick.
@@ -24,10 +26,10 @@ flowchart LR
 
 | | State on December 28, 2026 |
 |---|---|
-| Phase 1 and 2: 107 recorded runs of Qwen3-0.6B and 1.7B | **Done.** Results in [HANDOFF.md](HANDOFF.md) |
-| Evidence review: 119 papers, 89 data sets, closest studies | **Done, first pass.** One AI reader per paper, no second reader. [docs/review/](docs/review/README.md) |
-| Recheck of every headline number, and the five setup checks | **Done, all pass.** [docs/review/tino_recheck.md](docs/review/tino_recheck.md) |
-| Phase 3 plan, second version | **Approved December 28, not started.** [docs/PHASE3.md](docs/PHASE3.md), and in short [GOAL.md](GOAL.md) |
+| Phase 1 and 2: 107 recorded runs of Qwen3-0.6B and 1.7B | **Done.** Results in [HANDOFF.md](HANDOFF-2026-12-26.md) |
+| Evidence review: 119 papers, 89 data sets, closest studies | **Done, first pass.** One AI reader per paper, no second reader. [docs/review/](../../docs/review/README.md) |
+| Recheck of every headline number, and the five setup checks | **Done, all pass.** [docs/review/tino_recheck.md](../../docs/review/tino_recheck.md) |
+| Phase 3 plan, second version | **Approved December 28, not started.** [docs/PHASE3.md](../../plan/design.md), and in short [GOAL.md](../../plan/goal.md) |
 | Phase 3 code, data, runs, results | **Not started.** Nothing exists yet |
 
 What the finished runs say, in short:
@@ -42,14 +44,14 @@ What the finished runs say, in short:
 
 | | State |
 |---|---|
-| The plan in [docs/PHASE3.md](docs/PHASE3.md) | **Approved** December 28, as a whole |
+| The plan in [docs/PHASE3.md](../../plan/design.md) | **Approved** December 28, as a whole |
 | Replacing the training questions' wording, which came from an AI coding assistant, with templates written by people | **Approved** December 28, as part of the plan |
 | Starting step 1: code, data and four practice runs on the cloud machine | **Waiting.** "Don't start" |
 | Each later step, and any spending | **Waiting.** One yes per step |
 | Uploading the six cloud models to a private place | **Waiting.** They exist only on another session's temporary machine, whose keep-alive ends on **December 29, 9:23 pm New York time**. Their scores and predictions are already in this repository |
 | One question sentence each for LEDGAR, HelpSteer2, HelpSteer3 and CFPB, in Patrick's own words | **Needed** in step 1 |
 
-An answer to one is not an answer to the others. When Patrick answers, write it here and in **Now** in [JOURNAL.md](JOURNAL.md), with the date.
+An answer to one is not an answer to the others. When Patrick answers, write it here and in **Now** in [JOURNAL.md](../journal.md), with the date.
 
 ## The steps, and what each needs
 
@@ -67,18 +69,18 @@ Every arrow is a stop, the first one included: show the results, then wait for P
 
 ## If you are picking this up
 
-1. Read, in this order: this page, [CLAUDE.md](CLAUDE.md) (binding rules), **Now** in [JOURNAL.md](JOURNAL.md), [docs/PHASE3.md](docs/PHASE3.md) (what and why), [docs/PHASE3_BUILD.md](docs/PHASE3_BUILD.md) (how, step by step, with checks).
+1. Read, in this order: this page, [CLAUDE.md](../../CLAUDE.md) (binding rules), **Now** in [JOURNAL.md](../journal.md), [docs/PHASE3.md](../../plan/design.md) (what and why), [docs/PHASE3_BUILD.md](../../work/build.md) (how, step by step, with checks).
 2. Work on the branch `bp/eloquent-brown-ovy4dh`, or on the branch your own instructions name, started from it. `main` is far behind.
 3. Look at **What is decided, and what waits for Patrick**. Then:
 
 | If | Do |
 |---|---|
 | Patrick has not said to start (the state today) | Launch nothing. Reading, checking and fixing the documents is fine |
-| Patrick says to start | Start with task A of step 1 in [docs/PHASE3_BUILD.md](docs/PHASE3_BUILD.md). Do the tasks in order; each has a check to pass |
-| Patrick changes the plan | Change [docs/PHASE3.md](docs/PHASE3.md) first, with a journal entry, then the build guide |
+| Patrick says to start | Start with task A of step 1 in [docs/PHASE3_BUILD.md](../../work/build.md). Do the tasks in order; each has a check to pass |
+| Patrick changes the plan | Change [docs/PHASE3.md](../../plan/design.md) first, with a journal entry, then the build guide |
 | You find a paper that does the same comparison | Stop and tell Patrick |
 
-4. At the end of the day: a [JOURNAL.md](JOURNAL.md) entry, **Now** and this page's status table brought up to date, commit, push.
+4. At the end of the day: a [JOURNAL.md](../journal.md) entry, **Now** and this page's status table brought up to date, commit, push.
 
 ## Rules that are easy to break
 
@@ -95,15 +97,15 @@ Every arrow is a stop, the first one included: show the results, then wait for P
 
 | You want | File |
 |---|---|
-| The approved goal, on one page | [GOAL.md](GOAL.md) |
-| The design, the rules, the data, the 18 methods | [docs/PHASE3.md](docs/PHASE3.md) |
-| Build tasks, run lists, checks, open details, traps | [docs/PHASE3_BUILD.md](docs/PHASE3_BUILD.md) |
-| Every data source and model, pinned to a version | [docs/phase3_sources.json](docs/phase3_sources.json) |
-| How likely the design is to find a real gap | [scripts/phase3_power.py](scripts/phase3_power.py) |
-| The papers behind the design | [docs/review/](docs/review/README.md) |
-| What happened each day | [JOURNAL.md](JOURNAL.md) |
-| Earlier results, how to run the current code, the six cloud models | [HANDOFF.md](HANDOFF.md), written December 26 |
-| Every run | [runs/INDEX.md](runs/INDEX.md) |
-| What every other file is | [docs/TRACKING.md](docs/TRACKING.md) |
+| The approved goal, on one page | [GOAL.md](../../plan/goal.md) |
+| The design, the rules, the data, the 18 methods | [docs/PHASE3.md](../../plan/design.md) |
+| Build tasks, run lists, checks, open details, traps | [docs/PHASE3_BUILD.md](../../work/build.md) |
+| Every data source and model, pinned to a version | [docs/phase3_sources.json](../../plan/sources.json) |
+| How likely the design is to find a real gap | [scripts/phase3_power.py](../../scripts/phase3_power.py) |
+| The papers behind the design | [docs/review/](../../docs/review/README.md) |
+| What happened each day | [JOURNAL.md](../journal.md) |
+| Earlier results, how to run the current code, the six cloud models | [HANDOFF.md](HANDOFF-2026-12-26.md), written December 26 |
+| Every run | [runs/INDEX.md](../../runs/INDEX.md) |
+| What every other file is | [docs/TRACKING.md](../../docs/TRACKING.md) |
 
 A separate paper on calibration, made from the finished runs, is kept in a separate repository of Patrick's. It is one case study and not this plan.
