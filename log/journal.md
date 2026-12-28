@@ -302,3 +302,7 @@ What we are doing, why, and what comes next, one entry per working day. **New en
 - **New:** nine [checkpoint pages](../checkpoints/README.md), all proposed; [decisions](decisions.md) and [runs by checkpoint](runs.md); and `scripts/check_repo.py`, which flags an edited locked page, an edited log, private details and broken links. GitHub runs it on every push.
 - **Watch out:** `checkpoints/` was, and still is, also the folder for model weights. Git now ignores everything in it except the pages.
 - **Next:** unchanged. Wait for Patrick: the start of step 1, the nine checkpoints, the three proposed plan changes, and the upload of the six cloud models before December 29, 9:23 pm New York time.
+- **Later the same day Patrick approved the nine checkpoints and the plan changes A, B and C:** "Approve with A, B, C". The answer came through another session, to a question that listed all nine and the three changes and said "Nothing starts either way". So:
+  - [plan/design.md](../plan/design.md) and [plan/sources.json](../plan/sources.json) are at version 2; version 1 of both is in [plan/old/](../plan/old/README.md). The goal did not change.
+  - All nine pages say "approved, not started" and are locked from Question to Pass rule.
+  - Two fresh reviewers check the pages before anything runs. A fix that changes a question, a pass rule, the data or the budget goes to Patrick first.

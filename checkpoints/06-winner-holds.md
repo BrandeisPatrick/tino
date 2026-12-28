@@ -1,6 +1,6 @@
 # 6. Does the winner stay the winner?
 
-**Status: proposed.** December 28, 2026. Patrick has not approved this page, so it binds nobody yet.
+**Status: approved.** Not started. Patrick, December 28, 2026: "Approve with A, B, C".
 
 **When:** step 4, 10 full runs of the Ettin pair and 16 short runs of the 150M pair. **Needs Patrick:** no.
 

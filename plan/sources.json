@@ -1,5 +1,5 @@
 {
- "status": "plan approved December 28, 2026, not started; nothing built from this list yet",
+ "status": "plan approved December 28, 2026, version 2, not started; nothing built from this list yet",
  "checked": "every revision below was reachable on December 28, 2026; rows were not downloaded in full",
  "sources": [
   {
@@ -496,7 +496,7 @@
   {
    "repo": "Qwen/Qwen3-4B-Base",
    "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
-   "use": "bigger size, step 5"
+   "use": "not trained since version 2 of the plan (change C)"
   },
   {
    "repo": "Qwen/Qwen3-4B-Instruct-2507",

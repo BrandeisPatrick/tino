@@ -10,17 +10,80 @@
   },
   {
    "path": "plan/design.md",
-   "version": 1,
+   "version": 2,
    "date": "2026-12-28",
-   "words": "Approve, don't start",
-   "sha256": "65983e687b6305c8a94a08569159a66633752dd094fec77b8fc3cacc27276734"
+   "words": "Approve with A, B, C",
+   "sha256": "a87c663508897b496011f832a37c8cbef8b71e63029c6c6e16f713e065f9c040"
   },
   {
    "path": "plan/sources.json",
+   "version": 2,
+   "date": "2026-12-28",
+   "words": "Approve with A, B, C",
+   "sha256": "a974fe5f01617b0ef1ced89ed0f9678f876151f37970b744f6db49a86aa7e19f"
+  },
+  {
+   "path": "checkpoints/01-question-open.md",
    "version": 1,
    "date": "2026-12-28",
-   "words": "Approve, don't start",
-   "sha256": "5ef622fc50f651f39c75ff9afb4fa0f1122f0e68c03e1e6bd4dcc064c30ad5f2"
+   "words": "Approve with A, B, C",
+   "sha256": "b94e542830eff2af9814c4579d1a7a83418d4c023594b0fa94b0628ea7f3090d"
+  },
+  {
+   "path": "checkpoints/02-test-sharp.md",
+   "version": 1,
+   "date": "2026-12-28",
+   "words": "Approve with A, B, C",
+   "sha256": "c660e33f0d72fe0b371afb1da74a924f18831af53532bcaaf020a3bd7fbe3c77"
+  },
+  {
+   "path": "checkpoints/03-race-fair.md",
+   "version": 1,
+   "date": "2026-12-28",
+   "words": "Approve with A, B, C",
+   "sha256": "767519a34f369142ebc32cbd1fe519904a25fb32df126dcd60f57bbdf7ea8ca3"
+  },
+  {
+   "path": "checkpoints/04-luck-small.md",
+   "version": 1,
+   "date": "2026-12-28",
+   "words": "Approve with A, B, C",
+   "sha256": "1d7d9f4ec76b10b683a22f351eb31551980c4c84497c5907aa3e02851a41c87f"
+  },
+  {
+   "path": "checkpoints/05-route.md",
+   "version": 1,
+   "date": "2026-12-28",
+   "words": "Approve with A, B, C",
+   "sha256": "05504b45333a95feae0d0b4ed526f92768c1e9a81b28f7454f8e54fee6e1edbf"
+  },
+  {
+   "path": "checkpoints/06-winner-holds.md",
+   "version": 1,
+   "date": "2026-12-28",
+   "words": "Approve with A, B, C",
+   "sha256": "a7650600e44c5060c05defd37174c8049f71537f991173995b5831871bbd5319"
+  },
+  {
+   "path": "checkpoints/07-our-recipe.md",
+   "version": 1,
+   "date": "2026-12-28",
+   "words": "Approve with A, B, C",
+   "sha256": "f0fb80c0054529f067080859618cfc707c8ec7536ad3d3705c937df70227aff0"
+  },
+  {
+   "path": "checkpoints/08-carry.md",
+   "version": 1,
+   "date": "2026-12-28",
+   "words": "Approve with A, B, C",
+   "sha256": "4c1114074226cc308c448ab072254e37481f3edbab043be3b14e859e00d00416"
+  },
+  {
+   "path": "checkpoints/09-stranger.md",
+   "version": 1,
+   "date": "2026-12-28",
+   "words": "Approve with A, B, C",
+   "sha256": "64cba12345d17eab6b3481318467a1e5894147b5a43e804bc75142f5907bb61c"
   }
  ]
 }

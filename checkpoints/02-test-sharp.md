@@ -1,6 +1,6 @@
 # 2. Can our test tell a good model from a bad one?
 
-**Status: proposed.** December 28, 2026. Patrick has not approved this page, so it binds nobody yet.
+**Status: approved.** Not started. Patrick, December 28, 2026: "Approve with A, B, C".
 
 **When:** step 1, tasks A, E and F of the [build guide](../work/build.md). **Needs Patrick:** no, unless it fails.
 

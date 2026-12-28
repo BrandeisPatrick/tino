@@ -2,7 +2,7 @@
 
 The present state of tino, for anyone who takes over with only this repository. Kept current; brought up to date December 28, 2026. The rules are in [AGENTS.md](AGENTS.md).
 
-> **Nothing may be started.** On December 28 Patrick, the owner, approved the plan with the words "Approve, don't start". Starting any step needs a new word from Patrick, the free first step included.
+> **Nothing may be started.** On December 28 Patrick, the owner, approved the plan ("Approve, don't start"), then the checkpoints and three plan changes ("Approve with A, B, C"). Neither is a start. Starting any step needs a new word from Patrick, the free first step included.
 
 ## Where we are
 
@@ -14,7 +14,7 @@ flowchart LR
     S1 --> S2["2. Pilot<br/>64 runs"]
     S2 --> S3["3. Two routes<br/>128 runs"]
     S3 --> S4["4. Our recipe,<br/>locked test<br/>94 runs"]
-    S4 --> S5["5. Bigger sizes<br/>6 runs"]
+    S4 --> S5["5. Bigger size<br/>6 runs"]
     S5 --> S6["6. Side study<br/>80 runs"]
 ```
 
@@ -22,8 +22,8 @@ flowchart LR
 |---|---|
 | Phases 1 and 2: 107 recorded runs, smoke tests and stopped runs included | Done |
 | Evidence review: 119 papers, 89 data sets | First pass done, one AI reader per paper: [docs/review/](docs/review/README.md) |
-| Goal and design | Approved, locked: [plan/goal.md](plan/goal.md), [plan/design.md](plan/design.md) |
-| Research checkpoints | Nine **proposed**, none approved: [checkpoints/](checkpoints/README.md) |
+| Goal and design | Approved, locked: [plan/goal.md](plan/goal.md), and version 2 of [plan/design.md](plan/design.md) |
+| Nine research checkpoints | Approved, locked, not started: [checkpoints/](checkpoints/README.md) |
 | Phase 3 code, data, runs, paper text | Not started. Nothing exists yet |
 
 What the finished runs say, in short. Numbers and tests are in [RESEARCH.md](RESEARCH.md), [docs/insights/](docs/insights/README.md) and the recheck in [docs/review/tino_recheck.md](docs/review/tino_recheck.md).
@@ -39,7 +39,7 @@ What the finished runs say, in short. Numbers and tests are in [RESEARCH.md](RES
 | If | Do |
 |---|---|
 | Patrick has not said to start (**today**) | Launch nothing. Reading, checking and fixing documents is fine |
-| Patrick approves checkpoints or plan changes | Follow the drift rules in [AGENTS.md](AGENTS.md): record the words, lock the page, or write a new version |
+| Patrick approves a change to a locked page | Follow the drift rules in [AGENTS.md](AGENTS.md): record the words, lock the page, or write a new version |
 | Patrick says to start step 1 | Do task A of [work/build.md](work/build.md), then the others in order. Each has a check to pass |
 | You find a paper with the same comparison | Stop and tell Patrick |
 
@@ -48,11 +48,10 @@ Work on the branch `bp/eloquent-brown-ovy4dh`, or on the branch your own instruc
 ## Waiting for Patrick
 
 1. The word to start step 1. Every later step and any spending needs its own yes.
-2. The nine proposed checkpoints, and three proposed plan changes: A on [page 5](checkpoints/05-route.md), B on [page 7](checkpoints/07-our-recipe.md), C on [page 8](checkpoints/08-carry.md).
-3. A private upload of the six cloud models (see What still runs).
-4. A PDF of preprint 202612.0605, which our machines cannot open.
-5. In step 1: one question sentence each for LEDGAR, HelpSteer2, HelpSteer3 and CFPB, in Patrick's own words.
-6. Before submission: an account on the conference's submission site. Approval can take two weeks.
+2. A private upload of the six cloud models (see What still runs).
+3. A PDF of preprint 202612.0605, which our machines cannot open.
+4. In step 1: one question sentence each for LEDGAR, HelpSteer2, HelpSteer3 and CFPB, in Patrick's own words.
+5. Before submission: an account on the conference's submission site. Approval can take two weeks.
 
 Older, not urgent: whether to upload the weights of 58 other runs (15.3 GB, all 1.7B models among them), which exist only on the Mac; whether to merge this work and `claude/modest-goldberg-iqs7zf` (new model cards, December 2) into `main`; the final Phase 2 write-up ("not now", November 5).
 

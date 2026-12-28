@@ -1,6 +1,6 @@
 # 5. Which route wins?
 
-**Status: proposed.** December 28, 2026. Patrick has not approved this page, so it binds nobody yet.
+**Status: approved.** Not started. Patrick, December 28, 2026: "Approve with A, B, C".
 
 **When:** step 3, 128 short runs. **Needs Patrick:** **yes**: writes the final prediction before the run, and reads the result.
 
@@ -30,7 +30,7 @@ The rules "A gap" and "No difference that matters" in the [design](../plan/desig
 |---|---|---|
 | A clear gap, or clearly no gap that matters. Both are findings. | Inconclusive, or exams and other sources disagree: no route claim, and no extra runs to chase one. The other choices lead the paper. | Only if checkpoint 1, repeated, finds the same study published. |
 
-**Change to the plan proposed here, not made:** **A.** Run step 3 one repeat at a time. After two of the four, look only at how much runs vary, with the route names hidden. It changes the order and adds no run.
+**In the plan since version 2:** change **A**. Step 3 runs one repeat at a time. After two of the four, look only at how much runs vary, with the route names hidden. The spread goes to Patrick.
 
 ## Result
 

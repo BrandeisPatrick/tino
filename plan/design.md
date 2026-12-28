@@ -1,6 +1,14 @@
 # Phase 3: two routes to a small decision model
 
-**Status, December 28, 2026: approved by Patrick as a whole ("Approve, don't start"), not started. Nothing here has run, and nothing runs before Patrick says to start.** This is the second version. Two independent AI critics back it. The first version, a transfer study, is in this file's history; it is now the side study. The evidence is in [docs/review/](../docs/review/README.md). How to build it, task by task, is in [work/build.md](../work/build.md). New to the project? Start at [HANDOFF.md](../HANDOFF.md).
+**Version 2, December 28, 2026. Approved by Patrick, not started.** Patrick approved version 1 as a whole ("Approve, don't start"), and later that day the nine [checkpoints](../checkpoints/README.md) and three changes ("Approve with A, B, C"). Nothing here has run, and nothing runs before Patrick says to start. [Version 1](old/design-v1.md) is kept.
+
+| Change | What is new in version 2 |
+|---|---|
+| A | The main study runs one repeat at a time, with a look at the run-to-run spread after two |
+| B | When the locked test is opened, the ten full-size Ettin runs are scored on it too, shown and not claimed |
+| C | The bigger size is 1.7B only, with the starting recipe beside ours. Nothing is trained at 4B |
+
+Two independent AI critics backed version 1; they did not see the changes. An earlier draft, a transfer study, is in git history; it is now the side study. The evidence is in [docs/review/](../docs/review/README.md). How to build it, task by task, is in [work/build.md](../work/build.md). New to the project? Start at [HANDOFF.md](../HANDOFF.md).
 
 ## Question
 
@@ -47,6 +55,7 @@ What makes the better small decision model: an ordinary LLM (a decoder) turned i
 | The five comparisons | Encoder or decoder (Ettin, 32 runs against 32). Head or letters (Qwen3, 32 against 32). Adapter or full, labels or quarter teacher, 10 or 22 sources (all three models, 64 against 64, each model counting the same) |
 | Shown, not claimed | Whether the best choice differs between routes; adapter together with teacher probabilities |
 | Runs | Every run draws its own questions. Encoder and decoder runs are paired by draw |
+| Order of the main study (A) | One repeat at a time: all 32 recipes once, then all again, four times. After two repeats, look only at how much runs of the same recipe vary, with the route names hidden. No average and no gap is looked at. The spread goes to Patrick |
 | Option order | Drawn at random for each question in training |
 | Shared documents | Where several questions share a document, the intervals resample whole documents |
 | Decision head | One vector per option and one for the question; their product gives the scores. The same head for both routes |
@@ -63,7 +72,7 @@ What makes the better small decision model: an ordinary LLM (a decoder) turned i
 | Overlap | Exact and 13-word matches between training and tests are removed. The published models' training lists are checked against the locked test |
 | Untrained models | Read four ways: by option text, by option text corrected for length and commonness, by letters, and with a few solved examples. The best on home development questions counts |
 | Published opponents | Kev-0.6B, GLiDE-0.8B, Valen-0.8B and Crivo-400M, each in its own input format, with its own temperature and with one refitted as ours is |
-| Large models | At 4B only the adapter is trained. The untrained 32B runs in a compressed form, without its thinking mode |
+| Large models (C) | Nothing is trained at 4B. The untrained 32B runs in a compressed form, without its thinking mode |
 
 In simulation a true 3-point gap is found at least 85% of the time at Tino's run-to-run spread of 1.72 points, and at least 67% at 2.5, if the gap is similar on every source. This is recomputed after the pilot with [`scripts/phase3_power.py`](../scripts/phase3_power.py).
 
@@ -94,8 +103,8 @@ Every source is pinned to a version, with its stated licence and what to watch f
 2. Try the three fixes. Keep one if it wins at least 6 of 8 paired runs on its score and costs the others less than a point. Side-by-side reading must beat simply sorting the options.
 3. Try the encoder recipe on ModernBERT-large, and on DeBERTa-v3-large if it reads past its listed 512 tokens.
 4. Train at 15,576 questions: in each route, three runs of the best recipe and three of the runner-up with the other kind of tuning, then seven more of the better one; ten of the starting recipe; five of each Ettin model. Repeat the matched pair at 150M in 16 short runs.
-5. Name our recipe on the open test, then open the locked test once: against the starting recipe and the best published model of our size, on three scores, and asking when unsure against random asking. Seven tests.
-6. Then 1.7B and 4B, three runs each. Nothing is chosen from them.
+5. Name our recipe on the open test, then open the locked test once: against the starting recipe and the best published model of our size, on three scores, and asking when unsure against random asking. Seven tests. At the same opening, score the ten full-size Ettin runs too, five encoders and five decoders. Their result is shown, not claimed, and adds no test (B).
+6. Then Qwen3-1.7B: three runs of our LLM recipe and three of the starting recipe (C). Nothing is chosen from them.
 
 If our recipe does not win, the paper reports the comparison and says the plain recipe is enough.
 
@@ -120,9 +129,9 @@ Train on online comments, text evidence, customer service, or an equal mix. Test
 
 1. Build and check on the cloud machine.
 2. Speed test and pilot on a rented GPU, 64 short runs.
-3. The main study, 128 short runs.
+3. The main study, 128 short runs, one repeat at a time.
 4. Our recipe, 48 short and 46 full runs, and the locked test.
-5. Bigger sizes, 6 full runs.
+5. The bigger size, 1.7B, 6 full runs.
 6. The side study, 80 short runs. It is cut first if runs are slow, then step 5.
 
 Each step ends with results and Patrick's yes.

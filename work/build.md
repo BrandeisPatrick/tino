@@ -114,16 +114,16 @@ Each needs its own yes. Short = 4,200 questions, full = 15,576.
 | Step | Runs | Made of |
 |---|---|---|
 | 2. Pilot | 64 short | Learning rates: 8 pairs × 3 rates × 2 data sets = 48. Starts: 3 × 4 on Qwen3 = 12. Reading position on the Ettin pair = 4 |
-| 3. Two routes | 128 short | (Ettin encoder 8 + Ettin decoder 8 + Qwen3 16 recipes) × 4 |
+| 3. Two routes | 128 short | (Ettin encoder 8 + Ettin decoder 8 + Qwen3 16 recipes) × 4, one repeat at a time. After two, a script prints only the spread between runs of the same recipe, with model names coded |
 | 4. Our recipe | 48 short, 46 full | Short: 3 fixes × 8 = 24, two other encoders × 4 = 8, the 150M pair × 8 = 16. Full: 13 per route = 26, starting recipe 10, the Ettin pair 5 each = 10 |
-| 5. Bigger sizes | 6 full | 1.7B and 4B, 3 each |
+| 5. Bigger size | 6 full | Qwen3-1.7B: our LLM recipe 3, the starting recipe 3 |
 | 6. Side study | 80 short | 4 training sets × 5 runs × (Qwen3 with head, Qwen3 writing, Ettin encoder, Ettin decoder) |
 
 **Step 2 begins with a speed test on two cards.** If the projected cost passes the approved cap, stop and ask. After the pilot, rerun the power script with the measured spread. Step 3 starts only after 12 pilot runs without a collapse at the chosen settings.
 
 **Search again for the same comparison** before step 3 and before submission. Read preprint 202612.0605 in full before step 3; only its abstract has been seen.
 
-**Step 4, in this order:** choose on the open test, write our recipe's name and settings in the journal and commit, then open the locked test once.
+**Step 4, in this order:** choose on the open test, write our recipe's name and settings in the journal and commit, then open the locked test once. Score the ten full-size Ettin runs at the same opening.
 
 ### Names and records
 

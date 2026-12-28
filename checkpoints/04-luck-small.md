@@ -1,6 +1,6 @@
 # 4. Is luck small enough to see a winner?
 
-**Status: proposed.** December 28, 2026. Patrick has not approved this page, so it binds nobody yet.
+**Status: approved.** Not started. Patrick, December 28, 2026: "Approve with A, B, C".
 
 **When:** step 2, 64 short runs. **Needs Patrick:** **yes**: a yes to rent for step 2, and a second yes before the 128 runs of step 3.
 
@@ -20,7 +20,7 @@ A draft by an AI agent. Patrick writes the final one before the run.
 
 The speed test on two cards, then the pilot as planned. Rerun [phase3_power.py](../scripts/phase3_power.py) with the measured spread.
 
-**Weak spot it shows early:** The pilot never repeats the same run on the Ettin pair, so it does not measure luck on the pair that decides the route. And 12 clean runs in a row still happen 28% of the time when 1 run in 10 collapses.
+**Weak spot it shows early:** The pilot never repeats the same run on the Ettin pair, so it does not measure luck on the pair that decides the route. Change A covers that in step 3. And 12 clean runs in a row still happen 28% of the time when 1 run in 10 collapses.
 
 ## Pass rule
 

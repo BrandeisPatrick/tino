@@ -1,6 +1,6 @@
 # 3. Is the race fair?
 
-**Status: proposed.** December 28, 2026. Patrick has not approved this page, so it binds nobody yet.
+**Status: approved.** Not started. Patrick, December 28, 2026: "Approve with A, B, C".
 
 **When:** step 1, tasks D and G, with the four practice runs. **Needs Patrick:** no, unless it fails.
 

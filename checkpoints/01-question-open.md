@@ -1,6 +1,6 @@
 # 1. Is the question still open?
 
-**Status: proposed.** December 28, 2026. Patrick has not approved this page, so it binds nobody yet.
+**Status: approved.** Not started. Patrick, December 28, 2026: "Approve with A, B, C".
 
 **When:** reading only, first of all; repeated before step 3 and before submission. **Needs Patrick:** no, except one small favour: saving a PDF of preprint 202612.0605, whose site blocks our machines.
 

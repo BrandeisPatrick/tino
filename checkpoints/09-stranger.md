@@ -1,6 +1,6 @@
 # 9. Would a stranger reach the same claims?
 
-**Status: proposed.** December 28, 2026. Patrick has not approved this page, so it binds nobody yet.
+**Status: approved.** Not started. Patrick, December 28, 2026: "Approve with A, B, C".
 
 **When:** before submission, no training. **Needs Patrick:** **yes**: writes the conclusions and decides on submission.
 

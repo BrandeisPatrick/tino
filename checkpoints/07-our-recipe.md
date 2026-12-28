@@ -1,6 +1,6 @@
 # 7. Does our recipe beat the plain one?
 
-**Status: proposed.** December 28, 2026. Patrick has not approved this page, so it binds nobody yet.
+**Status: approved.** Not started. Patrick, December 28, 2026: "Approve with A, B, C".
 
 **When:** step 4, then the locked test. **Needs Patrick:** **yes**: says when the locked test is opened. It cannot be undone.
 
@@ -8,7 +8,7 @@
 
 Is our own recipe better than the starting recipe on questions that were never used to choose it?
 
-**Why it comes before the next one:** Only a settled recipe is worth training at bigger sizes.
+**Why it comes before the next one:** Only a settled recipe is worth training at a bigger size.
 
 ## Prediction
 
@@ -31,7 +31,7 @@ Try the three fixes, train in full, choose on the open test. Write down the reci
 |---|---|---|
 | It wins: the recipe is the headline. | The lead on the open test is under 2: stop and ask Patrick. Suggested then: the plain recipe is our answer. | After opening, nothing is changed or tried again. |
 
-**Change to the plan proposed here, not made:** **B.** When the lock is opened, also score the ten full-size Ettin models on it. Shown, not claimed. The plan never checks the route on locked questions. It adds scoring time and no training.
+**In the plan since version 2:** change **B**. When the lock is opened, the ten full-size Ettin runs are scored on it too. Shown, not claimed. Version 1 never checked the route on locked questions.
 
 ## Result
 
