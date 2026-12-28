@@ -320,3 +320,9 @@ What we are doing, why, and what comes next, one entry per working day. **New en
   - The research skill is in [.claude/skills/research/](../.claude/skills/research/SKILL.md), as it is in Patrick's own skills today.
   - Kept: the logs, version 1 of the plan, the finished runs, and the write-ups of Phases 1 and 2, because the results rest on them.
 - **Next:** Patrick's word on moving `main`, and the second review. Nothing has started.
+- **Prepared for handoff.** Patrick hands all research projects to other agents for review, wants one repository per project, and private files on Hugging Face.
+  - [HANDOFF.md](../HANDOFF.md) now opens with the first thing a new agent does, and gives advice with every open decision. [work/data.md](../work/data.md) lists every dataset, model and result file with place, size and checksum.
+  - **The six cloud models are safe.** The session that held them put them in private storage, `BrandeisPatrick/tino-cloud-runs`. Checked here: all six checksums match.
+  - The money limits and the full review reports were only on a temporary machine. They are now in private storage, `BrandeisPatrick/tino-private`.
+  - **Not done:** a test with a fresh agent. The only try, in the morning, was stopped by a safety filter. The new agent's first task is that test.
+- **Next:** Patrick's review with the new agent. Nothing has started.

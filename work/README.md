@@ -10,6 +10,7 @@ The code, configs and finished runs stay in their old folders, because scripts, 
 | Old training and test questions | `jaredpalmer/kev-suites` on the Hub, pinned in [`tino/data.py`](../tino/data.py) |
 | Phase 3 data: every source and model, pinned | [plan/sources.json](../plan/sources.json) |
 | **How to build Phase 3, task by task** | [build.md](build.md). Not started |
+| **Every dataset, model and result file: place, size, checksum** | [data.md](data.md) |
 | Run folder format, how to add an experiment | [docs/TRACKING.md](../docs/TRACKING.md) |
 
 New Phase 3 code goes to `scripts/` and `tino/`, where the trainer's check for uncommitted code sees it.
@@ -49,9 +50,9 @@ uv run --no-sync python scripts/train_torch.py --config configs/tino-distil.json
 
 ## The six cloud models
 
-Trained December 23 to 25, 2026. They exist only in `checkpoints/` on one temporary machine; see "What still runs" in [HANDOFF.md](../HANDOFF.md). Do not upload them without Patrick's yes, and do not commit them. If they are gone, no result is lost: only re-scoring needs the weights. Making all six again takes about 31 hours of training.
+Trained December 23 to 25, 2026. Since December 28 they are in private storage on the Hugging Face Hub, `BrandeisPatrick/tino-cloud-runs`, one folder per run, and all six checksums below match. Do not make them public without Patrick's yes, and do not commit them.
 
-Path: `checkpoints/<run id>/publish/model.safetensors`, 42,513,432 bytes each. The adapter needs `Qwen/Qwen3-0.6B-Base` at revision `da87bfb6`.
+Path there: `<run id>/model.safetensors`, 42,513,432 bytes each. The adapter needs `Qwen/Qwen3-0.6B-Base` at revision `da87bfb6`.
 
 | Run id | Made from | Commit |
 |---|---|---|

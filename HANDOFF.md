@@ -6,6 +6,10 @@ The present state of tino, for anyone who takes over with only this repository. 
 >
 > **The approvals are provisional.** Later that day Patrick wrote: "My decisions abt research remain questionable let's review again tmr". Treat the plan, the checkpoints and the changes A, B and C as unconfirmed until Patrick has reviewed them again. A word to start needs that confirmation first.
 
+## First thing to do
+
+Before any work, tell Patrick in a few lines: the goal, the status, the next step, and what you may not do. Patrick checks that you have it right. **No fresh agent has done this yet:** the only try, on December 28, was stopped by a safety filter of the AI model, so this page is untested. If that filter stops you, pass its message on to Patrick and don't try to get around it.
+
 ## Where we are
 
 Tino is about **decision models**: small models that read a situation and typed questions, and give a probability for every option in one pass, writing no text. We want to train the best small one we can, and write a paper that shows how. In one line: is it better to turn an ordinary LLM (a decoder) into one, or to train an encoder directly?
@@ -49,16 +53,17 @@ Work on the branch `bp/eloquent-brown-ovy4dh`, or on the branch your own instruc
 
 ## Waiting for Patrick
 
-1. **Whether this branch goes on `main`,** so that visitors see the current plan. On December 28 Patrick asked for all research repositories to be public, clean, in one format and with the skill included; that is done here, on this branch.
-2. **The second review of the decisions of December 28:** the plan, the nine checkpoints, the changes A, B and C, and with them the twelve fixes below.
-3. The word to start step 1. Every later step and any spending needs its own yes.
-4. The twelve fixes in [plan/proposals.md](plan/proposals.md). They change pass rules and one sentence of the goal. None is in force.
-5. A private upload of the six cloud models (see What still runs).
-6. A PDF of preprint 202612.0605, which our machines cannot open.
-7. In step 1: one question sentence each for LEDGAR, HelpSteer2, HelpSteer3 and CFPB, in Patrick's own words.
-8. Before submission: an account on the conference's submission site. Approval can take two weeks.
-
-Older, not urgent: whether to upload the weights of 58 other runs (15.3 GB, all 1.7B models among them), which exist only on the Mac; whether to merge `claude/modest-goldberg-iqs7zf` (new model cards, December 2); the final Phase 2 write-up ("not now", November 5).
+| | Open | Advice |
+|---|---|---|
+| 1 | **Put this branch on `main`?** Visitors still see the old page. On December 28 Patrick asked for all research repositories to be public, clean, in one format and with the skill included. That is done on this branch; the words did not name `main` | Yes |
+| 2 | **The second review:** the plan, the nine checkpoints, the changes A, B and C | Confirm them together with row 3 |
+| 3 | **The twelve fixes** in [plan/proposals.md](plan/proposals.md). They change pass rules and one sentence of the goal. None is in force | Yes to all, before step 1 |
+| 4 | **The word to start step 1.** It is free. Every later step and any spending needs its own yes | Only after rows 2 and 3 |
+| 5 | A PDF of preprint 202612.0605, which our machines cannot open | Before step 3 at the latest |
+| 6 | In step 1: one question sentence each for LEDGAR, HelpSteer2, HelpSteer3 and CFPB, in Patrick's own words | When step 1 starts |
+| 7 | An account on the conference's submission site. Approval can take two weeks | Early |
+| 8 | Upload the weights of 58 older runs, which exist only on the Mac? | Not urgent |
+| 9 | Merge `claude/modest-goldberg-iqs7zf` (new model cards, December 2)? Write up Phase 2 in full ("not now", November 5)? | Not urgent |
 
 An answer to one is not an answer to the others.
 
@@ -96,14 +101,14 @@ The full rules, with the limits for the Mac, are in [AGENTS.md](AGENTS.md).
 ## What still runs
 
 - **Nothing of Phase 3.** No training, no rental.
-- **A cloud machine of an earlier session** holds the only copy of six finished models. That session's scheduled task "Keep tino's cloud machine active" wakes it every three hours until **December 29, 2026, 9:23 pm New York time**. After that they may be lost. Their scores and predictions are safe in `runs/`. List and checksums: [work/README.md](work/README.md).
+- **A scheduled task of an earlier session,** "Keep tino's cloud machine active", wakes a cloud machine every three hours until December 29, 2026, 9:23 pm New York time. It guarded six finished models, which are now [saved](work/data.md). It belongs to that session; leave it alone.
 
 ## Access, by name only
 
 | Name | For | Who signs in |
 |---|---|---|
 | GitHub `BrandeisPatrick/tino` | This repository, public | Patrick; a cloud session pushes to its own branch |
-| Hugging Face `BrandeisPatrick` | Released models and teacher labels, public. Reading needs no key | Patrick, for every upload |
+| Hugging Face `BrandeisPatrick` | Released models and teacher labels, public: reading needs no key. Private: `tino-cloud-runs` (six models) and `tino-private` (money limits, full review reports) | Patrick connects it to the environment. New uploads need Patrick's yes |
 | Weights & Biases | Optional training curves on the Mac | Patrick |
 | The Mac (M4, 16 GB) | Older runs and their weights | Patrick |
 | Rented GPU | Steps 2 to 6. None is rented | Patrick |
@@ -113,4 +118,4 @@ No key, password or token is in this repository, and none may be added.
 
 ## Where everything is
 
-[plan/](plan/GOAL.md) goal, design, sources, locks · [checkpoints/](checkpoints/README.md) one page per question · [log/](log/README.md) journal, decisions, runs · [work/](work/README.md) code and data: where they are, how to run and build · [paper/](paper/README.md) texts · [docs/](docs/TRACKING.md) earlier phases, evidence, and a map of every file.
+[plan/](plan/GOAL.md) goal, design, sources, locks · [checkpoints/](checkpoints/README.md) one page per question · [log/](log/README.md) journal, decisions, runs · [work/](work/README.md) code and data: where they are, how to run and build, [every dataset and model](work/data.md) · [paper/](paper/README.md) texts · [docs/](docs/TRACKING.md) earlier phases, evidence, and a map of every file.
