@@ -41,3 +41,19 @@
 - **Blocked or missing.** The arXiv search service, Semantic Scholar and the 2026 NeurIPS proceedings page did not open. Papers under review elsewhere were not searched.
 - **Reading depth.** Some papers were read only in the relevant sections, and a few only as abstracts. `new_work.json` marks each one.
 - **Lost tables.** Per-dataset ECE in 2611.15572 (Table A.6.1) did not survive in the text we could get.
+
+## Added on December 28: encoder against decoder, and option order
+
+| Study | What it shows | Read |
+|---|---|---|
+| UltraBERT-JEV ([2611.17867](https://arxiv.org/abs/2611.17867)) | A 380M encoder against a fully tuned Qwen3-0.6B on the same decision data: 69.7 to 72.1% against 67.6% at home, 57.8 to 59.6% against 56.1% outside. Pretraining differs. Full tuning led the adapter by 4.6 points at home and not outside | Main sections |
+| MADE ([2604.15203](https://arxiv.org/abs/2604.15203)) | More than 20 encoders and decoders on one medical task. Full tuning led the adapter by 0.12 and 0.09 macro-F1 on Ettin decoders at 400M and 1B | Main sections |
+| From Label Budget to Deployed Threshold ([202612.0605](https://www.preprints.org/manuscript/202612.0605)) | 2,387 runs of encoders and small decoders on human or teacher labels, three yes/no tasks | Search excerpt only |
+| TypedBench ([2610.11392](https://arxiv.org/abs/2610.11392)) | Existing decision models scored on wording changes and calibration. Trains nothing | Abstract |
+| Order Sensitivity ([2611.31174](https://arxiv.org/abs/2611.31174)) | Ten decision models lose 13.5 to 64.2% of their average accuracy in the worst option order. Reading options side by side removes this | Main sections |
+| Position Bias in Decision-Model Judges ([2612.34397](https://arxiv.org/abs/2612.34397)) | Seven decision models: about one item in five gets a different answer across four orders | Abstract |
+| Confidence-Routed Cascades ([2612.24715](https://arxiv.org/abs/2612.24715)) | A small encoder passes its least sure prompts to a hosted decision model, against random calls, three seeds, one safety task | Main sections |
+
+In MADE the encoders used a classification head and the decoders wrote their answers, so its encoder lead (0.51 against 0.44 at 400M, 0.53 against 0.47 at 1B) mixes the two.
+
+**What is still open, in narrow words:** no study found puts a matched encoder and decoder, many kinds of question, adapter or full tuning, teacher probabilities, data variety and consistency together.

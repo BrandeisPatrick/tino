@@ -1,6 +1,6 @@
 # Data check
 
-Checked 27-28 December 2026 against Hugging Face cards, the Hub API, parquet row counts, GitHub clones and the kev-suites manifests (revision cc4bac80). Every row is in `data_check.json`.
+Checked 27-28 December 2026 against Hugging Face cards, the Hub API, parquet row counts, GitHub clones and the kev-suites manifests (revision cc4bac80). Every row is in [data_check.json](data_check.json). "The plan" here is an earlier proposal; the current one is [PHASE3.md](../PHASE3.md).
 
 ## 1. Corrections to the plan
 

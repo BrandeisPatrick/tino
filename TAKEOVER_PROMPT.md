@@ -1,5 +1,7 @@
 # Prompt for the model that takes over
 
+> **Out of date since December 28.** The aim has changed. Start from [START_HERE.md](START_HERE.md) instead of pasting this. Do not start the "first job" below. Still right: "Set up and check", the explanations of terms, and the working rules.
+
 Written December 26, 2026. Paste everything below the line into a new session. It assumes no earlier context. [HANDOFF.md](HANDOFF.md) has the longer version.
 
 ---

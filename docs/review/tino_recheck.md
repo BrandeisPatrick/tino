@@ -125,3 +125,23 @@ Reading:
 Not checked: weights of the six cloud models and of the Mac-only runs, temperature refits, any new run.
 
 Files: check_numbers.py, check_runs.py, logs and full JSON in check-logs/.
+
+## Hard questions, from saved answers (December 28)
+
+A hard question is one the small model gets wrong and Qwen3-4B gets right. Averages of the three Mac seeds of each recipe, in percent. "Ask 30%" lets the 4B's answer replace the small model's on 30% of questions.
+
+| | transfer-v4, labels | transfer-v4, half teacher | transfer-v9, labels | transfer-v9, half teacher |
+|---|---|---|---|---|
+| Small model alone | 63.7 | 62.4 | 55.7 | 54.9 |
+| 4B alone | 74.5 | 74.5 | 67.2 | 67.2 |
+| Hard: small wrong, 4B right | 19.8 | 21.1 | 21.1 | 22.0 |
+| Both wrong | 16.6 | 16.5 | 23.2 | 23.1 |
+| Small right, 4B wrong | 8.9 | 9.0 | 9.7 | 9.8 |
+| Ask 30%, at random | 66.9 | 66.0 | 59.1 | 58.6 |
+| Ask 30%, at random within the same sources | 67.8 | 65.8 | 61.0 | 59.8 |
+| Ask 30%, least confident | 69.7 | 67.8 | 62.6 | 60.5 |
+| All three seeds give the same answer | 69.4 | 76.7 | 64.5 | 71.7 |
+| Right when all three agree | 72.5 | 68.1 | 66.7 | 62.7 |
+| Right when they don't | 43.7 | 43.6 | 35.6 | 35.1 |
+
+Reading: part of the gain from asking when unsure is only knowing which source is harder, so random asking within each source is the fair rival. No intervals were computed. This is an after-the-fact analysis on sources already used in development.

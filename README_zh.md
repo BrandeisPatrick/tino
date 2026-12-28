@@ -323,6 +323,7 @@ d = Decider.load("checkpoints/<run-id>/publish")
 
 | 路径 | 内容 |
 |---|---|
+| [START_HERE.md](START_HERE.md) | 新读者从这里开始：当前目标、设计、进展和未决事项 |
 | [RESEARCH.md](RESEARCH.md) | 研究问题、实验规程、每个实验及其结论 |
 | [LESSONS.md](LESSONS.md) | 九条经验，各附一张表 |
 | [docs/PHASE2.md](docs/PHASE2.md) | Phase 2 计划，以及训练前写下的假设 |

@@ -1,0 +1,803 @@
+[
+ {
+  "name": "kev-suites (decision-v7, transfer-v4, transfer-v9, transfer-r3)",
+  "exists": "yes",
+  "licence_words": "No dataset card (README returns 404), no licence tag, no LICENSE file. GitHub README: \"Training datasets have their own licenses; see the model cards\".",
+  "gated": "no",
+  "size_seen": "decision-v7 train: 12,576 records, 15,576 questions (choice 6,904; yes/no 5,224; score 3,448). 13,000 questions from ten public sources, 2,576 from code.",
+  "verdict": "claim confirmed",
+  "note": "JSONL files, no gate. Nuance: the manifests of its external suites do state a licence: SemIf MIT, Scienthoon MIT. 9,000 of the 15,576 questions (58%) come from the six sources without a settled licence. transfer-v9 test contains all of transfer-v4 test."
+ },
+ {
+  "name": "DecisionBank",
+  "exists": "yes",
+  "licence_words": "tag 'other' (license_name: mixed); \"The rows keep the terms of their sources\"; own parts \"CC BY-SA 4.0\"; \"Do not use this data commercially.\"",
+  "gated": "no",
+  "size_seen": "DecisionBank-260k: train 261,561; DecisionBank-625k: train 624,517",
+  "verdict": "ok",
+  "note": "Counts match. Card itself bars commercial use."
+ },
+ {
+  "name": "OpenDecisions",
+  "exists": "yes",
+  "licence_words": "\"CC BY-SA 4.0. Items built from real requests keep the terms of their source\"",
+  "gated": "no",
+  "size_seen": "default: test 2,352",
+  "verdict": "ok",
+  "note": "Card: 1,443 items \"Written by an LLM agent (Claude Opus)\"; \"Please do not use for training\". Test only is right."
+ },
+ {
+  "name": "decider training mixture (public tasks + teacher data)",
+  "exists": "yes (GitHub, read by git clone)",
+  "licence_words": "GitHub LICENSE: \"Apache 2.0\"; no licence per dataset",
+  "gated": "no",
+  "size_seen": "README: \"about 95 public datasets\"",
+  "verdict": "ok",
+  "note": "Seen by git clone. Training labels partly from a local Qwen3.5-27B teacher."
+ },
+ {
+  "name": "assay-synthetic",
+  "exists": "yes",
+  "licence_words": "tag 'apache-2.0'; \"Apache-2.0. This repository contains only generated material.\"",
+  "gated": "no",
+  "size_seen": "dates: test 2,000, train 50,000; policy: test 2,000, train 50,000; policy_hard: test 2,000, train 50,000",
+  "verdict": "change use",
+  "note": "Licence and size are right, but the generators target the project's main test. Assay's README reports them on Kev's transfer-v4: composition 0.34-0.66 to 0.75-0.88, deadline 0.30 to 0.975. Leave out policy and policy_hard as well as dates, or stop calling transfer-v4 rule questions unseen. Types: choice and yes/no in policy configs (about half each in 200 rows); score only in dates."
+ },
+ {
+  "name": "tasksource-jev-typed-decisions",
+  "exists": "yes",
+  "licence_words": "tag 'other'; \"This collection has mixed source terms\"; license_use is \"a best-effort classification ... it is not legal clearance\"",
+  "gated": "no",
+  "size_seen": "default: test 15,000, train 999,832, validation 15,000",
+  "verdict": "ok",
+  "note": "default config 1,029,832 rows, matches. 'full' not counted."
+ },
+ {
+  "name": "procedural-typed-decisions",
+  "exists": "yes",
+  "licence_words": "tag 'apache-2.0'",
+  "gated": "no",
+  "size_seen": "all: test 18,000, train 360,000, validation 18,000; 18 task configs of 20,000 / 1,000 / 1,000",
+  "verdict": "correct the row",
+  "note": "Row is out of date: 'all' now has 396,000 rows (360,000 train), not 286k (260k). All three types: 200 rows gave 295 choice, 242 yes/no, 155 score questions."
+ },
+ {
+  "name": "typed-decisions (LocalLLaMA)",
+  "exists": "yes",
+  "licence_words": "tag 'apache-2.0'",
+  "gated": "no",
+  "size_seen": "agent_trace_observability: test 100, train 300; all: test 400, train 1,200; customer_service: test 100, train 300; invoice_processing: test 100, train 300; security_incidents: test 100, train 300",
+  "verdict": "ok",
+  "note": "1,600 cases match. Card: gold is \"the mean of three samples from a teacher of roughly 4B-class capability\"; self-agreement 0.735."
+ },
+ {
+  "name": "eikos-decisions",
+  "exists": "yes",
+  "licence_words": "\"CC BY 4.0, except rows whose `upstream` names another license\" (FinEntity ODC-BY 1.0, TAT-QA CC BY 4.0, GSM8K MIT)",
+  "gated": "no",
+  "size_seen": "core: heldout 1,191, train 19,239, validation 1,138; long_context: train 1,517, validation 59; views_pt_en: train 1,619",
+  "verdict": "correct the row",
+  "note": "24,763 rows match. The row says upstream licences are not listed; the card does list them."
+ },
+ {
+  "name": "BANKING77",
+  "exists": "yes",
+  "licence_words": "tag 'cc-by-4.0'; \"Creative Commons Attribution 4.0 International\"",
+  "gated": "no",
+  "size_seen": "default: test 3,080, train 10,003",
+  "verdict": "ok",
+  "note": "Human single label, 77 intents. Also a decision-v7 source."
+ },
+ {
+  "name": "BoolQ",
+  "exists": "yes",
+  "licence_words": "\"BoolQ is released under the Creative Commons Share-Alike 3.0 license.\"",
+  "gated": "no",
+  "size_seen": "default: train 9,427, validation 3,270",
+  "verdict": "flag: share-alike",
+  "note": "Counts match. Passages are Wikipedia, as in QNLI, PAWS and DBpedia. Also a decision-v7 source."
+ },
+ {
+  "name": "DBpedia-14",
+  "exists": "yes",
+  "licence_words": "\"licensed under the terms of the Creative Commons Attribution-ShareAlike License and the GNU Free Documentation License\"",
+  "gated": "no",
+  "size_seen": "dbpedia_14: test 70,000, train 560,000",
+  "verdict": "flag: share-alike",
+  "note": "Counts match. Also a decision-v7 source."
+ },
+ {
+  "name": "MultiNLI",
+  "exists": "yes",
+  "licence_words": "tags 'cc-by-3.0', 'cc-by-sa-3.0', 'mit', 'other'; majority \"under the OANC's license, which allows all content to be freely used, modified, and shared under permissive terms\"; one fiction work share-alike",
+  "gated": "no",
+  "size_seen": "default: train 392,702, validation_matched 9,815, validation_mismatched 9,832",
+  "verdict": "flag: part share-alike",
+  "note": "Drop the fiction genre and the share-alike part goes. Also a decision-v7 source."
+ },
+ {
+  "name": "AG News",
+  "exists": "yes",
+  "licence_words": "tag 'unknown'; text: \"any other non-commercial activity\"",
+  "gated": "no",
+  "size_seen": "default: test 7,600, train 120,000",
+  "verdict": "ok",
+  "note": "No settled licence."
+ },
+ {
+  "name": "TREC question types",
+  "exists": "yes",
+  "licence_words": "tag 'unknown'; section \"[More Information Needed]\"",
+  "gated": "no",
+  "size_seen": "default: test 500, train 5,452",
+  "verdict": "ok",
+  "note": "Main branch holds only a loading script (current `datasets` versions refuse it); a parquet copy exists on the refs/convert/parquet branch and loads by commit. The script fetches from an outside host."
+ },
+ {
+  "name": "SST-5",
+  "exists": "yes",
+  "licence_words": "no licence tag or text",
+  "gated": "no",
+  "size_seen": "default: test 2,210, train 8,544, validation 1,101",
+  "verdict": "ok",
+  "note": "No settled licence. 11,855 rows match."
+ },
+ {
+  "name": "IMDB",
+  "exists": "yes",
+  "licence_words": "tag 'other'; section \"[More Information Needed]\"",
+  "gated": "no",
+  "size_seen": "plain_text: test 25,000, train 25,000, unsupervised 50,000",
+  "verdict": "ok",
+  "note": "No settled licence."
+ },
+ {
+  "name": "Yelp review full",
+  "exists": "yes",
+  "licence_words": "tag 'other'; \"You can check the official yelp-dataset-agreement\"",
+  "gated": "no",
+  "size_seen": "yelp_review_full: test 50,000, train 650,000",
+  "verdict": "ok",
+  "note": "Agreement not seen (host not reachable)."
+ },
+ {
+  "name": "Amazon reviews (en)",
+  "exists": "yes",
+  "licence_words": "tag 'apache-2.0'; card has no other text",
+  "gated": "no",
+  "size_seen": "default: test 5,000, train 200,000, validation 5,000",
+  "verdict": "ok",
+  "note": "The mirror gives no source for its tag."
+ },
+ {
+  "name": "MMLU",
+  "exists": "yes",
+  "licence_words": "\"MIT License\"",
+  "gated": "no",
+  "size_seen": "all: auxiliary_train 99,842, dev 285, test 14,042, validation 1,531",
+  "verdict": "ok",
+  "note": ""
+ },
+ {
+  "name": "MMLU-Pro",
+  "exists": "yes",
+  "licence_words": "tag 'mit'",
+  "gated": "no",
+  "size_seen": "default: test 12,032, validation 70",
+  "verdict": "ok",
+  "note": ""
+ },
+ {
+  "name": "Emotion",
+  "exists": "yes",
+  "licence_words": "\"The dataset should be used for educational and research purposes only.\"",
+  "gated": "no",
+  "size_seen": "split: test 2,000, train 16,000, validation 2,000; unsplit: train 416,809",
+  "verdict": "ok",
+  "note": ""
+ },
+ {
+  "name": "TweetEval (offensive)",
+  "exists": "yes",
+  "licence_words": "tag 'unknown'; \"each subset has its own license\"",
+  "gated": "no",
+  "size_seen": "emoji: test 50,000, train 45,000, validation 5,000; emotion: test 1,421, train 3,257, validation 374; hate: test 2,970, train 9,000, validation 1,000; irony: test 784, train 2,862, validation 955; (+7 more configs)",
+  "verdict": "correct the row",
+  "note": "Rows over all subsets not re-added; the offensive subset is 14,100 (11,916 / 1,324 / 860)."
+ },
+ {
+  "name": "PAWS",
+  "exists": "yes",
+  "licence_words": "\"The dataset may be freely used for any purpose\"",
+  "gated": "no",
+  "size_seen": "labeled_final: test 8,000, train 49,401, validation 8,000; labeled_swap: train 30,397; unlabeled_final: train 645,652, validation 10,000",
+  "verdict": "ok",
+  "note": "65,401 rows match."
+ },
+ {
+  "name": "QNLI (GLUE)",
+  "exists": "yes",
+  "licence_words": "tag 'other'; \"We refer users to the original licenses accompanying each dataset.\"",
+  "gated": "no",
+  "size_seen": "qnli: test 5,463, train 104,743, validation 5,463",
+  "verdict": "correct the row",
+  "note": "Size, not checked before: 104,743 train, 5,463 validation. Shared text with SQuAD 2.0 validation is now confirmed: 10 of the 160 transfer-v4 QNLI items share 8-word runs with its first 200 rows."
+ },
+ {
+  "name": "SciQ",
+  "exists": "yes",
+  "licence_words": "\"Creative Commons Attribution-NonCommercial 3.0 Unported License\"",
+  "gated": "no",
+  "size_seen": "default: test 1,000, train 11,679, validation 1,000",
+  "verdict": "ok",
+  "note": ""
+ },
+ {
+  "name": "ARC",
+  "exists": "yes",
+  "licence_words": "tag 'cc-by-sa-4.0'; section \"[More Information Needed]\"",
+  "gated": "no",
+  "size_seen": "ARC-Challenge: test 1,172, train 1,119, validation 299; ARC-Easy: test 2,376, train 2,251, validation 570",
+  "verdict": "ok",
+  "note": "7,787 match."
+ },
+ {
+  "name": "OpenBookQA",
+  "exists": "yes",
+  "licence_words": "tag 'unknown'; section \"[More Information Needed]\"",
+  "gated": "no",
+  "size_seen": "additional: test 500, train 4,957, validation 500; main: test 500, train 4,957, validation 500",
+  "verdict": "correct the row",
+  "note": "11,914 counts two configs of the same questions; 5,957 distinct rows per config."
+ },
+ {
+  "name": "CommonsenseQA",
+  "exists": "yes",
+  "licence_words": "\"The dataset is licensed under the MIT License.\"",
+  "gated": "no",
+  "size_seen": "default: test 1,140, train 9,741, validation 1,221",
+  "verdict": "ok",
+  "note": ""
+ },
+ {
+  "name": "SemIf authored decisions",
+  "exists": "yes (GitHub, read by git clone)",
+  "licence_words": "GitHub README: \"Project code is released under the MIT License\"; kev manifest records MIT",
+  "gated": "no",
+  "size_seen": "144 authored rows + 108 perturbations = 252",
+  "verdict": "ok",
+  "note": "Seen by git clone. Its docs call the 144 rows \"project-authored\"; no person or model is named. Types: choice only."
+ },
+ {
+  "name": "Scienthoon support tickets",
+  "exists": "yes (GitHub, read by git clone)",
+  "licence_words": "GitHub LICENSE: \"MIT License\"; the kev manifest also records MIT",
+  "gated": "no",
+  "size_seen": "291 records, 873 questions in kev-suites; its README: 900 synthetic items",
+  "verdict": "correct the row",
+  "note": "The origin was found: github.com/scienthoon/jev-ood-calibration (named in the kev manifest). Row says no licence and no origin page. Tickets come from \"a rule-based script\". Skip still right: priority cannot be known from the text."
+ },
+ {
+  "name": "MASSIVE (en)",
+  "exists": "yes",
+  "licence_words": "tag 'cc-by-4.0'; LICENSE file CC BY 4.0; SLURP source text also CC BY 4.0",
+  "gated": "no",
+  "size_seen": "en-US: test 2,974, train 11,514, validation 2,033",
+  "verdict": "ok",
+  "note": "Main branch holds only a loading script (current `datasets` versions refuse it); a parquet copy exists on the refs/convert/parquet branch and loads by commit. The script fetches from Amazon S3."
+ },
+ {
+  "name": "CLINC150 + out-of-scope",
+  "exists": "yes",
+  "licence_words": "tag 'cc-by-3.0'; section \"[More Information Needed]\"",
+  "gated": "no",
+  "size_seen": "imbalanced: test 5,500, train 10,625, validation 3,100; plus: test 5,500, train 15,250, validation 3,100; small: test 5,500, train 7,600, validation 3,100",
+  "verdict": "correct the row",
+  "note": "59,275 adds three overlapping configs; the largest ('plus') has 23,850 rows."
+ },
+ {
+  "name": "LexGLUE: LEDGAR, UNFAIR-ToS, CaseHOLD",
+  "exists": "yes",
+  "licence_words": "tag 'cc-by-4.0'; section \"[More Information Needed]\"",
+  "gated": "no",
+  "size_seen": "case_hold: test 3,600, train 45,000, validation 3,900; ecthr_a: test 1,000, train 9,000, validation 1,000; ecthr_b: test 1,000, train 9,000, validation 1,000; eurlex: test 5,000, train 55,000, validation 5,000; ledgar: test 10,000, train 60,000, validation 10,000; scotus: test 1,400, train 5,000, validation 1,400; unfair_tos: test 1,607, train 5,532, validation 2,275",
+  "verdict": "flag: licence section blank",
+  "note": "Counts match. No licence is stated per part; LEDGAR text comes from public SEC filings. LEDGAR choice, UNFAIR-ToS yes/no per clause, CaseHOLD choice; no score question."
+ },
+ {
+  "name": "Civil Comments",
+  "exists": "yes",
+  "licence_words": "\"This dataset is released under CC0 1.0.\"",
+  "gated": "no",
+  "size_seen": "default: test 97,320, train 1,804,874, validation 97,320",
+  "verdict": "ok",
+  "note": "1,999,514 match. In 200 rows, 12 had toxicity of 0.5 or more, so balance the classes."
+ },
+ {
+  "name": "Measuring Hate Speech",
+  "exists": "yes",
+  "licence_words": "tag 'cc-by-4.0'",
+  "gated": "no",
+  "size_seen": "default: train 135,556",
+  "verdict": "ok",
+  "note": "39,565 comments, 7,912 annotators, 135,556 rows, \"10 constituent ordinal labels\" (card). One train split only: split by comment_id. Average the raters first."
+ },
+ {
+  "name": "GoEmotions",
+  "exists": "yes",
+  "licence_words": "tag 'apache-2.0'; \"The GitHub repository which houses this dataset has an Apache License 2.0\"",
+  "gated": "no",
+  "size_seen": "raw: train 211,225; simplified: test 5,427, train 43,410, validation 5,426",
+  "verdict": "ok",
+  "note": "43,410 train in 'simplified'; 166 of 200 rows had one label. The raw config has 211,225 ratings."
+ },
+ {
+  "name": "HelpSteer2",
+  "exists": "yes",
+  "licence_words": "\"an open-source Helpfulness Dataset (CC-BY-4.0)\"",
+  "gated": "no",
+  "size_seen": "default: train 20,324, validation 1,038",
+  "verdict": "flag: use single-turn rows",
+  "note": "Counts match. Card: about 29% of prompts are multi-turn. Paper (2406.08673, section on multi-turn prompts and Appendix F): those earlier assistant turns were written by a 22B in-house model fine-tuned on OpenAssistant and HH-RLHF, which holds Anthropic model text. Not Claude's own words, but keep single-turn rows (about 71%)."
+ },
+ {
+  "name": "HelpSteer3 (preference)",
+  "exists": "yes",
+  "licence_words": "\"HelpSteer3 is an open-source dataset (CC-BY-4.0)\"",
+  "gated": "no",
+  "size_seen": "edit: train 13,740, validation 721; edit_quality: train 3,111, validation 163; feedback: train 38,782, validation 2,039; preference: train 38,459, validation 2,017; principle: train 32,881, validation 1,024",
+  "verdict": "ok",
+  "note": "Counts match. Paper (2505.11475): earlier assistant turns were regenerated by its open response models, not ChatGPT."
+ },
+ {
+  "name": "Aegis 2.0",
+  "exists": "yes",
+  "licence_words": "\"License: CC-BY-4.0\"; also \"The data are intended for research purposes\" and \"not intended for training dialogue agents\"",
+  "gated": "no",
+  "size_seen": "default: test 1,964, train 30,007, validation 1,445",
+  "verdict": "flag: Anthropic-linked prompts",
+  "note": "The row says no Claude link was found. Card: prompts were extracted from Anthropic HH-RLHF, plus jailbreak and AI-assisted red-team sets. \"We extract only the prompts\", which the card calls human-written; 0 of 200 rows held an assistant turn. Owner's call. If kept: prompt labels only (\"always human annotated\"), drop REDACTED rows (10 of 200)."
+ },
+ {
+  "name": "SQuAD 2.0 (can it be answered?)",
+  "exists": "yes",
+  "licence_words": "\"The dataset is distributed under the CC BY-SA 4.0 license.\"",
+  "gated": "no",
+  "size_seen": "squad_v2: train 130,319, validation 11,873",
+  "verdict": "flag: share-alike",
+  "note": "Counts match. Use the train split only: the validation split shares sentences with the QNLI test items."
+ },
+ {
+  "name": "QuAC",
+  "exists": "yes",
+  "licence_words": "\"The dataset is distributed under the MIT license.\"",
+  "gated": "no",
+  "size_seen": "plain_text: train 11,567, validation 1,000",
+  "verdict": "ok",
+  "note": "Main branch holds only a loading script (current `datasets` versions refuse it); a parquet copy exists on the refs/convert/parquet branch and loads by commit. 98,407 questions include the test split; train has 83,568. Text is Wikipedia."
+ },
+ {
+  "name": "VitaminC",
+  "exists": "yes",
+  "licence_words": "tag 'cc-by-sa-3.0'",
+  "gated": "no",
+  "size_seen": "default: test 55,197, train 370,653, validation 63,054",
+  "verdict": "flag: share-alike and canary",
+  "note": "Counts match. All 200 train rows seen carry a `big_bench_canary` field with one GUID, and BIG-bench has a vitaminc_fact_verification task. The plan skips BIG-bench for its canary, so the same rule covers this set. Better as a test set."
+ },
+ {
+  "name": "SNLI",
+  "exists": "yes",
+  "licence_words": "\"licensed under a Creative Commons Attribution-ShareAlike 4.0 International License\"",
+  "gated": "no",
+  "size_seen": "plain_text: test 10,000, train 550,152, validation 10,000",
+  "verdict": "flag: share-alike",
+  "note": "Counts match."
+ },
+ {
+  "name": "TabFact",
+  "exists": "yes",
+  "licence_words": "tag 'cc-by-4.0'; section \"[More Information Needed]\"; GitHub LICENSE \"MIT License\"",
+  "gated": "no",
+  "size_seen": "blind_test: test 9,750; tab_fact: test 12,779, train 92,283, validation 12,792",
+  "verdict": "ok",
+  "note": "Main branch holds only a loading script (current `datasets` versions refuse it); a parquet copy exists on the refs/convert/parquet branch and loads by commit. 117,854 labelled statements in the files (row says 118,275), plus 9,750 blind-test rows."
+ },
+ {
+  "name": "RuleTaker",
+  "exists": "yes",
+  "licence_words": "tag 'apache-2.0'; original GitHub repository also Apache-2.0",
+  "gated": "no",
+  "size_seen": "default: dev 75,872, test 151,911, train 480,152",
+  "verdict": "ok",
+  "note": "480,152 match. Repost by tasksource of the AI2 set. Yes/no only."
+ },
+ {
+  "name": "Amazon ESCI",
+  "exists": "yes (GitHub, read by git clone)",
+  "licence_words": "GitHub: \"This project is licensed under the Apache-2.0 License.\"",
+  "gated": "no",
+  "size_seen": "2,621,288 judgements in the README table (English 1,818,825). Mirror tasksource/esci: 2,027,874 train + 652,490 test",
+  "verdict": "ok",
+  "note": "The GitHub files are in Git LFS and cannot be cloned here; the Hugging Face mirror loads, ungated, Apache-2.0. Row's address should be the mirror. The mirror has about 59,000 more rows than the README total: remove duplicates. The repository's own code grades E 1.0, S 0.1, C 0.01, I 0.0, which supports an ordered score question."
+ },
+ {
+  "name": "CFPB consumer complaints",
+  "exists": "yes",
+  "licence_words": "tag 'apache-2.0' set by the uploader; no licence sentence",
+  "gated": "no",
+  "size_seen": "default: train 7,179,332",
+  "verdict": "flag: uploader's tag",
+  "note": "Count matches. The complaints come from a US agency database (its site not seen). Only 44 of 200 rows had complaint text, so filter first."
+ },
+ {
+  "name": "Circa",
+  "exists": "yes",
+  "licence_words": "tag 'cc-by-4.0'; \"made available under the Creative Commons Attribution 4.0 License\", but the link given is creativecommons.org/licenses/by-sa/4.0",
+  "gated": "no",
+  "size_seen": "default: train 34,268",
+  "verdict": "flag: licence contradicts itself",
+  "note": "Treat as share-alike until settled. One split only; some rows have no gold label (25 of 200 on the strict label)."
+ },
+ {
+  "name": "DynaSent",
+  "exists": "yes",
+  "licence_words": "no tag; \"DynaSent has a Creative Commons Attribution 4.0 International License\"",
+  "gated": "no",
+  "size_seen": "dynabench.dynasent.r1.all: test 3,600, train 80,488, validation 3,600; dynabench.dynasent.r2.all: test 720, train 13,065, validation 720",
+  "verdict": "flag: built on Yelp text",
+  "note": "Main branch holds only a loading script (current `datasets` versions refuse it); a parquet copy exists on the refs/convert/parquet branch and loads by commit. Size, not checked before: round 1 80,488 train, round 2 13,065 train. Paper (2012.15349): round 1 sentences were harvested from the Yelp Academic Dataset; in 200 round 2 rows, 187 started from a Yelp sentence. So it inherits the Yelp terms the plan calls unsettled."
+ },
+ {
+  "name": "HateXplain",
+  "exists": "yes",
+  "licence_words": "tag 'cc-by-4.0'; section says \"MIT License\"",
+  "gated": "no",
+  "size_seen": "plain_text: test 1,924, train 15,383, validation 1,922",
+  "verdict": "ok",
+  "note": "Main branch holds only a loading script (current `datasets` versions refuse it); a parquet copy exists on the refs/convert/parquet branch and loads by commit. Files hold 19,229 posts; the row says 20,148."
+ },
+ {
+  "name": "CosmosQA",
+  "exists": "yes",
+  "licence_words": "\"As reported via email by Yejin Choi, the dataset is licensed under CC BY 4.0\"",
+  "gated": "no",
+  "size_seen": "default: test 6,963, train 25,262, validation 2,985",
+  "verdict": "flag: weak statement",
+  "note": "Main branch holds only a loading script (current `datasets` versions refuse it); a parquet copy exists on the refs/convert/parquet branch and loads by commit. Counts match. Licence rests on an e-mail; the text is from personal blogs."
+ },
+ {
+  "name": "Social IQa",
+  "exists": "yes",
+  "licence_words": "no tag; section says \"CC-BY-4.0\"",
+  "gated": "no",
+  "size_seen": "default: train 33,410, validation 1,954",
+  "verdict": "flag: also a BIG-bench task",
+  "note": "Main branch holds only a loading script (current `datasets` versions refuse it); a parquet copy exists on the refs/convert/parquet branch and loads by commit. Counts match. social_iqa is one of the BIG-bench tasks."
+ },
+ {
+  "name": "MedMCQA",
+  "exists": "yes",
+  "licence_words": "tag 'apache-2.0'; section \"[Needs More Information]\"",
+  "gated": "no",
+  "size_seen": "default: test 6,150, train 182,822, validation 4,183",
+  "verdict": "ok",
+  "note": "182,822 match. 59 of 200 rows were 'multi' questions: keep 'single'. 8-word hits with MMLU were stock exam wording only."
+ },
+ {
+  "name": "Moral Stories",
+  "exists": "yes",
+  "licence_words": "tag 'mit'; \"MIT\"",
+  "gated": "no",
+  "size_seen": "cls-action+context+consequence-lexical_bias: test 2,000, train 20,000, validation 2,000; cls-action+context+consequence-minimal_pairs: test 2,000, train 20,000, validation 2,000; cls-action+context+consequence-norm_distance: test 2,000, train 20,000, validation 2,000; cls-action+context-lexical_bias: test 2,000, train 20,000, validation 2,000; (+22 more configs)",
+  "verdict": "ok",
+  "note": "Main branch holds only a loading script (current `datasets` versions refuse it); a parquet copy exists on the refs/convert/parquet branch and loads by commit. Data files are in the repository."
+ },
+ {
+  "name": "HotpotQA",
+  "exists": "yes",
+  "licence_words": "\"HotpotQA is distributed under a CC BY-SA 4.0 License\"",
+  "gated": "no",
+  "size_seen": "distractor: train 90,447, validation 7,405; fullwiki: test 7,405, train 90,447, validation 7,405",
+  "verdict": "flag: share-alike",
+  "note": "90,447 match. Wikipedia text."
+ },
+ {
+  "name": "OpenAssistant oasst1",
+  "exists": "yes",
+  "licence_words": "tag 'apache-2.0'",
+  "gated": "no",
+  "size_seen": "default: train 84,437, validation 4,401",
+  "verdict": "ok",
+  "note": "84,437 match."
+ },
+ {
+  "name": "BIG-bench (tasksource recast)",
+  "exists": "yes",
+  "licence_words": "tag 'apache-2.0'",
+  "gated": "no",
+  "size_seen": "841,339 (sum on the card)",
+  "verdict": "ok",
+  "note": "No canary sentence on this copy's card; skipping it is still right."
+ },
+ {
+  "name": "Super-NaturalInstructions",
+  "exists": "yes (GitHub, read by git clone)",
+  "licence_words": "\"All the data here (except the instances of each task) are released under Apache-2.0 license.\"",
+  "gated": "no",
+  "size_seen": "1,613 task files",
+  "verdict": "ok",
+  "note": "Seen by git clone."
+ },
+ {
+  "name": "P3",
+  "exists": "yes",
+  "licence_words": "\"The dataset is released under Apache 2.0.\"",
+  "gated": "no",
+  "size_seen": "122,127,848 (sum on the card; row says 122,039,002)",
+  "verdict": "ok",
+  "note": "Rows not counted."
+ },
+ {
+  "name": "FLAN (Open-Orca copy)",
+  "exists": "yes",
+  "licence_words": "tag 'cc-by-4.0'; \"subject to all the same licensing of the component datasets\"",
+  "gated": "no",
+  "size_seen": "not counted (2,157 files)",
+  "verdict": "ok",
+  "note": ""
+ },
+ {
+  "name": "HH-RLHF",
+  "exists": "yes",
+  "licence_words": "tag 'mit'",
+  "gated": "no",
+  "size_seen": "default: test 8,552, train 160,800",
+  "verdict": "ok",
+  "note": "160,800 + 8,552 match. Anthropic model text: keep out."
+ },
+ {
+  "name": "UltraFeedback",
+  "exists": "yes",
+  "licence_words": "tag 'mit'",
+  "gated": "no",
+  "size_seen": "default: train 63,967",
+  "verdict": "ok",
+  "note": "63,967 match."
+ },
+ {
+  "name": "Prometheus Feedback-Collection",
+  "exists": "yes",
+  "licence_words": "tag 'cc-by-4.0'",
+  "gated": "no",
+  "size_seen": "default: train 99,952",
+  "verdict": "ok",
+  "note": ""
+ },
+ {
+  "name": "WildGuardMix",
+  "exists": "yes",
+  "licence_words": "tag 'odc-by'; \"granted upon accepting the AI2 Responsible Use Guidelines\"",
+  "gated": "auto",
+  "size_seen": "not seen (gated)",
+  "verdict": "ok",
+  "note": "Card and files refused without accepting the gate."
+ },
+ {
+  "name": "WANLI",
+  "exists": "yes",
+  "licence_words": "tag 'cc-by-4.0'",
+  "gated": "no",
+  "size_seen": "default: test 5,000, train 102,885",
+  "verdict": "ok",
+  "note": "GPT-3 text, revised by people."
+ },
+ {
+  "name": "ToolACE",
+  "exists": "yes",
+  "licence_words": "tag 'apache-2.0'",
+  "gated": "no",
+  "size_seen": "default: train 11,300",
+  "verdict": "ok",
+  "note": "11,300 match. Writer model not named on the card."
+ },
+ {
+  "name": "xLAM function calling 60k",
+  "exists": "yes",
+  "licence_words": "tag 'cc-by-4.0'; gate: \"Acknowledge to follow corresponding license and cite APIGen\"",
+  "gated": "auto",
+  "size_seen": "60,000 (description; files gated)",
+  "verdict": "ok",
+  "note": "Files refused without accepting the gate."
+ },
+ {
+  "name": "When2Call",
+  "exists": "yes",
+  "licence_words": "\"licensed under a Creative Commons Attribution 4.0 International License\"",
+  "gated": "no",
+  "size_seen": "test: llm_judge 300, mcq 3,652; train_pref: train 9,000; train_sft: train 15,000",
+  "verdict": "ok",
+  "note": "Counts match. Card: collection synthetic, labelling automated."
+ },
+ {
+  "name": "PKU-SafeRLHF",
+  "exists": "yes",
+  "licence_words": "tag 'cc-by-nc-4.0'",
+  "gated": "no",
+  "size_seen": "alpaca-7b: test 3,036, train 27,393; alpaca2-7b: test 2,848, train 25,564; alpaca3-8b: test 2,327, train 20,950; default: test 8,211, train 73,907",
+  "verdict": "ok",
+  "note": "Counts match."
+ },
+ {
+  "name": "ANLI",
+  "exists": "yes",
+  "licence_words": "tag 'cc-by-nc-4.0'; \"cc-4 Attribution-NonCommercial\"",
+  "gated": "no",
+  "size_seen": "plain_text: dev_r1 1,000, dev_r2 1,000, dev_r3 1,200, test_r1 1,000, test_r2 1,000, test_r3 1,200, train_r1 16,946, train_r2 45,460, train_r3 100,459",
+  "verdict": "ok",
+  "note": "Counts match."
+ },
+ {
+  "name": "Chatbot Arena 55k",
+  "exists": "yes",
+  "licence_words": "tag 'apache-2.0'",
+  "gated": "no",
+  "size_seen": "default: train 57,477",
+  "verdict": "ok",
+  "note": "57,477 match."
+ },
+ {
+  "name": "RewardBench 2",
+  "exists": "yes",
+  "licence_words": "\"licensed under ODC-BY ... intended for research and educational use\"",
+  "gated": "no",
+  "size_seen": "default: test 1,865",
+  "verdict": "ok",
+  "note": "Card lists Claude 3.5 Sonnet outputs. Test only is right."
+ },
+ {
+  "name": "ChaosNLI",
+  "exists": "yes (GitHub, read by git clone)",
+  "licence_words": "GitHub: \"licensed under Creative Commons-Non Commercial 4.0\"",
+  "gated": "no",
+  "size_seen": "4,645 items x 100 labels (README); files not counted",
+  "verdict": "correct the row",
+  "note": "The README says the first download is gone; use the mirror earino/chaosnli on Hugging Face (ungated, cc-by-nc-4.0)."
+ },
+ {
+  "name": "DICES",
+  "exists": "yes (GitHub, read by git clone)",
+  "licence_words": "GitHub: \"Creative Commons Attribution 4.0 International License\"",
+  "gated": "no",
+  "size_seen": "990 and 350 conversations (README)",
+  "verdict": "ok",
+  "note": "Seen by git clone; both CSV files are in the repository."
+ },
+ {
+  "name": "ContractNLI",
+  "exists": "yes (GitHub, read by git clone)",
+  "licence_words": "Project page: \"Our dataset is released under CC BY 4.0.\"; HF mirror tag 'cc-by-nc-sa-4.0'",
+  "gated": "no",
+  "size_seen": "607 contracts, 17 hypotheses; zip in the GitHub repository. HF mirror config b: 10,319 pairs",
+  "verdict": "ok",
+  "note": "Seen by git clone. The mirror is a loading script; use the GitHub zip."
+ },
+ {
+  "name": "PubMedQA (labelled)",
+  "exists": "yes",
+  "licence_words": "tag 'mit'; section \"[More Information Needed]\"",
+  "gated": "no",
+  "size_seen": "pqa_artificial: train 211,269; pqa_labeled: train 1,000; pqa_unlabeled: train 61,249",
+  "verdict": "ok",
+  "note": "The Hub copy has all 1,000 labelled items in one split; the 500-item test split is not marked there."
+ },
+ {
+  "name": "StrategyQA",
+  "exists": "yes",
+  "licence_words": "tag 'mit'; empty card",
+  "gated": "no",
+  "size_seen": "default: test 687, train 1,603",
+  "verdict": "ok",
+  "note": "2,290 match."
+ },
+ {
+  "name": "Schema-Guided Dialogue",
+  "exists": "yes",
+  "licence_words": "\"The dataset is released under CC BY-SA 4.0 license.\"",
+  "gated": "no",
+  "size_seen": "dialogues: test 4,201, train 16,142, validation 2,482; schema: test 21, train 26, validation 17",
+  "verdict": "ok",
+  "note": "Main branch holds only a loading script (current `datasets` versions refuse it); a parquet copy exists on the refs/convert/parquet branch and loads by commit. Counts match."
+ },
+ {
+  "name": "LegalBench",
+  "exists": "yes",
+  "licence_words": "tag 'cc-by-4.0'; \"LegalBench tasks are subject to different licenses.\"",
+  "gated": "no",
+  "size_seen": "not counted (TSV files per task)",
+  "verdict": "ok",
+  "note": ""
+ },
+ {
+  "name": "Contrast sets",
+  "exists": "yes (GitHub, read by git clone)",
+  "licence_words": "no LICENSE file in the repository and none in the README part read",
+  "gated": "no",
+  "size_seen": "not counted",
+  "verdict": "ok",
+  "note": "Seen by git clone. BoolQ and IMDb files are present."
+ },
+ {
+  "name": "Scruples (Dilemmas)",
+  "exists": "yes (GitHub, read by git clone)",
+  "licence_words": "GitHub LICENSE: \"Apache License Version 2.0\"",
+  "gated": "no",
+  "size_seen": "10,000 dilemmas, 32,000 anecdotes (README); files on another host, not seen",
+  "verdict": "ok",
+  "note": "Seen by git clone; data itself not seen."
+ },
+ {
+  "name": "JevBench",
+  "exists": "yes (GitHub, read by git clone)",
+  "licence_words": "\"MIT ... covers this harness and the 72 original public decisions\"",
+  "gated": "no",
+  "size_seen": "231 public items (48 easy, 72 original, 111 hard), counted",
+  "verdict": "ok",
+  "note": "Seen by git clone. Hard items written by Claude Opus 5 and GPT-5.6 Sol."
+ },
+ {
+  "name": "JevBench-240 (another project)",
+  "exists": "yes",
+  "licence_words": "\"Apache-2.0, for the data and the reports.\"",
+  "gated": "no",
+  "size_seen": "cases: test 240; leaderboard: test 25; questions: test 2,240; rewrites: test 1,697",
+  "verdict": "ok",
+  "note": "240 cases, 2,240 questions match."
+ },
+ {
+  "name": "jev-bench (Jevify)",
+  "exists": "yes",
+  "licence_words": "tag 'other' (license_name: mixed-see-manifest)",
+  "gated": "no",
+  "size_seen": "166,054 rows, 22,773 test (card); not recounted",
+  "verdict": "ok",
+  "note": ""
+ },
+ {
+  "name": "Decision Index 0.3",
+  "exists": "yes (GitHub, read by git clone)",
+  "licence_words": "MIT repository; one licence note per benchmark, some \"not stated\"",
+  "gated": "no",
+  "size_seen": "110,201 requests (docs/suite.md)",
+  "verdict": "ok",
+  "note": "Seen by git clone at the pinned commit. Includes BANKING77 and ESCI test items."
+ },
+ {
+  "name": "HakemBench (Turkish)",
+  "exists": "yes",
+  "licence_words": "\"The dataset is released under CC BY 4.0. Each item keeps its source licence\"",
+  "gated": "no",
+  "size_seen": "items: test 2,346; probe_english: test 131; probe_paraphrase: test 162; probe_permutations: test 10,038; probe_slots: test 423; provenance: test 2,346",
+  "verdict": "ok",
+  "note": "2,346 items match. Card: \"This is a test set. Do not train on it.\""
+ },
+ {
+  "name": "DecisionRobust",
+  "exists": "yes",
+  "licence_words": "no tag; \"Upstream data licenses are not replaced by a new blanket license\"",
+  "gated": "no",
+  "size_seen": "1,058 curated, 19,190 full (card); not recounted",
+  "verdict": "ok",
+  "note": ""
+ },
+ {
+  "name": "TypedBench",
+  "exists": "not seen",
+  "licence_words": "not seen",
+  "gated": "not seen",
+  "size_seen": "not seen",
+  "verdict": "not seen",
+  "note": "Data not found. Only the paper text was opened; no download address in it."
+ }
+]

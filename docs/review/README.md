@@ -11,6 +11,7 @@ What the literature says about training small decision models, checked against t
 | [existing_reviews.md](existing_reviews.md) | Eleven reviews of decision models that already exist; two were read in full |
 | [transfer_literature.md](transfer_literature.md), [encoder_decoder_literature.md](encoder_decoder_literature.md) | Notes on the two questions behind the main experiment |
 | [data_sources.md](data_sources.md), [data_provenance.md](data_provenance.md) | Licences, overlaps and authorship of 89 data sets |
+| [data_check.json](data_check.json) | The same 89 data sets, one record each |
 | [tino_recheck.md](tino_recheck.md) | Every headline number of Tino recomputed, and the setup checks |
 
 **Result of the paper check.** Of 119 recorded claims, 61 were right, 56 needed a correction (mostly scope: one seed, one size, or too strong a word), one was unsupported and one page could not be opened.

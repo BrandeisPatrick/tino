@@ -323,6 +323,7 @@ Each lesson and the table behind it is in [LESSONS.md](LESSONS.md). The research
 
 | Path | What it holds |
 |---|---|
+| [START_HERE.md](START_HERE.md) | New here? The current aim, the design, the progress and what is still open |
 | [RESEARCH.md](RESEARCH.md) | The research questions, the protocol, every experiment and the answers |
 | [LESSONS.md](LESSONS.md) | The nine lessons, each with its table |
 | [docs/PHASE2.md](docs/PHASE2.md) | The Phase 2 plan and the hypotheses written before the runs |

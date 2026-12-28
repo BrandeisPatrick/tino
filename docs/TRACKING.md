@@ -11,7 +11,10 @@ The rule: nothing about an experiment lives only on a laptop or in a chat. Every
 | [`LICENSE`](../LICENSE) | Apache-2.0 | – |
 | [`JOURNAL.md`](../JOURNAL.md) | What we are doing and why, one entry per working day, with the current state and next steps at the top | by hand, every working day |
 | [`HANDOFF.md`](../HANDOFF.md) | The handover of December 26: branches, how to run and test, results, the cloud models, open decisions, known problems, future directions; [`TAKEOVER_PROMPT.md`](../TAKEOVER_PROMPT.md) is the prompt that starts the next model | by hand; a snapshot, the journal stays current |
-| [`docs/PHASE3.md`](PHASE3.md) | The plan proposed on December 28: the transfer experiment, the longer comparative paper, and the rules fixed before any run | by hand; changes only with a journal entry |
+| [`START_HERE.md`](../START_HERE.md) | The entry page for anyone new: aim, design, progress, open decisions, what may not be started. [`AGENTS.md`](../AGENTS.md) points agents to it | by hand; kept current with the journal |
+| [`docs/PHASE3_BUILD.md`](PHASE3_BUILD.md) | How to build Phase 3: tasks with checks, run lists, open details, traps | by hand |
+| [`docs/phase3_sources.json`](phase3_sources.json) | Every Phase 3 data source, model and template collection, pinned to a version | by hand |
+| [`docs/PHASE3.md`](PHASE3.md) | The plan proposed on December 28: two routes to a small decision model, our own recipe, the transfer side study, and the rules fixed before any run | by hand; changes only with a journal entry |
 | [`docs/review/`](review/README.md) | Evidence review, first pass: papers, closest studies, data sets, and the recheck of Tino's numbers | by AI agents, one reader each; no second reader yet |
 | [`docs/insights/`](insights/) | Analysis of the finished runs beyond the planned tests, with H1 to H6 verdicts | text by hand; numbers by `scripts/insights.py` and `scripts/torch_probes.py` |
 | [`CLAUDE.md`](../CLAUDE.md) | Working rules for an assistant session: keeping the record, machine safety, code and runs, cleanup | by hand |
