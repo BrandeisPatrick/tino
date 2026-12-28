@@ -18,7 +18,16 @@ Nine questions that can change or end the paper, in the order they must be answe
 
 - **In a pass rule**, *(plan)* marks what the design already said and *(new)* what these pages added. The new numbers were chosen by an AI agent and approved by Patrick with the pages.
 - **Three changes to the plan came with them** and are in [version 2](../plan/design.md): A ([page 5](05-route.md)), B ([page 7](07-our-recipe.md)), C ([page 8](08-carry.md)).
-- **Where the percentages come from:** simulation with the run-to-run spread of Tino's finished runs (1.7 points) and wider ones, and saved answers. No model was run for them.
+- **Two fresh reviewers read these pages** on December 28 and want fixes before the runs: [plan/proposals.md](../plan/proposals.md). They wait for Patrick.
+- **Where the percentages come from:** simulation ([phase3_power.py](../scripts/phase3_power.py), [phase3_checkpoint_sims.py](../scripts/phase3_checkpoint_sims.py)) with the run-to-run spread of Tino's finished runs (1.7 points) and wider ones, and saved answers. No model was run for them.
 - **The part from Question to Pass rule is locked** in [plan/locks.json](../plan/locks.json). Result, Decision and Next are filled in after the run. Patrick's final prediction goes in as a new version.
+
+## Words used
+
+- **Tino:** this project. **Decision model:** picks among given options and says how sure it is, in one pass, without writing.
+- **Decoder:** an ordinary LLM, built to write. **Encoder:** built to read; it sees the whole text at once. **Ettin:** a family of open models with a matched encoder and decoder.
+- **Decision head, letters:** two ways to answer. A small scoring part on top of the model, or the model's own probability for each option's letter.
+- **Adapter:** a small set of trained weights on a frozen model. **Spread:** how much runs of the same recipe differ (standard deviation, in percentage points).
+- **Brier:** a score for how good the probabilities are; lower is better. **Open test:** used to choose. **Locked test:** opened once.
 
 The model weights of finished runs are also written to this folder, as `checkpoints/<run id>/`. Git ignores them. **Never clear this folder as a whole.**

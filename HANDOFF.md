@@ -23,7 +23,7 @@ flowchart LR
 | Phases 1 and 2: 107 recorded runs, smoke tests and stopped runs included | Done |
 | Evidence review: 119 papers, 89 data sets | First pass done, one AI reader per paper: [docs/review/](docs/review/README.md) |
 | Goal and design | Approved, locked: [plan/goal.md](plan/goal.md), and version 2 of [plan/design.md](plan/design.md) |
-| Nine research checkpoints | Approved, locked, not started: [checkpoints/](checkpoints/README.md) |
+| Nine research checkpoints | Approved, locked, not started: [checkpoints/](checkpoints/README.md). Two reviewers want fixes first: [plan/proposals.md](plan/proposals.md) |
 | Phase 3 code, data, runs, paper text | Not started. Nothing exists yet |
 
 What the finished runs say, in short. Numbers and tests are in [RESEARCH.md](RESEARCH.md), [docs/insights/](docs/insights/README.md) and the recheck in [docs/review/tino_recheck.md](docs/review/tino_recheck.md).
@@ -48,10 +48,11 @@ Work on the branch `bp/eloquent-brown-ovy4dh`, or on the branch your own instruc
 ## Waiting for Patrick
 
 1. The word to start step 1. Every later step and any spending needs its own yes.
-2. A private upload of the six cloud models (see What still runs).
-3. A PDF of preprint 202612.0605, which our machines cannot open.
-4. In step 1: one question sentence each for LEDGAR, HelpSteer2, HelpSteer3 and CFPB, in Patrick's own words.
-5. Before submission: an account on the conference's submission site. Approval can take two weeks.
+2. The twelve fixes in [plan/proposals.md](plan/proposals.md). They change pass rules and one sentence of the goal. None is in force.
+3. A private upload of the six cloud models (see What still runs).
+4. A PDF of preprint 202612.0605, which our machines cannot open.
+5. In step 1: one question sentence each for LEDGAR, HelpSteer2, HelpSteer3 and CFPB, in Patrick's own words.
+6. Before submission: an account on the conference's submission site. Approval can take two weeks.
 
 Older, not urgent: whether to upload the weights of 58 other runs (15.3 GB, all 1.7B models among them), which exist only on the Mac; whether to merge this work and `claude/modest-goldberg-iqs7zf` (new model cards, December 2) into `main`; the final Phase 2 write-up ("not now", November 5).
 

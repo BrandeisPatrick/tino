@@ -306,3 +306,7 @@ What we are doing, why, and what comes next, one entry per working day. **New en
   - [plan/design.md](../plan/design.md) and [plan/sources.json](../plan/sources.json) are at version 2; version 1 of both is in [plan/old/](../plan/old/README.md). The goal did not change.
   - All nine pages say "approved, not started" and are locked from Question to Pass rule.
   - Two fresh reviewers check the pages before anything runs. A fix that changes a question, a pass rule, the data or the budget goes to Patrick first.
+- **Two fresh reviewers read version 2 and the nine pages.** Each saw only the goal, the design, the pages and the evidence, not the other's report. Both: "ready after the critical fixes". Main points: success and "no loss" have no number; the most likely outcome of the locked test has no row; luck is judged where it is measured badly; two checks that agree in direction would be claimed although luck does that one time in four; and gaps that differ between sources can name a winner where there is none on average. Their simulations were repeated here and agree.
+  - One number of ours was wrong: two more repeats raise the chance on page 4 to 65–80%, not 68–88%.
+  - Twelve proposed fixes, with the exact wording, are in [plan/proposals.md](../plan/proposals.md). No locked page was changed. `scripts/phase3_checkpoint_sims.py` prints the chances quoted.
+- **Next:** Patrick's answer on the twelve fixes. The start of step 1 is still a separate word.
