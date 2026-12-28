@@ -1,6 +1,6 @@
 # Proposed changes, waiting for Patrick
 
-**Nothing on this page is in force.** Two fresh reviewers, AI agents who saw only the goal, the design, the checkpoint pages and the evidence, read version 2 on December 28, 2026. Both said: ready after the critical fixes. Both found no drift from the goal, the right order of pages, and changes A, B and C written in consistently. Most of what they want changes a pass rule, so it is Patrick's to decide.
+**Nothing on this page is in force.** Two fresh reviewers, AI agents who saw only the goal, the design, the checkpoint pages and the evidence, read version 2 on December 28, 2026. Both said: ready after the critical fixes. Both found no drift from the goal. One checked that changes A, B and C are on every page they touch; the other that A and B do not bias the tests. Most of what they want changes a pass rule, so it is Patrick's to decide.
 
 After a yes, each change goes into a new version of the page it names, and the row leaves this page. The chances quoted come from [`scripts/phase3_checkpoint_sims.py`](../scripts/phase3_checkpoint_sims.py), unless another source is named.
 
