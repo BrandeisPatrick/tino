@@ -18,7 +18,7 @@ A draft by an AI agent. Patrick writes the final one before the run.
 
 ## Test
 
-Train our LLM recipe and the starting recipe at 1.7B, three runs each. Train on one category and test on the others, next to ordinary LLMs, as in the side study of the [design](../plan/design.md).
+Train our LLM recipe and the starting recipe at 1.7B, three runs each. Train on one category and test on the others, next to ordinary LLMs, as in the side study of the [design](../plan/DESIGN.md).
 
 **Weak spot it shows early:** Three pairs of runs are few, so this can show that our recipe still leads at 1.7B, not by how much.
 

@@ -18,13 +18,13 @@ A draft by an AI agent. Patrick writes the final one before the run.
 
 ## Test
 
-Encoder against decoder on the Ettin pair, 32 runs each. The other three choices are crossed with it, as in the [design](../plan/design.md). Repeat checkpoint 1 first.
+Encoder against decoder on the Ettin pair, 32 runs each. The other three choices are crossed with it, as in the [design](../plan/DESIGN.md). Repeat checkpoint 1 first.
 
 **Weak spot it shows early:** Sources may disagree. In simulation, if the gap varies by about 8 points from source to source, the chance of claiming a true 3-point gap falls from 96% to 66%.
 
 ## Pass rule
 
-The rules "A gap" and "No difference that matters" in the [design](../plan/design.md), word for word. *(plan)*
+The rules "A gap" and "No difference that matters" in the [design](../plan/DESIGN.md), word for word. *(plan)*
 
 | Go on | Change | Stop |
 |---|---|---|

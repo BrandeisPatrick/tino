@@ -1,6 +1,6 @@
 # How to build Phase 3
 
-**Status, December 28, 2026: the plan is approved, the start is not. Nothing below has been started.** What and why is in [plan/design.md](../plan/design.md). This file is how. Names of new files are suggestions. Lines marked *suggested* are not part of the approved plan; the choice is open until it is written here as decided.
+**Status, December 28, 2026: the plan is approved, the start is not. Nothing below has been started.** What and why is in [plan/DESIGN.md](../plan/DESIGN.md). This file is how. Names of new files are suggestions. Lines marked *suggested* are not part of the approved plan; the choice is open until it is written here as decided.
 
 ## Before anything
 
@@ -89,7 +89,7 @@ What this means:
 
 ### E. Scoring and the claim rule
 
-**Make** `scripts/phase3_eval.py` (all scores in [plan/design.md](../plan/design.md), per source, then every source counting the same) and `scripts/phase3_compare.py` (the claim rule, word for word).
+**Make** `scripts/phase3_eval.py` (all scores in [plan/DESIGN.md](../plan/DESIGN.md), per source, then every source counting the same) and `scripts/phase3_compare.py` (the claim rule, word for word).
 
 **Check on made-up runs, before any real one:** with no gap planted, claims come out in at most 5% of 1,000 tries. With a 3-point gap, the share found is close to [`scripts/phase3_power.py`](../scripts/phase3_power.py). A model that always gives the same answer cannot win on consistency. A collapsed run is found and handled as the rule says.
 

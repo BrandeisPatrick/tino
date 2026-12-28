@@ -25,7 +25,7 @@ Try the three fixes, train in full, choose on the open test. Write down the reci
 ## Pass rule
 
 - To open the lock: a lead of 2 points on the open test. With no real gain, luck alone still reaches 2 points 4 to 13% of the time. *(new)*
-- To claim: clearly more right answers on the locked test, and no loss on confidence or consistency. *(plan: Success in the [goal](../plan/goal.md))*
+- To claim: clearly more right answers on the locked test, and no loss on confidence or consistency. *(plan: Success in the [goal](../plan/GOAL.md))*
 
 | Go on | Change | Stop |
 |---|---|---|

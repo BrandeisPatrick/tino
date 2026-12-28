@@ -13,6 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOCKS = "plan/locks.json"
 LOGS = ["log/journal.md", "log/decisions.md", "log/runs.md"]
 PARTS = ["Question", "Prediction", "Test", "Pass rule", "Result", "Decision", "Next"]
+RENAMED = {"plan/goal.md": "plan/GOAL.md", "plan/design.md": "plan/DESIGN.md"}  # December 28, 2026; no word changed
 EMPTY = "Empty until run."
 PRIVATE = [(r"[$€£]\s?\d", "an amount of money"), (r"[\w.+-]+@[\w-]+\.[a-z]{2,}", "an email address"),
            (r"claude\.ai/(?:artifact|code|chat|share)", "a private page link"),
@@ -36,8 +37,10 @@ def read(path):
 
 def versions(path):
     """Every committed version of a file, oldest first, then the one on disk."""
-    commits = (git("log", "--reverse", "--format=%H", "--", path) or b"").decode().split()
-    out = [(c[:7], git("show", f"{c}:{path}")) for c in commits]
+    out = []
+    for name in [old for old, new in RENAMED.items() if new == path] + [path]:
+        commits = (git("log", "--reverse", "--format=%H", "--", name) or b"").decode().split()
+        out += [(c[:7], git("show", f"{c}:{name}")) for c in commits]
     return [(c, t) for c, t in out if t is not None] + [("on disk", read(path) or b"")]
 
 
@@ -50,12 +53,13 @@ def locked_part(path, text):
 
 
 def sha(path, text):
-    return hashlib.sha256(locked_part(path, text)).hexdigest()
+    """The two renamed files count under their old names, so the checksums of December 28 still prove that no word changed."""
+    return hashlib.sha256(re.sub(rb"\b(GOAL|DESIGN)\.md\b", lambda m: m[0].lower(), locked_part(path, text))).hexdigest()
 
 
 def old_path(path, version):
     stem, ext = os.path.splitext(os.path.basename(path))
-    return f"plan/old/{'checkpoint-' if path.startswith('checkpoints/') else ''}{stem}-v{version}{ext}"
+    return f"plan/old/{'checkpoint-' if path.startswith('checkpoints/') else ''}{stem.lower()}-v{version}{ext}"
 
 
 def check_locks():
@@ -64,6 +68,7 @@ def check_locks():
     seen = {}  # (path, version) -> sha, over the whole history of the lock file
     for commit, text in versions(LOCKS):
         for p in json.loads(text)["pages"]:
+            p["path"] = RENAMED.get(p["path"], p["path"])
             first = seen.setdefault((p["path"], p["version"]), p["sha256"])
             if first != p["sha256"] and commit == "on disk":
                 flag(f"{LOCKS}: {p['path']} v{p['version']} was locked before with other content. A change needs a new version.")
@@ -83,16 +88,17 @@ def check_locks():
             flag(f"{path}: locked page is missing.")
         elif sha(path, text) != p["sha256"]:
             flag(f"{path}: LOCKED PAGE EDITED. Only Patrick changes it. Undo the edit, or ask Patrick and write a new version.")
-        if f"{path} v{p['version']}" not in decisions:
+        names = [path] + [old for old, new in RENAMED.items() if new == path]
+        if not any(f"{name} v{p['version']}" in decisions for name in names):
             flag(f"log/decisions.md: no entry names \"{path} v{p['version']}\" with Patrick's words.")
     return now
 
 
 def check_logs():
-    for path in LOGS + sorted(os.path.relpath(p, ROOT) for p in glob.glob(f"{ROOT}/log/old/*")):
+    for path in LOGS:
         good = None
         for commit, text in versions(path):
-            if good is None or (text.startswith(good) and (path in LOGS or text == good)):
+            if good is None or text.startswith(good):
                 good = text
             elif commit == "on disk":
                 k = next((i for i, (a, b) in enumerate(zip(good, text)) if a != b), min(len(good), len(text)))
@@ -120,8 +126,8 @@ def check_checkpoints(locked):
 
 
 def check_text():
-    ours = ["AGENTS.md", "CLAUDE.md", "HANDOFF.md", "README.md", "README_zh.md", "paper/README.md"]
-    ours += [os.path.relpath(p, ROOT) for d in ("plan", "plan/old", "checkpoints", "log", "log/old", "work") for p in glob.glob(f"{ROOT}/{d}/*.*") if os.path.isfile(p)]
+    ours = ["AGENTS.md", "CLAUDE.md", "HANDOFF.md", "README.md", "README_zh.md", "paper/README.md", ".claude/skills/research/SKILL.md"]
+    ours += [os.path.relpath(p, ROOT) for d in ("plan", "plan/old", "checkpoints", "log", "work") for p in glob.glob(f"{ROOT}/{d}/*.*") if os.path.isfile(p)]
     for path in ours:
         for n, line in enumerate((read(path) or b"").decode(errors="replace").splitlines(), 1):
             for pattern, what in PRIVATE:

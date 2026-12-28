@@ -17,7 +17,7 @@ Nine questions that can change or end the paper, in the order they must be answe
 "No" means that the plan's usual yes to each step is enough.
 
 - **In a pass rule**, *(plan)* marks what the design already said and *(new)* what these pages added. The new numbers were chosen by an AI agent and approved by Patrick with the pages.
-- **Three changes to the plan came with them** and are in [version 2](../plan/design.md): A ([page 5](05-route.md)), B ([page 7](07-our-recipe.md)), C ([page 8](08-carry.md)).
+- **Three changes to the plan came with them** and are in [version 2](../plan/DESIGN.md): A ([page 5](05-route.md)), B ([page 7](07-our-recipe.md)), C ([page 8](08-carry.md)).
 - **Two fresh reviewers read these pages** on December 28 and want fixes before the runs: [plan/proposals.md](../plan/proposals.md). They wait for Patrick.
 - **Where the percentages come from:** simulation ([phase3_power.py](../scripts/phase3_power.py), [phase3_checkpoint_sims.py](../scripts/phase3_checkpoint_sims.py)) with the run-to-run spread of Tino's finished runs (1.7 points) and wider ones, and saved answers. No model was run for them.
 - **The part from Question to Pass rule is locked** in [plan/locks.json](../plan/locks.json). Result, Decision and Next are filled in after the run. Patrick's final prediction goes in as a new version.

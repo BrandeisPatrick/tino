@@ -1,6 +1,6 @@
 # What tino taught us
 
-Nine lessons from training a 0.6B Jev-style decision model on a 16 GB Mac, October 21–25, 2026. Each lesson comes with the table behind it. The charts are on the published pages in [`docs/pages/`](docs/pages/), and every number below is read from the run records in [`runs/`](runs/INDEX.md). The research questions themselves are answered in [RESEARCH.md](RESEARCH.md).
+Nine lessons from training a 0.6B Jev-style decision model on a 16 GB Mac, October 21–25, 2026. Each lesson comes with the table behind it. Charts are in [`paper/figures/`](paper/figures/), and every number below is read from the run records in [`runs/`](runs/INDEX.md). The research questions themselves are answered in [RESEARCH.md](RESEARCH.md).
 
 **The thesis: how you train a 0.6B decision model matters far less than what it learns from and which random seed you drew.**
 

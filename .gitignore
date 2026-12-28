@@ -8,3 +8,5 @@ checkpoints/*
 *.safetensors
 .DS_Store
 /queue/
+# built by scripts/build_article.py
+/docs/pages/

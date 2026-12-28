@@ -24,7 +24,7 @@ flowchart LR
 |---|---|
 | Phases 1 and 2: 107 recorded runs, smoke tests and stopped runs included | Done |
 | Evidence review: 119 papers, 89 data sets | First pass done, one AI reader per paper: [docs/review/](docs/review/README.md) |
-| Goal and design | Approved provisionally, locked: [plan/goal.md](plan/goal.md), and version 2 of [plan/design.md](plan/design.md) |
+| Goal and design | Approved provisionally, locked: [plan/GOAL.md](plan/GOAL.md), and version 2 of [plan/DESIGN.md](plan/DESIGN.md) |
 | Nine research checkpoints | Approved provisionally, locked, not started: [checkpoints/](checkpoints/README.md). Two reviewers want fixes first: [plan/proposals.md](plan/proposals.md) |
 | Phase 3 code, data, runs, paper text | Not started. Nothing exists yet |
 
@@ -45,19 +45,20 @@ What the finished runs say, in short. Numbers and tests are in [RESEARCH.md](RES
 | Patrick says to start step 1 | Do task A of [work/build.md](work/build.md), then the others in order. Each has a check to pass |
 | You find a paper with the same comparison | Stop and tell Patrick |
 
-Work on the branch `bp/eloquent-brown-ovy4dh`, or on the branch your own instructions name, started from it. `main` is the public front page as of December 2 and far behind.
+Work on the branch `bp/eloquent-brown-ovy4dh`, or on the branch your own instructions name, started from it. `main` still shows the state of December 2, with the old front page, until Patrick says to put this branch on it. It can be moved forward without a conflict.
 
 ## Waiting for Patrick
 
-1. **The second review of the decisions of December 28:** the plan, the nine checkpoints, the changes A, B and C, and with them the twelve fixes below.
-2. The word to start step 1. Every later step and any spending needs its own yes.
-3. The twelve fixes in [plan/proposals.md](plan/proposals.md). They change pass rules and one sentence of the goal. None is in force.
-4. A private upload of the six cloud models (see What still runs).
-5. A PDF of preprint 202612.0605, which our machines cannot open.
-6. In step 1: one question sentence each for LEDGAR, HelpSteer2, HelpSteer3 and CFPB, in Patrick's own words.
-7. Before submission: an account on the conference's submission site. Approval can take two weeks.
+1. **Whether this branch goes on `main`,** so that visitors see the current plan. On December 28 Patrick asked for all research repositories to be public, clean, in one format and with the skill included; that is done here, on this branch.
+2. **The second review of the decisions of December 28:** the plan, the nine checkpoints, the changes A, B and C, and with them the twelve fixes below.
+3. The word to start step 1. Every later step and any spending needs its own yes.
+4. The twelve fixes in [plan/proposals.md](plan/proposals.md). They change pass rules and one sentence of the goal. None is in force.
+5. A private upload of the six cloud models (see What still runs).
+6. A PDF of preprint 202612.0605, which our machines cannot open.
+7. In step 1: one question sentence each for LEDGAR, HelpSteer2, HelpSteer3 and CFPB, in Patrick's own words.
+8. Before submission: an account on the conference's submission site. Approval can take two weeks.
 
-Older, not urgent: whether to upload the weights of 58 other runs (15.3 GB, all 1.7B models among them), which exist only on the Mac; whether to merge this work and `claude/modest-goldberg-iqs7zf` (new model cards, December 2) into `main`; the final Phase 2 write-up ("not now", November 5).
+Older, not urgent: whether to upload the weights of 58 other runs (15.3 GB, all 1.7B models among them), which exist only on the Mac; whether to merge `claude/modest-goldberg-iqs7zf` (new model cards, December 2); the final Phase 2 write-up ("not now", November 5).
 
 An answer to one is not an answer to the others.
 
@@ -89,7 +90,7 @@ The full rules, with the limits for the Mac, are in [AGENTS.md](AGENTS.md).
 **Repository**
 - `checkpoints/` holds the research pages and, ignored by git, the model weights of runs. Never clear it as a whole.
 - Cloud clones are shallow. Run `git fetch --unshallow` before trusting the history part of `scripts/check_repo.py`.
-- [RESEARCH.md](RESEARCH.md), [LESSONS.md](LESSONS.md) and the old [article](paper/article.md) quote two-seed means and call 1,000 questions too few to train on; a second full fine-tune did train. The README counts 86 runs.
+- [RESEARCH.md](RESEARCH.md), [LESSONS.md](LESSONS.md) and the old [article](paper/article.md) quote two-seed means and call 1,000 questions too few to train on; a second full fine-tune did train. [The released-models page](docs/RELEASED_MODELS.md) counts 86 runs.
 - Run records from December name `JOURNAL.md`. It is now [log/journal.md](log/journal.md).
 
 ## What still runs
@@ -112,4 +113,4 @@ No key, password or token is in this repository, and none may be added.
 
 ## Where everything is
 
-[plan/](plan/goal.md) goal, design, sources, locks · [checkpoints/](checkpoints/README.md) one page per question · [log/](log/README.md) journal, decisions, runs · [work/](work/README.md) code and data: where they are, how to run and build · [paper/](paper/README.md) texts · [docs/](docs/TRACKING.md) earlier phases, evidence, and a map of every file.
+[plan/](plan/GOAL.md) goal, design, sources, locks · [checkpoints/](checkpoints/README.md) one page per question · [log/](log/README.md) journal, decisions, runs · [work/](work/README.md) code and data: where they are, how to run and build · [paper/](paper/README.md) texts · [docs/](docs/TRACKING.md) earlier phases, evidence, and a map of every file.

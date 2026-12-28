@@ -1,4 +1,4 @@
-"""How often the claim rule of plan/design.md would find a true gap. Simulation only: no data, no model.
+"""How often the claim rule of plan/DESIGN.md would find a true gap. Simulation only: no data, no model.
 
     uv run --no-project --with numpy --with scipy python scripts/phase3_power.py
 

@@ -2,6 +2,8 @@
 
 For every person and AI agent. **Read [HANDOFF.md](HANDOFF.md) first:** it says where we are, what is next and what may not be started. This page holds the rules, and only the rules.
 
+The way of working is the research skill, [.claude/skills/research/SKILL.md](.claude/skills/research/SKILL.md), a copy of Patrick's own. It says private by default; **Patrick chose public repositories** on December 28, 2026. Where the skill and this page differ, this page counts.
+
 ## Before you launch anything
 
 - **Patrick starts every step.** A step has started only if [HANDOFF.md](HANDOFF.md) and [log/decisions.md](log/decisions.md) hold Patrick's word for that step. Without it: no training (practice runs included), no building of that step, no rental, no paid service, no upload of models or data, no pull request, no merge.
@@ -13,8 +15,8 @@ For every person and AI agent. **Read [HANDOFF.md](HANDOFF.md) first:** it says 
 1. **Only Patrick changes** the question, a pass rule, the data that counts, or the budget.
 2. If the work needs such a change, **stop and ask.** After a yes, write a new version of the page and keep the old one in [plan/old/](plan/old/README.md).
 3. **Results seen before a goal change are only hints.** They cannot support a claim under the new goal.
-4. **A fresh agent judges drift.** It sees only [plan/goal.md](plan/goal.md) and the result, not the discussion.
-5. Read [plan/goal.md](plan/goal.md) when you start, before each checkpoint, and after your context was cut or summarized.
+4. **A fresh agent judges drift.** It sees only [plan/GOAL.md](plan/GOAL.md) and the result, not the discussion.
+5. Read [plan/GOAL.md](plan/GOAL.md) when you start, before each checkpoint, and after your context was cut or summarized.
 6. **Locked pages** are listed in [plan/locks.json](plan/locks.json). Run `python3 scripts/check_repo.py` before every commit; GitHub runs it on every push. It flags an edited locked page, an edited log, private details and broken links. It cannot know whether Patrick agreed. That is what the words in [log/decisions.md](log/decisions.md) are for.
 
 ## Checkpoints
@@ -38,7 +40,7 @@ For every person and AI agent. **Read [HANDOFF.md](HANDOFF.md) first:** it says 
 - **The locked test is opened once**, at the point the plan names. Before that nobody scores a model on it, except the one check of guess levels in the [build guide](work/build.md).
 - Never change a claim rule after seeing results. Never claim anything from a single run. Never average Mac and cloud runs of one recipe.
 - Keep failed and null results.
-- Phase 2 statistics: per-question correctness averaged over seeds, a paired sign-flip permutation test with a bootstrap interval, and Holm's correction within each research question. A difference counts as a claim only if every seed-matched pair agrees in sign; otherwise it is a lean. Phase 3 has its own rule in [plan/design.md](plan/design.md).
+- Phase 2 statistics: per-question correctness averaged over seeds, a paired sign-flip permutation test with a bootstrap interval, and Holm's correction within each research question. A difference counts as a claim only if every seed-matched pair agrees in sign; otherwise it is a lean. Phase 3 has its own rule in [plan/DESIGN.md](plan/DESIGN.md).
 
 ## The machine: a 16 GB Apple M4 with unified memory
 
