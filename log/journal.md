@@ -332,3 +332,4 @@ What we are doing, why, and what comes next, one entry per working day. **New en
   - 425 recorded scores were computed again from the saved answers: 394 match as they are, 31 once ties or written answers are counted as the run did, none differ.
   - **Found:** 60 of the 764 questions of the `transfer-v4` test are copies, 35 of them with the options in another order. Tests that treat them as separate questions look a little surer than they are. Nothing was changed because of it.
   - The run records show 57 finished runs whose weights are only on the Mac. Older notes say 58; the difference was not traced.
+- **`main` now points to the hand-over data set** and holds its card, its builder and these notes, at Patrick's word. No history was rewritten.
