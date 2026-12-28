@@ -1,6 +1,6 @@
 # Checkpoints
 
-Nine questions that can change or end the paper, in the order they must be answered. **All nine are approved and none has started.** Patrick, December 28, 2026: "Approve with A, B, C". A start needs a new word from Patrick.
+Nine questions that can change or end the paper, in the order they must be answered. **All nine are approved and none has started.** Patrick, December 28, 2026: "Approve with A, B, C". A start needs a new word from Patrick. **The approval is provisional:** Patrick reviews it again, see [HANDOFF.md](../HANDOFF.md).
 
 | | Question | When | Patrick needed | Status |
 |---|---|---|---|---|

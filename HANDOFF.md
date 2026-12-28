@@ -3,6 +3,8 @@
 The present state of tino, for anyone who takes over with only this repository. Kept current; brought up to date December 28, 2026. The rules are in [AGENTS.md](AGENTS.md).
 
 > **Nothing may be started.** On December 28 Patrick, the owner, approved the plan ("Approve, don't start"), then the checkpoints and three plan changes ("Approve with A, B, C"). Neither is a start. Starting any step needs a new word from Patrick, the free first step included.
+>
+> **The approvals are provisional.** Later that day Patrick wrote: "My decisions abt research remain questionable let's review again tmr". Treat the plan, the checkpoints and the changes A, B and C as unconfirmed until Patrick has reviewed them again. A word to start needs that confirmation first.
 
 ## Where we are
 
@@ -22,8 +24,8 @@ flowchart LR
 |---|---|
 | Phases 1 and 2: 107 recorded runs, smoke tests and stopped runs included | Done |
 | Evidence review: 119 papers, 89 data sets | First pass done, one AI reader per paper: [docs/review/](docs/review/README.md) |
-| Goal and design | Approved, locked: [plan/goal.md](plan/goal.md), and version 2 of [plan/design.md](plan/design.md) |
-| Nine research checkpoints | Approved, locked, not started: [checkpoints/](checkpoints/README.md). Two reviewers want fixes first: [plan/proposals.md](plan/proposals.md) |
+| Goal and design | Approved provisionally, locked: [plan/goal.md](plan/goal.md), and version 2 of [plan/design.md](plan/design.md) |
+| Nine research checkpoints | Approved provisionally, locked, not started: [checkpoints/](checkpoints/README.md). Two reviewers want fixes first: [plan/proposals.md](plan/proposals.md) |
 | Phase 3 code, data, runs, paper text | Not started. Nothing exists yet |
 
 What the finished runs say, in short. Numbers and tests are in [RESEARCH.md](RESEARCH.md), [docs/insights/](docs/insights/README.md) and the recheck in [docs/review/tino_recheck.md](docs/review/tino_recheck.md).
@@ -47,12 +49,13 @@ Work on the branch `bp/eloquent-brown-ovy4dh`, or on the branch your own instruc
 
 ## Waiting for Patrick
 
-1. The word to start step 1. Every later step and any spending needs its own yes.
-2. The twelve fixes in [plan/proposals.md](plan/proposals.md). They change pass rules and one sentence of the goal. None is in force.
-3. A private upload of the six cloud models (see What still runs).
-4. A PDF of preprint 202612.0605, which our machines cannot open.
-5. In step 1: one question sentence each for LEDGAR, HelpSteer2, HelpSteer3 and CFPB, in Patrick's own words.
-6. Before submission: an account on the conference's submission site. Approval can take two weeks.
+1. **The second review of the decisions of December 28:** the plan, the nine checkpoints, the changes A, B and C, and with them the twelve fixes below.
+2. The word to start step 1. Every later step and any spending needs its own yes.
+3. The twelve fixes in [plan/proposals.md](plan/proposals.md). They change pass rules and one sentence of the goal. None is in force.
+4. A private upload of the six cloud models (see What still runs).
+5. A PDF of preprint 202612.0605, which our machines cannot open.
+6. In step 1: one question sentence each for LEDGAR, HelpSteer2, HelpSteer3 and CFPB, in Patrick's own words.
+7. Before submission: an account on the conference's submission site. Approval can take two weeks.
 
 Older, not urgent: whether to upload the weights of 58 other runs (15.3 GB, all 1.7B models among them), which exist only on the Mac; whether to merge this work and `claude/modest-goldberg-iqs7zf` (new model cards, December 2) into `main`; the final Phase 2 write-up ("not now", November 5).
 

@@ -310,3 +310,5 @@ What we are doing, why, and what comes next, one entry per working day. **New en
   - One number of ours was wrong: two more repeats raise the chance on page 4 to 65–80%, not 68–88%.
   - Twelve proposed fixes, with the exact wording, are in [plan/proposals.md](../plan/proposals.md). No locked page was changed. `scripts/phase3_checkpoint_sims.py` prints the chances quoted.
 - **Next:** Patrick's answer on the twelve fixes. The start of step 1 is still a separate word.
+- **Patrick wants to review the research decisions again:** "My decisions abt research remain questionable let's review again tmr". The words came through another session. So the approvals of December 28 are provisional; they are marked so in [HANDOFF.md](../HANDOFF.md) and [decisions.md](decisions.md). Nothing was undone and nothing starts.
+- **Next:** that review, together with the twelve fixes.
