@@ -5,13 +5,14 @@ What we are doing, why, and what comes next, one entry per working day. **Now** 
 ## Now (December 28)
 
 - **New here? Read [START_HERE.md](START_HERE.md).** Patrick asked on December 28 for a record any agent can pick up, and said not to launch.
-- **A plan for the next phase waits for Patrick's decision; nothing is running.** It is [docs/PHASE3.md](docs/PHASE3.md), second version, with a [build guide](docs/PHASE3_BUILD.md): compare two routes to a small decision model (an ordinary LLM turned into one, or an encoder trained directly), then build and test our own recipe. Training in one domain and testing in others is now the side study. No step starts without Patrick's yes.
+- **The next phase is approved and not started; nothing is running.** On December 28 Patrick wrote "Approve, don't start". The plan is [docs/PHASE3.md](docs/PHASE3.md), second version, with a [build guide](docs/PHASE3_BUILD.md): compare two routes to a small decision model (an ordinary LLM turned into one, or an encoder trained directly), then build and test our own recipe. Training in one domain and testing in others is now the side study. No step starts without Patrick's yes.
 - **The evidence review has a first pass** in [docs/review/](docs/review/README.md): 119 papers checked against their sources, 89 data sets, the ten closest studies, and a recheck of Tino's own numbers.
 - **All five setup checks now pass here**, the full-gradient check included, and the manuscript's audit passes with its fourteen remote files.
 - **Two corrections to how earlier results should be read:**
   - The 1.7B adapter's lead on new sources is not settled. The 1.7B runs used half precision and the 0.6B runs full. Against the one 0.6B run in half precision the lead is +2.5 points on decision-v7 (clear of zero), and +1.0 on transfer-v4 and +1.9 on transfer-v9 (neither clear of zero). That control is a single run.
   - In the fallback replay, asking the 4B model on a random 64% of questions already gives 69.5%. Asking when unsure gives 72.4%, and the small model alone 63.8%. So about a third of the gain comes from choosing which questions to ask.
-- **Waiting for Patrick:** the plan; replacing the `kev-suites` wording, which was generated with an AI coding assistant; and a private upload of the six cloud models. Their machine's keep-alive ends on December 29, 9:23 pm New York time.
+- **Decided with it:** the `kev-suites` wording, which was generated with an AI coding assistant, is replaced by templates written by people.
+- **Waiting for Patrick:** the word to start step 1, and a private upload of the six cloud models. Their machine's keep-alive ends on December 29, 9:23 pm New York time.
 
 ### As of December 26
 
@@ -274,4 +275,5 @@ What we are doing, why, and what comes next, one entry per working day. **Now** 
   - [docs/PHASE3.md](docs/PHASE3.md) now holds the exact settings too, and [`scripts/phase3_power.py`](scripts/phase3_power.py) reproduces its chances of finding a gap.
 - **Found while writing it:** Ettin's encoder keeps its three attention parts in one layer and the decoder in three, so the same adapter rank gives them 7.2 and 8.1 million weights. The trainer sends no attention mask, which an encoder needs. TabFact and QuAC are longer than the rest: about 92% of their questions fit 1,024 tokens.
 - **Not done:** a test with a fresh agent reading only this repository. The attempt was stopped by an automatic safety filter before it reported anything.
-- **Next:** Patrick's decision on the plan. After a yes, step 1 is code and data on the cloud machine, starting with task A of the build guide.
+- **Patrick approved the plan as a whole: "Approve, don't start".** The answer came through another session, to a summary of the plan that included the new question wording. So the plan and the wording are settled, and no step may begin, the free first one included. The answer does not cover the six cloud models. The goal is written down in [GOAL.md](GOAL.md).
+- **Next:** wait for Patrick's word to start. Step 1 then begins with task A of the build guide.

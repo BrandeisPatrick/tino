@@ -1,6 +1,6 @@
-# Phase 3 (proposed): two routes to a small decision model
+# Phase 3: two routes to a small decision model
 
-**Status, December 28, 2026: proposed, second version. Nothing here has run, and nothing runs before Patrick approves it.** Two independent AI critics back it. The first version, a transfer study, is in this file's history; it is now the side study. The evidence is in [docs/review/](review/README.md). How to build it, task by task, is in [PHASE3_BUILD.md](PHASE3_BUILD.md). New to the project? Start at [START_HERE.md](../START_HERE.md).
+**Status, December 28, 2026: approved by Patrick as a whole ("Approve, don't start"), not started. Nothing here has run, and nothing runs before Patrick says to start.** This is the second version. Two independent AI critics back it. The first version, a transfer study, is in this file's history; it is now the side study. The evidence is in [docs/review/](review/README.md). How to build it, task by task, is in [PHASE3_BUILD.md](PHASE3_BUILD.md). New to the project? Start at [START_HERE.md](../START_HERE.md).
 
 ## Question
 
@@ -75,7 +75,7 @@ Every source is pinned to a version, with its stated licence and what to watch f
 - **Varied 22:** the last four above, with SNLI, TabFact, SQuAD 2.0, QuAC, Circa, CosmosQA, Social IQa, MASSIVE, Amazon ESCI, CFPB complaints, Civil Comments, GoEmotions, Measuring Hate Speech, HelpSteer2, HelpSteer3, LEDGAR, UNFAIR-ToS, RuleTaker.
 - **Open test, 8 × 625:** CLINC150, HateXplain, ARC, CommonsenseQA, MMLU, SciQ, PAWS, TweetEval offensive.
 - **Locked test, 8 × 625, opened once:** WANLI, CaseHOLD, MedMCQA, PubMedQA, StrategyQA, DICES, Schema-Guided Dialogue, Moral Stories. GPT-3 wrote WANLI from MultiNLI examples, so it counts as a trained kind of question.
-- `kev-suites` question wording was generated with an AI coding assistant whose model is not named, and six of its ten sources state no usable licence. The plan rebuilds the wording from templates written by people, if Patrick agrees.
+- `kev-suites` question wording was generated with an AI coding assistant whose model is not named, and six of its ten sources state no usable licence. The wording is rebuilt from templates written by people; Patrick approved this with the plan.
 - Left out: procedural-typed-decisions (written with Claude), assay-synthetic, VitaminC, DynaSent, Aegis 2.0. Reasons in [data_provenance.md](review/data_provenance.md). Nothing Claude wrote may train a model.
 
 ## The 18 proposed methods

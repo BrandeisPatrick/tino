@@ -1,11 +1,11 @@
 # How to build Phase 3
 
-**Status, December 28, 2026: a guide for work that is not approved yet. Nothing below has been started.** What and why is in [PHASE3.md](PHASE3.md). This file is how. Names of new files are suggestions. Lines marked *suggested* are not part of the plan the reviewers read; the choice is open until it is written here as decided.
+**Status, December 28, 2026: the plan is approved, the start is not. Nothing below has been started.** What and why is in [PHASE3.md](PHASE3.md). This file is how. Names of new files are suggestions. Lines marked *suggested* are not part of the approved plan; the choice is open until it is written here as decided.
 
 ## Before anything
 
-1. Look in [START_HERE.md](../START_HERE.md) for Patrick's yes to step 1. Without it, stop.
-2. Check whether Patrick agreed to replace the question wording. If not, keep the `kev-suites` wording for the usual 10 sources and say so in the paper. The varied 22 need human wording either way.
+1. Look in [START_HERE.md](../START_HERE.md) for Patrick's word to start step 1. Without it, stop.
+2. The question wording is settled: Patrick approved replacing it with templates written by people. No `kev-suites` wording is used for training.
 3. Run the five setup checks in [TAKEOVER_PROMPT.md](../TAKEOVER_PROMPT.md) ("Set up and check"). All passed on December 28.
 
 ## What exists and what has to change

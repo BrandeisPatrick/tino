@@ -1,6 +1,6 @@
 # Working on tino
 
-Taking the project over, or new to it? Read [START_HERE.md](START_HERE.md) first: the aim, the design, the progress, and what may not be started. **The Phase 3 plan is not approved. Launch no training, rental or upload without Patrick's yes.** The **Now** section of [JOURNAL.md](JOURNAL.md) holds the current state. [HANDOFF.md](HANDOFF.md) (December 26) has the earlier results and how to run the current code. [docs/PHASE3.md](docs/PHASE3.md) holds the current plan and [docs/PHASE3_BUILD.md](docs/PHASE3_BUILD.md) how to build it. [docs/TRACKING.md](docs/TRACKING.md) says where everything lives. [docs/PHASE2.md](docs/PHASE2.md) holds the previous plan and the hypotheses written before any run.
+Taking the project over, or new to it? Read [START_HERE.md](START_HERE.md) first: the aim, the design, the progress, and what may not be started. **The Phase 3 plan is approved but not started ("Approve, don't start", December 28). Launch no step, training, rental or upload until Patrick says to start it.** [GOAL.md](GOAL.md) holds the approved goal; only Patrick changes it. The **Now** section of [JOURNAL.md](JOURNAL.md) holds the current state. [HANDOFF.md](HANDOFF.md) (December 26) has the earlier results and how to run the current code. [docs/PHASE3.md](docs/PHASE3.md) holds the current plan and [docs/PHASE3_BUILD.md](docs/PHASE3_BUILD.md) how to build it. [docs/TRACKING.md](docs/TRACKING.md) says where everything lives. [docs/PHASE2.md](docs/PHASE2.md) holds the previous plan and the hypotheses written before any run.
 
 ## Keep the record
 
