@@ -49,21 +49,20 @@ What the finished runs say, in short. Numbers and tests are in [RESEARCH.md](RES
 | Patrick says to start step 1 | Do task A of [work/build.md](work/build.md), then the others in order. Each has a check to pass |
 | You find a paper with the same comparison | Stop and tell Patrick |
 
-Work on the branch `bp/eloquent-brown-ovy4dh`, or on the branch your own instructions name, started from it. `main` still shows the state of December 2, with the old front page, until Patrick says to put this branch on it. It can be moved forward without a conflict.
+**Start from `main`.** It holds the current plan since December 28, 2026. Work on the branch your own instructions name, or a new one made from `main`. Moving `main` again needs Patrick's word each time; until then, newer work is on the working branch.
 
 ## Waiting for Patrick
 
 | | Open | Advice |
 |---|---|---|
-| 1 | **Put this branch on `main`?** Visitors still see the old page. On December 28 Patrick asked for all research repositories to be public, clean, in one format and with the skill included. That is done on this branch; the words did not name `main` | Yes |
-| 2 | **The second review:** the plan, the nine checkpoints, the changes A, B and C | Confirm them together with row 3 |
-| 3 | **The twelve fixes** in [plan/proposals.md](plan/proposals.md). They change pass rules and one sentence of the goal. None is in force | Yes to all, before step 1 |
-| 4 | **The word to start step 1.** It is free. Every later step and any spending needs its own yes | Only after rows 2 and 3 |
-| 5 | A PDF of preprint 202612.0605, which our machines cannot open | Before step 3 at the latest |
-| 6 | In step 1: one question sentence each for LEDGAR, HelpSteer2, HelpSteer3 and CFPB, in Patrick's own words | When step 1 starts |
-| 7 | An account on the conference's submission site. Approval can take two weeks | Early |
-| 8 | Upload the weights of 58 older runs, which exist only on the Mac? | Not urgent |
-| 9 | Merge `claude/modest-goldberg-iqs7zf` (new model cards, December 2)? Write up Phase 2 in full ("not now", November 5)? | Not urgent |
+| 1 | **The second review:** the plan, the nine checkpoints, the changes A, B and C | Confirm them together with row 2 |
+| 2 | **The twelve fixes** in [plan/proposals.md](plan/proposals.md). They change pass rules and one sentence of the goal. None is in force | Yes to all, before step 1 |
+| 3 | **The word to start step 1.** It is free. Every later step and any spending needs its own yes | Only after rows 1 and 2 |
+| 4 | A PDF of preprint 202612.0605, which our machines cannot open | Before step 3 at the latest |
+| 5 | In step 1: one question sentence each for LEDGAR, HelpSteer2, HelpSteer3 and CFPB, in Patrick's own words | When step 1 starts |
+| 6 | An account on the conference's submission site. Approval can take two weeks | Early |
+| 7 | Upload the weights of 58 older runs, which exist only on the Mac? | Not urgent |
+| 8 | Merge `claude/modest-goldberg-iqs7zf` (new model cards, December 2)? Write up Phase 2 in full ("not now", November 5)? | Not urgent |
 
 An answer to one is not an answer to the others.
 

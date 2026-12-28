@@ -326,3 +326,5 @@ What we are doing, why, and what comes next, one entry per working day. **New en
   - The money limits and the full review reports were only on a temporary machine. They are now in private storage, `BrandeisPatrick/tino-private`.
   - **Not done:** a test with a fresh agent. The only try, in the morning, was stopped by a safety filter. The new agent's first task is that test.
 - **Next:** Patrick's review with the new agent. Nothing has started.
+- **`main` moved forward to the current version** at Patrick's word, from the state of December 2. No history was rewritten and nothing was merged by force. A new agent now starts from `main`.
+- **Next:** Patrick's review with the new agent.
