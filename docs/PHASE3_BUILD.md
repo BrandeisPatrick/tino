@@ -148,7 +148,7 @@ Settle these in step 1, write the choice here with a reason, and do it before th
 
 - `huggingface.co/api/.../refs/convert/parquet` gives 404 from the cloud machine. The same files load by the commit in the source file.
 - `datasets-server.huggingface.co` is blocked there.
-- TabFact and QuAC are long: about 92% of their questions fit 1,024 Qwen tokens. The 17 other sources counted so far are at 97% or more. Not counted yet: HelpSteer3, CFPB, DICES, Amazon ESCI, Civil Comments, and the usual short ones.
+- TabFact and QuAC are long: about 92% of their questions fit 1,024 Qwen tokens. In HelpSteer3 only about 40% fit. The 17 other sources counted so far are at 97% or more. Not counted yet: CFPB, DICES, Amazon ESCI, Civil Comments, and the usual short ones.
 - The public test splits of CommonsenseQA and MedMCQA have no answers.
 - **The cloud machine's processor changes between days, and with it the speed.** With `amx_bf16` in `lscpu`, half precision (bf16) was about twice as fast as full precision (fp32). Without it, about five times slower. Look before choosing `dtype`, and keep one precision for both sides of a comparison.
 - Seed 2 of the old label recipe collapses in 2 of 8 tries. Watch the first evaluation: a log-loss equal to guessing means collapse.

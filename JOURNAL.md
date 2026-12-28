@@ -273,4 +273,5 @@ What we are doing, why, and what comes next, one entry per working day. **Now** 
   - [docs/phase3_sources.json](docs/phase3_sources.json): 44 data sources and 17 models, each pinned to a version that was reachable today.
   - [docs/PHASE3.md](docs/PHASE3.md) now holds the exact settings too, and [`scripts/phase3_power.py`](scripts/phase3_power.py) reproduces its chances of finding a gap.
 - **Found while writing it:** Ettin's encoder keeps its three attention parts in one layer and the decoder in three, so the same adapter rank gives them 7.2 and 8.1 million weights. The trainer sends no attention mask, which an encoder needs. TabFact and QuAC are longer than the rest: about 92% of their questions fit 1,024 tokens.
+- **Not done:** a test with a fresh agent reading only this repository. The attempt was stopped by an automatic safety filter before it read anything.
 - **Next:** Patrick's decision on the plan. After a yes, step 1 is code and data on the cloud machine, starting with task A of the build guide.

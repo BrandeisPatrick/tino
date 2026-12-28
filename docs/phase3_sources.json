@@ -258,7 +258,7 @@
    ],
    "part": "preference",
    "licence_stated": "cc-by-4.0",
-   "note": "No human question sentence: Patrick writes it."
+   "note": "Long: about 40% fit 1,024 tokens, which is still enough. No human question sentence: Patrick writes it."
   },
   {
    "name": "LEDGAR",
