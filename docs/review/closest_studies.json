@@ -1,0 +1,528 @@
+[
+ {
+  "paper": "MultiQA: An Empirical Investigation of Generalization and Transfer in Reading Comprehension",
+  "id": "P19-1485 (arXiv 1905.13453)",
+  "url": "https://aclanthology.org/P19-1485/",
+  "year": 2019,
+  "sizes": "BERT-base (controlled runs), BERT-large (final model), DocQA (recurrent); parameter counts not stated",
+  "a": {
+   "v": "yes",
+   "why": "Large datasets one at a time, 75K examples each, against a 75K mix (15K from each of five). Table 2.",
+   "quote": "taking 75K examples from each dataset to control for size. We also create MULTI-75K, which contains 15K examples from the five large dataset"
+  },
+  "b": {
+   "v": "no",
+   "why": "DocQA (recurrent) and BERT only; no decoder.",
+   "quote": "We carry our empirical investigation using two models."
+  },
+  "c": {
+   "v": "no",
+   "why": "One output type: start and end positions of a text span.",
+   "quote": "outputs a distribution over start and end span positions"
+  },
+  "d": {
+   "v": "not stated",
+   "why": "No mention of seeds or repeated runs in the arXiv or ACL text.",
+   "quote": ""
+  },
+  "e": {
+   "v": "no",
+   "why": "Exact match and token F1 only.",
+   "quote": "Table 2 shows exact match (EM) performance"
+  },
+  "f": {
+   "v": "no",
+   "why": "The reference is training on the target dataset itself, not an untrained model.",
+   "quote": "The row SELF corresponds to training and testing on the target itself, and is provided for reference"
+  },
+  "g": {
+   "v": "partly",
+   "why": "Answers are free spans, with no option list; the question sources vary (Table 1).",
+   "quote": "we focus on the single-turn extractive setting, where the answer"
+  },
+  "h": {
+   "v": "partly",
+   "why": "TriviaQA keeps the questions and changes only the text (Table 5: for example 60.7 to 48.4). New question kinds are never tested apart from new text.",
+   "quote": "because questions are identical across the datasets, we can see the effect on generalization due to the context language only"
+  },
+  "result": "On datasets not trained on, the best single source scored 31.5% (relative) below training on the target dataset itself, and an equal-size mix scored only 3.7% (relative) below the best single source, both averaged over datasets (section 4.1, Table 2).",
+  "read": "full"
+ },
+ {
+  "paper": "Unveiling the Generalization Power of Fine-Tuned Large Language Models",
+  "id": "2024.naacl-long.51 (arXiv 2403.09162)",
+  "url": "https://aclanthology.org/2024.naacl-long.51/",
+  "year": 2024,
+  "sizes": "Llama-2-7b only",
+  "a": {
+   "v": "partly",
+   "why": "One training dataset per task at 2,000, 4,000 or 6,000 samples; no mix.",
+   "quote": "For each task, we designate a specific dataset as the training set"
+  },
+  "b": {
+   "v": "no",
+   "why": "One decoder.",
+   "quote": "We conduct all experiments using the open-sourced Llama-2-7b"
+  },
+  "c": {
+   "v": "no",
+   "why": "Answers in words only, even for classification.",
+   "quote": "we use the language modeling head to predict labels in the text form during training"
+  },
+  "d": {
+   "v": "not stated",
+   "why": "No mention of seeds or repeated runs in the arXiv or ACL text.",
+   "quote": ""
+  },
+  "e": {
+   "v": "no",
+   "why": "Rouge-L and accuracy only.",
+   "quote": "and the accuracy for classification tasks"
+  },
+  "f": {
+   "v": "yes",
+   "why": "Untrained Llama-2 is a line in Figures 1 to 3.",
+   "quote": "baseline Llama-2 (0 training samples, orange line)"
+  },
+  "g": {
+   "v": "yes",
+   "why": "Five tasks: summarization, question generation, sentiment, paraphrase, and three-way inference (Table 4).",
+   "quote": "Natural Language Inference (NLI), which contains three label categories"
+  },
+  "h": {
+   "v": "yes",
+   "why": "Tests the same task on new datasets (Figure 2) and different tasks (Figure 3) separately.",
+   "quote": "in-domain vs. out-of-domain data and same vs. different tasks"
+  },
+  "result": "On new datasets of the same task, tuned models beat the untrained model on paraphrase and inference (GPTNLI without examples: about 0.36 to about 0.8, read off the chart in Figure 2), were about level on sentiment, and scored lower on all four generation sets.",
+  "read": "full"
+ },
+ {
+  "paper": "Honest Small Decision Models for Finance: Scale, Specialization Collapse, and Mixed-Corpus Remediation",
+  "id": "arXiv 2611.03755",
+  "url": "https://arxiv.org/abs/2611.03755",
+  "year": 2026,
+  "sizes": "0.8B to 32B: Qwen3.5 0.8B/2B/4B/9B, Qwen3.8-27B, K2-Horizon 0.9B/3.7B/7B/32B",
+  "a": {
+   "v": "partly",
+   "why": "Three corpora one at a time and all together, but sizes differ: 14,576, 1,857 and 15,640 rows against 32,073 mixed (Tables 5, 6).",
+   "quote": "Concatenating all three corpora (32,073 rows)"
+  },
+  "b": {
+   "v": "no",
+   "why": "Two families, both decoders.",
+   "quote": "Nine rungs across two families that enter the study as equals"
+  },
+  "c": {
+   "v": "no",
+   "why": "All answers are read from the language-model head.",
+   "quote": "We read these probabilities from the language-model head over single-token codes"
+  },
+  "d": {
+   "v": "partly",
+   "why": "3 seeds at Qwen 2B only (Table 6); the other sizes are single runs.",
+   "quote": "Ladder cells are single training runs"
+  },
+  "e": {
+   "v": "yes",
+   "why": "Calibration error on panels not trained on (Tables 1, 6). Narrow models on the public benchmark: accuracy only.",
+   "quote": "the kev-only generalist sits at chance on outcome questions (accuracy 0.300, ECE 0.092 across seeds)"
+  },
+  "f": {
+   "v": "yes",
+   "why": "Table 2, on the two finance panels only; not on the public benchmark where the collapse is measured.",
+   "quote": "Zero-shot (base, same readout) vs. trained adapters"
+  },
+  "g": {
+   "v": "yes",
+   "why": "Choice, 0-9 score and true/false.",
+   "quote": "choice = letters A–Z, score = ordinal digits 0–9"
+  },
+  "h": {
+   "v": "no",
+   "why": "The three corpora differ in subject and question kind at once; within a corpus only held-out phrasings and thresholds are tested.",
+   "quote": "held-out splits carry unseen phrasings"
+  },
+  "result": "At 2B (3 seeds), accuracy on the public benchmark was 0.812 after public-benchmark training, 0.627 after policy-only, 0.461 after outcome-only and 0.813 after training on all three together (Table 6).",
+  "read": "full"
+ },
+ {
+  "paper": "LLM-as-Jev: LLMs Are Already Jev-Style Decision Models—When and How to Fine-Tune Them",
+  "id": "arXiv 2610.02076",
+  "url": "https://arxiv.org/abs/2610.02076",
+  "year": 2026,
+  "sizes": "0.6B (Qwen3-0.6B) and 4B (Qwen3.5-4B)",
+  "a": {
+   "v": "partly",
+   "why": "A mostly-intent set (95,461 examples, about half intent) against smaller mixes of 9,000 to 30,000; sizes and steps differ, and no arm lacks intent data (Tables 3, 5, 7).",
+   "quote": "Because every mixture incorporates intent classification"
+  },
+  "b": {
+   "v": "no",
+   "why": "Two Qwen decoders; no encoder.",
+   "quote": ""
+  },
+  "c": {
+   "v": "no",
+   "why": "No trained head anywhere. It does compare scoring option numbers with generating text on the same 4B model (81.4 against 81.4, Table 1), which is two readings of one head.",
+   "quote": "Because our framework introduces no specialized heads or custom tokens"
+  },
+  "d": {
+   "v": "no",
+   "why": "1 seed.",
+   "quote": "each configuration is trained with a single random seed"
+  },
+  "e": {
+   "v": "yes",
+   "why": "Calibration error and Brier on JevBench, not trained on (Table 7, External Table 8).",
+   "quote": "231 public items as an out-of-distribution diagnostic suite"
+  },
+  "f": {
+   "v": "yes",
+   "why": "Untrained rows (\"original\") in Table 7 and Figure 4.",
+   "quote": "Change from the original model after training on the intent"
+  },
+  "g": {
+   "v": "yes",
+   "why": "Choice, yes/no and score; up to 151 options (Table 3).",
+   "quote": "CLINC150 with 151 classes"
+  },
+  "h": {
+   "v": "partly",
+   "why": "Reports a trained question kind on a new dataset (Banking77) apart from uncovered benchmarks, but never as topic against question kind, and with one such dataset.",
+   "quote": "Performance improvements track the specific task structures covered during training"
+  },
+  "result": "Training on the mostly-intent set raised 4B Banking77 accuracy from 69.0 to 76.7 but cut JevBench from 81.4 to 74.9, with calibration error rising from .057 to .134; at 0.6B JevBench went from 56.7 to 53.7 (p=.40).",
+  "read": "full"
+ },
+ {
+  "paper": "Task Format as a Factor in Adaptation",
+  "id": "arXiv 2610.33813",
+  "url": "https://arxiv.org/abs/2610.33813",
+  "year": 2026,
+  "sizes": "Ettin 400M encoder and decoder (396M parameters); untrained 8B reference (Ministral 3 8B)",
+  "a": {
+   "v": "no",
+   "why": "One training corpus, no mix.",
+   "quote": "on a single training corpus of 29K rows"
+  },
+  "b": {
+   "v": "yes",
+   "why": "Matched 400M pair.",
+   "quote": "share one pretraining mixture, recipe, and tokenizer, so architecture is the only pretraining difference"
+  },
+  "c": {
+   "v": "yes",
+   "why": "Classification head against a generated verdict on the same decoder (Table 2, cells 1 to 4).",
+   "quote": "Whether the label comes from a classification head or a generated verdict makes little differ"
+  },
+  "d": {
+   "v": "yes",
+   "why": "15 seeds; fewer in the two cells that generate reasons.",
+   "quote": "Each trained cell runs 15 seeds, except the two reason cells"
+  },
+  "e": {
+   "v": "no",
+   "why": "Balanced accuracy, over-refusal, recall and ROC-AUC only; no Brier, log-loss or calibration error in the text.",
+   "quote": ""
+  },
+  "f": {
+   "v": "yes",
+   "why": "Untrained 400M pair (cells 9, 10) and a prompted 8B.",
+   "quote": "the 400M encoder and decoder score at chance in domain (51.5% and 48.0%"
+  },
+  "g": {
+   "v": "no",
+   "why": "One yes/no question.",
+   "quote": "The task is binary prompt-safety classification"
+  },
+  "h": {
+   "v": "partly",
+   "why": "Same yes/no question on new prompt collections only; no new question kind, and the meaning of unsafe shifts between collections.",
+   "quote": "each with its own source and definition of unsafe"
+  },
+  "result": "With full tuning and a head, the encoder beat the matched decoder 84.6% to 80.8% in domain and 69.6% to 56.5% on WildJailbreak; on the decoder, a head and a generated verdict were close (80.8% and 81.3%).",
+  "read": "full"
+ },
+ {
+  "paper": "Small Heads, Strong Decisions",
+  "id": "arXiv 2611.15592",
+  "url": "https://arxiv.org/abs/2611.15592",
+  "year": 2026,
+  "sizes": "0.6B to 14B: Qwen3 0.6B/1.7B/4B/8B/14B, Gemma 4 E2B/E4B/12B, Ministral 3 3B/8B/14B; plus one 27B model",
+  "a": {
+   "v": "no",
+   "why": "Every model gets the same mix.",
+   "quote": "We train every model on the same mixture of 15 public English sources"
+  },
+  "b": {
+   "v": "no",
+   "why": "Decoders only; it does switch one decoder to two-way attention (Table 6).",
+   "quote": "Decision 1.0 also includes encoder models, which we do not study"
+  },
+  "c": {
+   "v": "yes",
+   "why": "Table 3: trained heads against letter answers on Qwen3-0.6B.",
+   "quote": "LM letter readout leads the cosine head by +1.41 points"
+  },
+  "d": {
+   "v": "no",
+   "why": "1 seed. Three seeds only for the second stage of the 27B model, whose weights were then averaged.",
+   "quote": "not seed noise"
+  },
+  "e": {
+   "v": "yes",
+   "why": "Calibration error on 5 held-out sources, after calibration (Table 3).",
+   "quote": "ECE is after calibration, averaged over sources"
+  },
+  "f": {
+   "v": "no",
+   "why": "No untrained row found in any table; Table 9 compares starting checkpoints, all trained.",
+   "quote": ""
+  },
+  "g": {
+   "v": "yes",
+   "why": "Choice, yes/no and score.",
+   "quote": "Together they cover all three question types, between 2 and 151"
+  },
+  "h": {
+   "v": "no",
+   "why": "The five held-out sources mix topic labels, science questions and reading comprehension, and are averaged.",
+   "quote": "This task-level pattern does not separate passage length from task type or reasoning demands"
+  },
+  "result": "At 0.6B on five sources not trained on, letter answers scored 79.4% and the small cosine head 78.0% (+1.41 points, 95% interval 0.54 to 2.25); going from 0.6B to 4B raised the cosine head from 78.0% to 88.9% there.",
+  "read": "full"
+ },
+ {
+  "paper": "Extending Reasoning in Typed Decision Models via Adaptive Looping (RELOAD)",
+  "id": "arXiv 2611.07736",
+  "url": "https://arxiv.org/abs/2611.07736",
+  "year": 2026,
+  "sizes": "Encoders 395M (Von), 400M and 1B (Ettin); decoders Qwen3 0.6B, 1.7B, 4B",
+  "a": {
+   "v": "no",
+   "why": "One mix for all models (Table 9 changes only its size).",
+   "quote": "fully fine-tuned for two epochs on one broad mixture"
+  },
+  "b": {
+   "v": "partly",
+   "why": "Three encoders and three decoders, not matched.",
+   "quote": "although the two families also differ in pretraining and input format"
+  },
+  "c": {
+   "v": "no",
+   "why": "Trained models all use a head; letters are used only for untrained models (Table 19).",
+   "quote": "Base Qwen3 models answer through the probabilities of the option letters"
+  },
+  "d": {
+   "v": "yes",
+   "why": "3 seeds.",
+   "quote": "averaged over three seeds"
+  },
+  "e": {
+   "v": "yes",
+   "why": "Brier on unseen benchmarks (Tables 1, 6).",
+   "quote": "Brier score (lower is better), mean ± standard deviation over three seeds"
+  },
+  "f": {
+   "v": "yes",
+   "why": "Table 19; the untrained models answer by letter and the trained ones by head, so two things change.",
+   "quote": "Base models, zero-shot letter readout"
+  },
+  "g": {
+   "v": "yes",
+   "why": "Two-, three-, four- and nine-way questions.",
+   "quote": "33% for ParaRules, JustLogic, ProverQA and BoardgameQA, 25% for ReClor and LogiQA 2.0, 50% for ReSQ"
+  },
+  "h": {
+   "v": "partly",
+   "why": "One unseen set (ParaRules) rewords a trained question kind and has its own column in Table 6, but the average pools it with new kinds and the paper does not draw the contrast.",
+   "quote": "ProofWriter-style theories rewritten by crowd workers in natural, varied language"
+  },
+  "result": "Four passes through the middle layers instead of one raised the 395M encoder from 70.6% to 85.7% on longer reasoning and from 50.9% to 54.1% out of distribution; Qwen3-4B went from 62.0% to 72.1% and from 60.4% to 62.0% (Table 1).",
+  "read": "full",
+  "extra": {
+   "question": "Out-of-domain averages for Ettin-400M, Ettin-1B and Qwen3-0.6B: 47.9/48.7/52.6 or 45.3/46.2/50.6?",
+   "answer": "Both are in the paper and both are single-pass accuracy (%), 3 seeds. They average different sets.",
+   "table_1_and_4": {
+    "covers": "nine sets: Kev transfer plus eight unseen benchmarks",
+    "single_pass": {
+     "Ettin-400M": 47.9,
+     "Ettin-1B": 48.7,
+     "Qwen3-0.6B": 52.6
+    },
+    "four_passes": {
+     "Ettin-400M": 50.5,
+     "Ettin-1B": 53.2,
+     "Qwen3-0.6B": 53.4
+    }
+   },
+   "table_6": {
+    "covers": "the eight unseen benchmarks only",
+    "single_pass": {
+     "Ettin-400M": 45.3,
+     "Ettin-1B": 46.2,
+     "Qwen3-0.6B": 50.6
+    },
+    "four_passes": {
+     "Ettin-400M": 48.0,
+     "Ettin-1B": 50.6,
+     "Qwen3-0.6B": 51.9
+    }
+   },
+   "quote": "Out-of-distribution: Kev transfer and eight unseen benchmarks, zero-shot"
+  }
+ },
+ {
+  "paper": "Joint or Per-Option? Compact Encoders for Closed-Set Decisions from 17 Million to 1 Billion Parameters",
+  "id": "arXiv 2610.30970",
+  "url": "https://arxiv.org/abs/2610.30970",
+  "year": 2026,
+  "sizes": "Encoders 17M, 32M, 68M, 150M, 400M, 1B (Ettin rerankers)",
+  "a": {
+   "v": "no",
+   "why": "Every model gets a mix; no single-source model.",
+   "quote": "fixed subset of 150,000 questions sampled from the stage-1 mix"
+  },
+  "b": {
+   "v": "partly",
+   "why": "Trained encoders against two untrained small decoders, not matched (Table 4).",
+   "quote": "they measure a plain letter readout, not the best these models can do"
+  },
+  "c": {
+   "v": "no",
+   "why": "Compares reading all options together with one at a time; both use the same head.",
+   "quote": "Both apply the same head at the [OPT] positions"
+  },
+  "d": {
+   "v": "partly",
+   "why": "3 seeds in the 32M comparison only; no seeds stated for the six released models.",
+   "quote": "and three seeds per arm"
+  },
+  "e": {
+   "v": "yes",
+   "why": "Brier and calibration error on unseen tasks (Table 6).",
+   "quote": "On unseen S1-Arena tasks every Crivo has a Brier score no better than the uniform guess (0.619)"
+  },
+  "f": {
+   "v": "yes",
+   "why": "At 32M only (Tables 4, 5).",
+   "quote": "The untrained Ettin-32M reranker, i.e. Crivo-32M before training"
+  },
+  "g": {
+   "v": "yes",
+   "why": "Choice, yes/no and score; lists of up to 151 labels.",
+   "quote": "In the Jev format these types are called choice, noul and score"
+  },
+  "h": {
+   "v": "partly",
+   "why": "Private tests score fresh items of the same tasks apart from new domains (Table 8), but new domains change topic and task together.",
+   "quote": "built from fresh data” (same skills, S) and decision tasks from new domains (O)"
+  },
+  "result": "At 32M and matched compute, scoring options one at a time beat reading them together by 0.028 chance-corrected skill (0.245 against 0.217, 3 seeds), but not detectably on unseen external tasks (+0.011, 95% interval -0.009 to 0.031) (Table 3).",
+  "read": "full"
+ },
+ {
+  "paper": "SHIFT-JEV: Certified Abstention and Gain-Gated Continual Adaptation for LLM-Based Decision Models under Distribution Shift",
+  "id": "arXiv 2610.34329",
+  "url": "https://arxiv.org/abs/2610.34329",
+  "year": 2026,
+  "sizes": "0.6B and 4B (Qwen3), trained; Phi-4-mini, untrained only",
+  "a": {
+   "v": "no",
+   "why": "One four-task mix, then new sources added one after another; no single-source model and no mix comparison.",
+   "quote": "B2 is B1 fine-tuned on an ID mixture"
+  },
+  "b": {
+   "v": "no",
+   "why": "Decoders only.",
+   "quote": "The backbones are Qwen3-0.6B"
+  },
+  "c": {
+   "v": "no",
+   "why": "No trained head; option numbers are scored with the language-model head.",
+   "quote": "text-mode decoding agrees with the scored decision on all audited items"
+  },
+  "d": {
+   "v": "yes",
+   "why": "3 seeds at both sizes; stream tests and recipe ablations use one.",
+   "quote": "use three seeds (20260922, 13 and 42)"
+  },
+  "e": {
+   "v": "yes",
+   "why": "Calibration error on sources not trained on, such as Banking77 and MMLU (Table 4). No Brier or log-loss.",
+   "quote": "reduces the shift-averaged ECE from 0.289 to 0.087 for Qwen3-0.6B"
+  },
+  "f": {
+   "v": "yes",
+   "why": "Tables 4 and 5; the untrained rows have no temperature scaling, the tuned ones do.",
+   "quote": "frozen model (B1, raw) and the fine-tuned, temperature-scaled model"
+  },
+  "g": {
+   "v": "yes",
+   "why": "Topic, sentiment, yes/no, exam and intent questions; up to 77 options.",
+   "quote": "Banking77 with 77 intents"
+  },
+  "h": {
+   "v": "partly",
+   "why": "Changes to the option list are tested on the same items, but \"domain shift\" changes topic and question kind together.",
+   "quote": "four candidate-set perturbations of ID items: option rotation, label paraphrase and an added near-duplicate distractor, which leave the task unchanged"
+  },
+  "result": "After training on a four-task mix, average accuracy under shift went from 57.5% to 64.2% at 0.6B and from 80.4% to 80.1% at 4B, while calibration error fell from 0.289 to 0.087 and from 0.182 to 0.078, partly through temperature scaling (Table 5).",
+  "read": "full"
+ },
+ {
+  "paper": "Confidence Is Not a Promise: A Reference Audit of Typed Decision Models",
+  "id": "arXiv 2610.36311",
+  "url": "https://arxiv.org/abs/2610.36311",
+  "year": 2026,
+  "sizes": "Laya encoders: 322M (mmBERT-base) and ModernBERT-large (size not stated); Jev 1.13, closed, size unpublished",
+  "a": {
+   "v": "partly",
+   "why": "Laya is tuned separately on each of five domains, at up to 8,000 labels; no mix, and no test of one domain's model on another.",
+   "quote": "after fine-tuning on 250 to 8,000 labelled items of the domain with three seeds"
+  },
+  "b": {
+   "v": "no",
+   "why": "Laya is an encoder, but Jev's architecture is unknown.",
+   "quote": "Its architecture, size, data and reward are not published"
+  },
+  "c": {
+   "v": "no",
+   "why": "Only its usual head against an additive head (Appendix C); no answers in words.",
+   "quote": "a single MLP maps the vector at each anchor to the score"
+  },
+  "d": {
+   "v": "partly",
+   "why": "3 seeds in the domain study; the main MASSIVE tables use one training run.",
+   "quote": "The checkpoint of Table 4 is one fine-tune on the full partition"
+  },
+  "e": {
+   "v": "partly",
+   "why": "Calibration error on four further domains for Jev (training data unpublished) and for released Laya after a temperature fitted there; never for a model the authors tuned elsewhere (Tables 12, 24).",
+   "quote": "is 0.076 on news headlines, 0.087 on Fake.Br, 0.162 on LIAR2 and 0.171 on financial tweets"
+  },
+  "f": {
+   "v": "yes",
+   "why": "Laya before and after tuning (Tables 4, 12); the \"before\" model is already a trained decision model.",
+   "quote": "Laya multilingual answered as released and after fine-tuning"
+  },
+  "g": {
+   "v": "yes",
+   "why": "Two to six options; five different kinds of task.",
+   "quote": "four further domains with two to six options"
+  },
+  "h": {
+   "v": "partly",
+   "why": "The language and typing-noise tests change only the text of the same questions; the domain test changes text and question together.",
+   "quote": "replaced the Portuguese one in every locale, with the options and the gold intent kept"
+  },
+  "result": "Tuned on each domain's own labels, Laya beat Jev from 250 labels on financial tweets (0.926 against 0.728 at the largest size) and Fake.Br (0.981 against 0.716), needed 8,000 to come within 2 points on news headlines, and never did on LIAR2 (Table 12).",
+  "read": "full",
+  "extra": {
+   "question": "What does \"A calibration measured on one task licenses nothing about another\" rest on?",
+   "answer": "It rests on one closed model, Jev 1.13, whose calibration error as returned was 0.020 on Portuguese MASSIVE but 0.076, 0.087, 0.162 and 0.171 on four other tasks (1,000 items each, Table 12, exploratory); no calibration fitted on one task was applied to another, since Laya's temperature was refitted on each.",
+   "quote": "A calibration measured on one task licenses nothing about another"
+  }
+ }
+]

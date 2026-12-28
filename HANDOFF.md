@@ -1,5 +1,7 @@
 # Handover, December 26, 2026
 
+> **Update, December 28.** The aim is now a comparative review of how to train decision models, with experiments of our own. The plan is [docs/PHASE3.md](docs/PHASE3.md), proposed and waiting for Patrick. The evidence is in [docs/review/](docs/review/README.md). **Now** in [JOURNAL.md](JOURNAL.md) is current. Where this handover's "Future directions" disagree with the plan, the plan wins. Two readings below have changed: the 1.7B gain on new sources is not settled at equal precision, and about a third of the fallback gain comes from choosing which questions to ask. The branch for this work is `bp/eloquent-brown-ovy4dh`, which starts from `claude/festive-fermat-g3ddqy`.
+
 For whoever takes tino over with only this repository. Nothing is running and no work is half done, apart from what is listed as unfinished below. Read this, then [CLAUDE.md](CLAUDE.md) (working rules, binding) and the **Now** section of [JOURNAL.md](JOURNAL.md).
 
 ## What tino is

@@ -2,7 +2,17 @@
 
 What we are doing, why, and what comes next, one entry per working day. **Now** is kept current, and new entries go at the end. Earlier days (October 21–29) are told in [docs/TIMELINE.md](docs/TIMELINE.md). Per-run facts are in [runs/INDEX.md](runs/INDEX.md). Results and their significance tests are in [RESEARCH.md](RESEARCH.md) and [docs/PHASE2.md](docs/PHASE2.md).
 
-## Now (December 26)
+## Now (December 28)
+
+- **A plan for the next phase waits for Patrick's decision; nothing is running.** It is [docs/PHASE3.md](docs/PHASE3.md): train small models in one domain, test them in others, and compare kinds of model and mixing. That is the February paper. The comparative review of training methods follows as a longer paper. No step starts without Patrick's yes.
+- **The evidence review has a first pass** in [docs/review/](docs/review/README.md): 119 papers checked against their sources, 89 data sets, the ten closest studies, and a recheck of Tino's own numbers.
+- **All five setup checks now pass here**, the full-gradient check included, and the manuscript's audit passes with its fourteen remote files.
+- **Two corrections to how earlier results should be read:**
+  - The 1.7B adapter's lead on new sources is not settled. The 1.7B runs used half precision and the 0.6B runs full. Against the one 0.6B run in half precision the lead is +2.5 points on decision-v7 (clear of zero), and +1.0 on transfer-v4 and +1.9 on transfer-v9 (neither clear of zero). That control is a single run.
+  - In the fallback replay, asking the 4B model on a random 64% of questions already gives 69.5%. Asking when unsure gives 72.4%, and the small model alone 63.8%. So about a third of the gain comes from choosing which questions to ask.
+- **Waiting for Patrick:** the plan; replacing the `kev-suites` wording, which was generated with an AI coding assistant; and a private upload of the six cloud models. Their machine's keep-alive ends on December 29, 9:23 pm New York time.
+
+### As of December 26
 
 - **The core set is rerun on the cloud machine; nothing is running.** On December 23 Patrick asked to rerun everything on the cloud computer and work from there. `scripts/train_torch.py` is the PyTorch version of `scripts/train.py`; `scripts/cloud_queue.py` runs the jobs in [`scripts/cloud.jobs`](scripts/cloud.jobs) in legs of about 95 minutes, because the machine is temporary. Seven runs of the two main 0.6B recipes were made: six finished and one collapsed. [`scripts/cloud_compare.py`](scripts/cloud_compare.py) compares them with the Mac's ([numbers](docs/cloud_compare.json)); the account is under December 25 below.
   - **The main result repeats:** training on the 4B teacher's probabilities fixes overconfidence and does not change accuracy, on every cloud run as on every Mac run.
@@ -240,3 +250,15 @@ What we are doing, why, and what comes next, one entry per working day. **Now** 
   - **A correction that changes the suggested order.** docs/insights said the training set has only eight rule templates. It has eight kinds of everyday policy and also 1,680 artificial logic policies in 60 shapes, and on unseen shapes the 0.6B label recipe is at chance. That weakens the case for the many-templates experiment, so the first suggestion is now to confirm the 4B helper on the never-seen suites, which needs no training.
   - Found on the way: the branch `claude/modest-goldberg-iqs7zf` (December 2, 25 commits) was never merged. It holds the new model cards, which are live on the Hub.
   - **Archiving the cloud session releases its machine, and the six models with it.** The upload has to be decided first.
+
+## December 27 and 28
+
+- Patrick handed the project to a new session with a new aim: a comparative academic review of how to train better decision models, with experiments of our own. The night's task was a plan only, checked by two independent critics, for a decision at 10:00 on December 28. Patrick's added wishes: try many methods on the cloud first, then sizes on a rented GPU; use more than Tino's own data; and make training in one domain and testing in others a key part, for decision heads and ordinary language models, encoders and decoders.
+- **Checked the earlier literature search.** Of 119 recorded claims, 61 were right and 56 needed a correction, mostly of scope. One was unsupported (the RouteLLM figures) and one page could not be opened. Of the 104 papers that train a model, 41 repeat it three times or more.
+- **Checked 89 data sets.** Three proposed sources held Claude or Anthropic material, against the earlier page. The varied set falls from 27 sources to about 22.
+- **Searched for competing work** up to December 27. No study found has one domain against an equal mix, together with probabilities scored elsewhere, in full. Five come close: Finance (2611.03755), LLM-as-Jev (2610.02076), SecJev (2610.03073), an emotion study in five languages (2611.27721) and a 2025 study of stated confidence (2510.05126).
+- **Rechecked Tino.** Every headline number was recomputed and stands. Cloud CPU runs are about five times slower in bf16 than in fp32, so the 175 hours in the earlier proposal would take about 27 days here.
+- **Dropped or changed on the critics' advice:** one paper became two; learning rates are no longer picked on the mix; the untrained model is read four ways; the claim rule gained "inconclusive"; test sources must have room to move; and the base-against-instruct test was dropped, because a published three-seed study already shows a tie at 4B and 9B.
+- **One finding was not followed as given:** a critic wanted 70.6% as the random baseline for the fallback replay. That figure is for replacing the small model's answer, and the replay mixes the two models' probabilities. The matching baseline is 69.5%. The critic accepted this.
+- Nothing was trained, rented, uploaded or published.
+- **Next:** Patrick's decision on the plan. After a yes, step 1 is code and data on the cloud machine, at no cost.
