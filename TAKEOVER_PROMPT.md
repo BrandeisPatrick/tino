@@ -105,7 +105,7 @@ Accuracy, averaged over seeds:
 
 ## The six newest models are in a private repository
 
-Six cloud models finished between December 23 and 25. Since December 28 their weights are in a private Hugging Face repository on Patrick's account, `BrandeisPatrick/tino-cloud-runs`, one folder per run. You need Patrick's sign-in to download them, and the network must allow `cdn-lfs-us-1.hf.co`. **If you cannot open it, ask Patrick; do not train them again just to have them.** All their scores, predictions and logs are in the repository, so no result is missing. Their file sizes and checksums are in HANDOFF.md.
+Six cloud models finished between December 23 and 25. Since December 28 their weights are in a private Hugging Face repository on Patrick's account, `BrandeisPatrick/tino-cloud-runs`, one folder per run. A session in Patrick's cloud environment named `tino` can download them as it is. Anywhere else you need Patrick's sign-in, and a network that allows `cdn-lfs-us-1.hf.co`. **If you cannot open it, ask Patrick; do not train them again just to have them.** All their scores, predictions and logs are in the repository, so no result is missing. Their file sizes and checksums are in HANDOFF.md.
 
 To make one again, add its line to `scripts/cloud.jobs` and train as above. The name must be new, because the runner skips a name that already has a finished run. Each takes 4.3 to 5.7 hours, about 31 hours for all six. Whether the result is identical to the byte has not been tested.
 

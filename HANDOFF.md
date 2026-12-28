@@ -102,7 +102,7 @@ Six runs finished and one collapsed. Three finished runs have a Mac partner with
 
 Since December 28 they are in a **private** Hugging Face repository on Patrick's account, `BrandeisPatrick/tino-cloud-runs` (revision `ba58d6fb`), one folder per run id with the model, its tokenizer, and the run record under `run/`. `SHA256SUMS` there lists every file. Patrick approved this; making it public is a separate decision. The five released models were not touched.
 
-To get one: `hf download BrandeisPatrick/tino-cloud-runs --include "<run id>/*" --local-dir checkpoints/cloud-runs`, signed in to Patrick's account, then `Decider.load("checkpoints/cloud-runs/<run id>")`. The `tino` cloud environment is signed in already, but its network must also allow the download host `cdn-lfs-us-1.hf.co`.
+To get one: `hf download BrandeisPatrick/tino-cloud-runs --include "<run id>/*" --local-dir checkpoints/cloud-runs`, signed in to Patrick's account, then `Decider.load("checkpoints/cloud-runs/<run id>")`. A session in the `tino` cloud environment needs no sign-in, and its network allows the download host `cdn-lfs-us-1.hf.co`.
 
 No result depends on them. Every score, per-question prediction, config and log is in `runs/<id>/`. Only re-scoring or using these exact models needs the weights. Making them again takes about 31 hours of training for all six. Whether that gives the same bytes has not been tested; a resumed run did repeat its log lines exactly.
 
