@@ -34,7 +34,7 @@ Model checksums are of `model.safetensors`. [docs/MODELS.md](../docs/MODELS.md) 
 | What | Where | Size | Version |
 |---|---|---|---|
 | The six cloud models of December 23 to 25, with their run records | Hub model `BrandeisPatrick/tino-cloud-runs`, one folder per run | 325 MB, 42.5 MB for each `model.safetensors` | commit `ba58d6fb`; all six checksums match [README.md](README.md#the-six-cloud-models) |
-| **Hand-over data set:** questions, predictions, runs, scores, papers, sources and models in eight tidy tables | Hub dataset `BrandeisPatrick/tino-handover`. [Data card](data_card.md); built by [`scripts/build_handover.py`](../scripts/build_handover.py) | 23 MB | see its `manifest.json` |
+| **Hand-over data set:** questions, predictions, runs, scores, papers, sources and models in eight tidy tables | Hub dataset `BrandeisPatrick/tino-handover`. [Data card](data_card.md); built by [`scripts/build_handover.py`](../scripts/build_handover.py) | 22.5 MB, 11 files | commit `288ecef7`; checksums of the tables in its `manifest.json` |
 | Money limits, cost estimate, full review reports | Hub dataset `BrandeisPatrick/tino-private` | 187 kB, 31 files | commit `70c14d63` |
 
 Private files go there and nowhere else. There is no second, private code repository.
