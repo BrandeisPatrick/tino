@@ -1,0 +1,26 @@
+{
+ "about": "Locked pages. Only Patrick changes them. scripts/check_repo.py compares each page with its checksum here. Status lines inside a locked page are from the day of approval; the present state is in HANDOFF.md.",
+ "pages": [
+  {
+   "path": "plan/goal.md",
+   "version": 1,
+   "date": "2026-12-28",
+   "words": "Approve, don't start",
+   "sha256": "63bb0dea3958cf9939de8ff6031ec6383562e91648a0f03564e77aa4b48bbfe9"
+  },
+  {
+   "path": "plan/design.md",
+   "version": 1,
+   "date": "2026-12-28",
+   "words": "Approve, don't start",
+   "sha256": "65983e687b6305c8a94a08569159a66633752dd094fec77b8fc3cacc27276734"
+  },
+  {
+   "path": "plan/sources.json",
+   "version": 1,
+   "date": "2026-12-28",
+   "words": "Approve, don't start",
+   "sha256": "5ef622fc50f651f39c75ff9afb4fa0f1122f0e68c03e1e6bd4dcc064c30ad5f2"
+  }
+ ]
+}

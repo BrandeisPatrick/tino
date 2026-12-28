@@ -323,12 +323,13 @@ Each lesson and the table behind it is in [LESSONS.md](LESSONS.md). The research
 
 | Path | What it holds |
 |---|---|
-| [START_HERE.md](START_HERE.md) | New here? The current aim, the design, the progress and what is still open |
+| [HANDOFF.md](HANDOFF.md) | Taking part or taking over? Where the project is, the next step and what is still open. Rules in [AGENTS.md](AGENTS.md) |
+| [plan/](plan/goal.md), [checkpoints/](checkpoints/README.md) | The current goal and design, and the research questions in order |
 | [RESEARCH.md](RESEARCH.md) | The research questions, the protocol, every experiment and the answers |
 | [LESSONS.md](LESSONS.md) | The nine lessons, each with its table |
 | [docs/PHASE2.md](docs/PHASE2.md) | The Phase 2 plan and the hypotheses written before the runs |
 | [paper/article.md](paper/article.md) | The article draft and its figures |
-| [JOURNAL.md](JOURNAL.md) | Current state, next steps, one entry per working day |
+| [log/](log/README.md) | The journal, one entry per working day, and the decisions |
 | [runs/INDEX.md](runs/INDEX.md) | Every run: kind, how it ended, key numbers, where its weights are |
 | [docs/MODELS.md](docs/MODELS.md) | Published models and datasets with Hub revisions |
 | [docs/TRACKING.md](docs/TRACKING.md) | How the repository is organized and how to add an experiment |

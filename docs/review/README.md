@@ -1,6 +1,6 @@
 # Evidence review, first pass (December 27–28, 2026)
 
-What the literature says about training small decision models, checked against the papers themselves, and a recheck of Tino's own numbers. It feeds the plan in [PHASE3.md](../PHASE3.md). One reader checked each paper and one coder graded it, both of them AI agents. A second reader has not gone over it, so treat the grades as provisional.
+What the literature says about training small decision models, checked against the papers themselves, and a recheck of Tino's own numbers. It feeds the plan in [plan/design.md](../../plan/design.md). One reader checked each paper and one coder graded it, both of them AI agents. A second reader has not gone over it, so treat the grades as provisional.
 
 | File | What it holds |
 |---|---|

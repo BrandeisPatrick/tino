@@ -323,12 +323,13 @@ d = Decider.load("checkpoints/<run-id>/publish")
 
 | 路径 | 内容 |
 |---|---|
-| [START_HERE.md](START_HERE.md) | 新读者从这里开始：当前目标、设计、进展和未决事项 |
+| [HANDOFF.md](HANDOFF.md) | 新读者从这里开始：项目现状、下一步和未决事项。规则见 [AGENTS.md](AGENTS.md) |
+| [plan/](plan/goal.md)、[checkpoints/](checkpoints/README.md) | 当前目标与设计，以及按顺序排列的研究问题 |
 | [RESEARCH.md](RESEARCH.md) | 研究问题、实验规程、每个实验及其结论 |
 | [LESSONS.md](LESSONS.md) | 九条经验，各附一张表 |
 | [docs/PHASE2.md](docs/PHASE2.md) | Phase 2 计划，以及训练前写下的假设 |
 | [paper/article.md](paper/article.md) | 文章草稿及其图表 |
-| [JOURNAL.md](JOURNAL.md) | 当前状态、下一步，每个工作日一条记录 |
+| [log/](log/README.md) | 日志（每个工作日一条记录）和决策记录 |
 | [runs/INDEX.md](runs/INDEX.md) | 每次运行：类型、结束方式、关键数字、权重存放位置 |
 | [docs/MODELS.md](docs/MODELS.md) | 已发布的模型和数据集，附 Hub 版本 |
 | [docs/TRACKING.md](docs/TRACKING.md) | 仓库如何组织，以及如何新增实验 |

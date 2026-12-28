@@ -1,0 +1,19 @@
+name: Locked pages and logs
+on:
+  push:
+    paths-ignore: ["runs/**"]  # training pushes its log at every evaluation
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: check-repo-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 scripts/check_repo.py

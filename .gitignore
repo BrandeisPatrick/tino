@@ -2,7 +2,9 @@
 __pycache__/
 *.pyc
 data/cache/
-checkpoints/
+# weights go to checkpoints/<run id>/ and stay out of git; the research checkpoint pages beside them are kept
+checkpoints/*
+!checkpoints/*.md
 *.safetensors
 .DS_Store
 /queue/

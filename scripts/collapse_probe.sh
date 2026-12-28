@@ -1,5 +1,5 @@
 #!/bin/bash
-# One repeat of the first 200 steps of the label recipe's seed 2, the start that collapsed on the cloud (JOURNAL.md,
+# One repeat of the first 200 steps of the label recipe's seed 2, the start that collapsed on the cloud (log/journal.md,
 # December 25). Read the results with scripts/collapse_probe.py. About 20 minutes in bf16, 42 in fp32.
 #   bash scripts/collapse_probe.sh collapse-probe-bf16-m1002 dtype=bfloat16 mask_seed=1002
 #   bash scripts/collapse_probe.sh collapse-probe-fp32-m1002 mask_seed=1002

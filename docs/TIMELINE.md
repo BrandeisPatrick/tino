@@ -55,7 +55,7 @@ Patrick asked for explorations that make the four answers "academically acceptab
 
 ### From October 30
 
-The day-by-day record continues in [JOURNAL.md](../JOURNAL.md), which also holds the current state and what comes next.
+The day-by-day record continues in [JOURNAL.md](../log/journal.md), which also holds the current state and what comes next.
 
 <!-- generated:start -->
 
