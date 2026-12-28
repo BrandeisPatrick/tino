@@ -328,3 +328,7 @@ What we are doing, why, and what comes next, one entry per working day. **New en
 - **Next:** Patrick's review with the new agent. Nothing has started.
 - **`main` moved forward to the current version** at Patrick's word, from the state of December 2. No history was rewritten and nothing was merged by force. A new agent now starts from `main`.
 - **Next:** Patrick's review with the new agent.
+- **A curated data set for whoever takes over.** Patrick asked for it on Hugging Face. [`scripts/build_handover.py`](../scripts/build_handover.py) turns the finished runs, the evidence review and the plan's source list into eight tables, `BrandeisPatrick/tino-handover`, private. The [card](../work/data_card.md) has licences, allowed use and gaps. No model was run.
+  - 425 recorded scores were computed again from the saved answers: 394 match as they are, 31 once ties or written answers are counted as the run did, none differ.
+  - **Found:** 60 of the 764 questions of the `transfer-v4` test are copies, 35 of them with the options in another order. Tests that treat them as separate questions look a little surer than they are. Nothing was changed because of it.
+  - The run records show 57 finished runs whose weights are only on the Mac. Older notes say 58; the difference was not traced.

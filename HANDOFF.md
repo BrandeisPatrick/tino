@@ -8,6 +8,8 @@ The present state of tino, for anyone who takes over with only this repository. 
 
 ## First thing to do
 
+**The data is ready to use.** Every result, question index, paper and source is in eight clean tables in private storage, `BrandeisPatrick/tino-handover` on the Hugging Face Hub. The [data card](work/data_card.md) says what each holds, what is allowed and what is missing. The question sets of the new study are not among them: building them is step 1.
+
 Before any work, tell Patrick in a few lines: the goal, the status, the next step, and what you may not do. Patrick checks that you have it right. **No fresh agent has done this yet:** the only try, on December 28, was stopped by a safety filter of the AI model, so this page is untested. If that filter stops you, pass its message on to Patrick and don't try to get around it.
 
 ## Where we are
@@ -107,7 +109,7 @@ The full rules, with the limits for the Mac, are in [AGENTS.md](AGENTS.md).
 | Name | For | Who signs in |
 |---|---|---|
 | GitHub `BrandeisPatrick/tino` | This repository, public | Patrick; a cloud session pushes to its own branch |
-| Hugging Face `BrandeisPatrick` | Released models and teacher labels, public: reading needs no key. Private: `tino-cloud-runs` (six models) and `tino-private` (money limits, full review reports) | Patrick connects it to the environment. New uploads need Patrick's yes |
+| Hugging Face `BrandeisPatrick` | Released models and teacher labels, public: reading needs no key. Private: `tino-handover` (the clean tables), `tino-cloud-runs` (six models) and `tino-private` (money limits, full review reports) | Patrick connects it to the environment. New uploads need Patrick's yes |
 | Weights & Biases | Optional training curves on the Mac | Patrick |
 | The Mac (M4, 16 GB) | Older runs and their weights | Patrick |
 | Rented GPU | Steps 2 to 6. None is rented | Patrick |
