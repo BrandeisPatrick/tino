@@ -7,3 +7,5 @@ One offline suite, up to four hours, no paid work. [Retry and review limits](../
 **I01 local result for review.** 12 tests passed after correcting an initial metadata parser failure on a GitHub-format reference. [Source audit](../../../components/dataset.md) and [model calculation](../../../components/model.md) support testing the scorer on artificial values. [Recorded outputs](../../../artifacts/implementation.json) describe eligibility as unverified. No formal gate verdict.
 
 **I02 decision.** Two independent reviews and a separate goal check support proceeding to synthetic scoring only. Pinned both public config digests and rechecked both by a second request. Bound teacher scores to the scored item and revision at capture. A shared instruction alone cannot drop a question. Thirteen tests pass with these regressions. Changes protect against accidental swaps after capture. Real generation, tokenizer parity, input validation and eligible draws remain blocked.
+
+**I03.** The [file audit](../../../components/model.md) found a shared tokenizer core with unequal wrapper defaults. Live token parity remains an explicit prerequisite.

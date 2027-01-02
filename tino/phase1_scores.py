@@ -148,20 +148,20 @@ def _by_source(items, results, spec, probes, temperature):
             all_right.append(int(all(k == it.gold for k in choices)))
             changed.append(int(len(set(choices)) > 1))
     score["n_probed"] = len(all_right)
+    score["always_first"] = all(results[it.uid, o]["choice"] == o[0]
+                                for it in items for o in (it.keys, *probes.get(it.uid, ())))
     if all_right:
         subset = [it for it in items if it.uid in probes]
         choices = [(results[it.uid, o]["choice"], o[0]) for it in subset for o in (it.keys, *probes[it.uid])]
         score["probe_always_first"] = all(k == first for k, first in choices)
         if spec.classes:
             score["probe_constant_class"] = len({k for k, _ in choices}) == 1
-        score["always_first"] = all(results[it.uid, o]["choice"] == o[0]
-                                    for it in items for o in (it.keys, *probes.get(it.uid, ())))
         score["right_every_order"], score["changed"] = fmean(all_right), fmean(changed)
     return score
 
 
 def score_run(training, calibration, evaluation, fit_rows, rows, *, home_counts, sources, probes,
-              expected_training_ids, expected_probe_ids):
+              expected_training_ids, expected_probe_ids, expected_calibration_ids, expected_evaluation_ids):
     """One temperature on home-only calibration, source-macro metrics on a distinct draw.
 
     All expected IDs, sources, counts, semantics and planned permutations must be
@@ -174,6 +174,9 @@ def score_run(training, calibration, evaluation, fit_rows, rows, *, home_counts,
     if frozenset(probes) != expected_probe_ids or not isinstance(expected_probe_ids, frozenset):
         raise ValueError("different probes")
     fit, test = index(calibration), index(evaluation)
+    for actual, ids in ((fit, expected_calibration_ids), (test, expected_evaluation_ids)):
+        if not isinstance(ids, frozenset) or frozenset(actual) != ids:
+            raise ValueError("different calibration or evaluation inventory")
     if set(home_counts) != {it.source for it in training} or set(home_counts) & set(sources):
         raise ValueError("source leakage or missing home source")
     if not all(type(n) is int and n > 0 for n in home_counts.values()):

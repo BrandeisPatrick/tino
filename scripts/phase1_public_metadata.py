@@ -16,18 +16,40 @@ from tino.phase1_manifest import manifest, MANIFEST_HASH, PAIR, training_pins
 class PublicOnly(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         u = urlsplit(newurl)
-        if u.scheme != "https" or u.netloc != "huggingface.co" or not u.path.endswith("/config.json"):
+        if (u.scheme != "https" or u.netloc != "huggingface.co"
+                or not u.path.endswith(("/config.json", "/tokenizer_config.json"))):
             raise ValueError("unexpected metadata redirect")
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
 def public_json(path):
     client = urllib.request.build_opener(PublicOnly)
+    limit = 32768 if path.endswith("/tokenizer_config.json") else 16384
     with client.open("https://huggingface.co/" + path, timeout=15) as response:
-        raw = response.read(16385)
-    if len(raw) > 16384:
+        raw = response.read(limit + 1)
+    if len(raw) > limit:
         raise ValueError("unexpected metadata length")
     return json.loads(raw), sha256(raw).hexdigest()
+
+
+def pair_files():
+    """Public file metadata and tokenization settings only. Do not request file contents of weights or vocabularies."""
+    records = {}
+    for m in manifest()["models"]:
+        repo, rev = m["repo"], m["revision"]
+        if repo not in PAIR:
+            continue
+        tree, _ = public_json(f"api/models/{repo}/tree/{rev}?recursive=false&expand=false")
+        config, digest = public_json(f"{repo}/raw/{rev}/tokenizer_config.json")
+        files = {f["path"]: dict(bytes=f["size"], oid=f.get("lfs", {}).get("oid", f["oid"]))
+                 for f in tree if f["path"].endswith((".json", ".bin", ".safetensors"))}
+        keys = ("tokenizer_class", "model_max_length", "bos_token", "eos_token", "add_bos_token",
+                "add_prefix_space", "pad_token", "is_causal")
+        reserved = {t["content"]: int(idx) for idx, t in config["added_tokens_decoder"].items()
+                    if t["content"] in {f"[unused{i}]" for i in range(5)}}
+        records[repo] = dict(revision=rev, files=files, wrapper_sha256=digest, reserved=reserved,
+                             fields={key: config.get(key) for key in keys})
+    return records
 
 
 def snapshot():
@@ -56,9 +78,11 @@ def snapshot():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--verify-public-pins", required=True, action="store_true")
-    parser.parse_args()
-    output = snapshot()
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--verify-public-pins", action="store_true")
+    mode.add_argument("--pair-file-metadata", action="store_true")
+    args = parser.parse_args()
+    output = snapshot() if args.verify_public_pins else pair_files()
     print(json.dumps(output, sort_keys=True, indent=2))
-    if any(row["status"] != "match" for row in output["training_revisions"]):
+    if args.verify_public_pins and any(row["status"] != "match" for row in output["training_revisions"]):
         raise SystemExit(1)

@@ -1,0 +1,88 @@
+{
+  "jhu-clsp/ettin-decoder-400m": {
+    "fields": {
+      "add_bos_token": true,
+      "add_prefix_space": false,
+      "bos_token": "[CLS]",
+      "eos_token": "[SEP]",
+      "is_causal": true,
+      "model_max_length": 7999,
+      "pad_token": "[PAD]",
+      "tokenizer_class": "GPTNeoXTokenizerFast"
+    },
+    "files": {
+      "config.json": {
+        "bytes": 2120,
+        "oid": "0031d42bf52bb3def8a009c1223c84a39cfe4720"
+      },
+      "pytorch_model.bin": {
+        "bytes": 1583588094,
+        "oid": "919418d5b10ef5a3749fc1dbe50228c01f8f7748d6eedcf61ba034d93ea60649"
+      },
+      "special_tokens_map.json": {
+        "bytes": 694,
+        "oid": "6bf65ea14185a88eef7e24b41c86a953a58dcbad"
+      },
+      "tokenizer.json": {
+        "bytes": 2132967,
+        "oid": "de3f3e316b66f3885df49ab2c0fff3e477ff1680"
+      },
+      "tokenizer_config.json": {
+        "bytes": 22831,
+        "oid": "03166a186cadba5fad79a74494945f3513f25478"
+      }
+    },
+    "reserved": {
+      "[unused0]": 50285,
+      "[unused1]": 50286,
+      "[unused2]": 50287,
+      "[unused3]": 50288,
+      "[unused4]": 50289
+    },
+    "revision": "ac53c21d2e9284ec150975cfc68f4e09a9c6afa6",
+    "wrapper_sha256": "43d23d152bfd2ddd5bc42729c1ec5058a0278206265572948fec43e6e321266f"
+  },
+  "jhu-clsp/ettin-encoder-400m": {
+    "fields": {
+      "add_bos_token": null,
+      "add_prefix_space": null,
+      "bos_token": null,
+      "eos_token": null,
+      "is_causal": null,
+      "model_max_length": 8192,
+      "pad_token": "[PAD]",
+      "tokenizer_class": "PreTrainedTokenizerFast"
+    },
+    "files": {
+      "config.json": {
+        "bytes": 1243,
+        "oid": "cedffbe32d8ab9b99b389974f01951867ecd2aa9"
+      },
+      "pytorch_model.bin": {
+        "bytes": 1583581246,
+        "oid": "195d2c0a336cffa82daf463aac8ee09cc63d6a20caeadfd273c2d29405b3473a"
+      },
+      "special_tokens_map.json": {
+        "bytes": 694,
+        "oid": "6bf65ea14185a88eef7e24b41c86a953a58dcbad"
+      },
+      "tokenizer.json": {
+        "bytes": 2132967,
+        "oid": "de3f3e316b66f3885df49ab2c0fff3e477ff1680"
+      },
+      "tokenizer_config.json": {
+        "bytes": 20810,
+        "oid": "d78aa50c890c167d8700301e5580164466e51fa5"
+      }
+    },
+    "reserved": {
+      "[unused0]": 50285,
+      "[unused1]": 50286,
+      "[unused2]": 50287,
+      "[unused3]": 50288,
+      "[unused4]": 50289
+    },
+    "revision": "7662476d60abb071a5bd319c9f3074f3072c062d",
+    "wrapper_sha256": "3cd2017ff46d0a527e5d39cae39272eccfa1f19bb9f89b05d166aab2e38354e2"
+  }
+}

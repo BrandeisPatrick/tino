@@ -25,7 +25,9 @@ def case():
     return dict(training=home, calibration=fit, evaluation=test, fit_rows=[predict(it) for it in fit],
                 rows=[predict(it, order) for it in test for order in (it.keys, it.keys[::-1])],
                 home_counts={"0": 4}, sources={"1": Source(4, ("0", "1"), True)}, probes=probes,
-                expected_training_ids=("0",), expected_probe_ids=frozenset({"5", "6", "7", "8"}))
+                expected_training_ids=("0",), expected_probe_ids=frozenset({"5", "6", "7", "8"}),
+                expected_calibration_ids=frozenset({"1", "2", "3", "4"}),
+                expected_evaluation_ids=frozenset({"5", "6", "7", "8"}))
 
 
 def controls():

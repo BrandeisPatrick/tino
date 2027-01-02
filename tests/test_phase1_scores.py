@@ -15,6 +15,7 @@ class Calibration(unittest.TestCase):
         items = [numeric_item(i, "2") for i in (10, 11)]
         rows = [Prediction(it, it.keys, (("0", 0.0), ("1", gap))) for it, gap in zip(items, (1e-18, -1e-18))]
         x.update(evaluation=items, sources={"2": Source(2)}, probes={}, expected_probe_ids=frozenset(), rows=rows)
+        x["expected_evaluation_ids"] = frozenset({"10", "11"})
         scores = score_run(**x)["macro"]
         self.assertEqual((scores["accuracy"], scores["raw_ece"], scores["ece"]), (0.5, 0.0, 0.0))
 
@@ -30,6 +31,7 @@ class Calibration(unittest.TestCase):
         x["fit_rows"] = [Prediction(i, i.keys, (("0", 100 if i.gold == "1" else 10), ("1", 0)))
                          for i in x["calibration"]]
         x["home_counts"] = {"0": 201}
+        x["expected_calibration_ids"] = frozenset(map(str, range(100, 301)))
         with self.assertRaisesRegex(ValueError, "optimizers disagree"):
             score_run(**x)
 
@@ -41,7 +43,7 @@ class Calibration(unittest.TestCase):
                 item = replace(original, options=ordered_options)
                 orders = [item.keys[j:]+item.keys[:j] for j in range(min(3, k))]
                 x.update(evaluation=[item], sources={"2": Source(1)}, probes={item.uid: tuple(orders[1:])},
-                         expected_probe_ids=frozenset({item.uid}),
+                         expected_probe_ids=frozenset({"14"}), expected_evaluation_ids=frozenset({"14"}),
                          rows=[predict(item, order, "1") for order in orders])
                 expected = score_run(**x)["macro"]
                 self.assertEqual((expected["accuracy"], expected["right_every_order"], expected["changed"]), (1, 1, 0))
@@ -80,7 +82,7 @@ class Calibration(unittest.TestCase):
         orders = (item.keys, ("1", "0", "2"), ("2", "1", "0"))
         values = tuple(zip(item.keys, map(math.log, (0.5, 0.3, 0.2))))
         x.update(evaluation=[item], sources={"2": Source(1)}, probes={item.uid: orders[1:]},
-                 expected_probe_ids=frozenset({item.uid}),
+                 expected_probe_ids=frozenset({"10"}), expected_evaluation_ids=frozenset({"10"}),
                  rows=[Prediction(item, order, values[::-1]) for order in orders])
         result = score_run(**x)["macro"]
         self.assertAlmostEqual(result["raw_brier"], 0.38)
@@ -97,6 +99,7 @@ class Calibration(unittest.TestCase):
         x["sources"]["2"] = Source(1)
         x["probes"][item.uid] = (item.keys[::-1],)
         x["expected_probe_ids"] = frozenset({"5", "6", "7", "8", "12"})
+        x["expected_evaluation_ids"] = frozenset({"5", "6", "7", "8", "12"})
         x["rows"].extend([predict(item), predict(item, item.keys[::-1])])
         y = score_run(**x)
         self.assertEqual(y["macro"]["accuracy"], 0.375)
@@ -126,7 +129,10 @@ class Calibration(unittest.TestCase):
         problem["probes"] = {}
         problem["expected_probe_ids"] = frozenset()
         problem["rows"] = [p for p in problem["rows"] if p.order == p.item.keys]
-        self.assertNotIn("right_every_order", score_run(**problem)["macro"])
+        result = score_run(**problem)
+        self.assertNotIn("right_every_order", result["macro"])
+        self.assertFalse(result["sources"]["1"]["always_first"])
+        self.assertNotIn("probe_always_first", result["sources"]["1"])
 
     def test_independent_of_record_order_and_shift(self):
         x = case()
@@ -142,6 +148,15 @@ class Calibration(unittest.TestCase):
 
 
 class RejectInvalid(unittest.TestCase):
+    def test_substitution_with_identical_denominators(self):
+        for field, predictions in (("calibration", "fit_rows"), ("evaluation", "rows")):
+            x = case()
+            item = replace(x[field][0], uid="999")
+            x[predictions] = [replace(p, item=item) if p.item == x[field][0] else p for p in x[predictions]]
+            x[field][0] = item
+            with self.assertRaisesRegex(ValueError, "inventory"):
+                score_run(**x)
+
     def test_omitted_training_and_probe_ids(self):
         x = case()
         with self.assertRaisesRegex(ValueError, "training draw"):
@@ -210,5 +225,6 @@ class RejectInvalid(unittest.TestCase):
         x["evaluation"].append(item)
         x["sources"]["2"] = Source(1)
         x["rows"].append(predict(item))
+        x["expected_evaluation_ids"] = frozenset({"5", "6", "7", "8", "12"})
         with self.assertRaisesRegex(ValueError, "coverage"):
             score_run(**x)
