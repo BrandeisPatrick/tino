@@ -3,7 +3,7 @@ import json
 from math import log
 
 from tino.phase1_pair import Item, normalized_fingerprints
-from tino.phase1_scores import Prediction, score_run, Source, temperature_audit
+from tino.phase1_scores import Prediction, score_run, Source, temperature_audit, plan_digest
 
 
 def numeric_item(n, source, gold="0", k=2):
@@ -22,9 +22,11 @@ def case():
     fit = [numeric_item(i, "0", str(int(i == 4))) for i in range(1, 5)]
     test = [numeric_item(i, "1", str(int(i == 8))) for i in range(5, 9)]
     probes = {it.uid: (it.keys[::-1],) for it in test}
+    home_counts, sources = {"0": 4}, {"1": Source(4, ("0", "1"), True)}
+    frozen = plan_digest(home, fit, test, home_counts, sources, probes)
     return dict(training=home, calibration=fit, evaluation=test, fit_rows=[predict(it) for it in fit],
                 rows=[predict(it, order) for it in test for order in (it.keys, it.keys[::-1])],
-                home_counts={"0": 4}, sources={"1": Source(4, ("0", "1"), True)}, probes=probes,
+                home_counts=home_counts, sources=sources, probes=probes, expected_digest=frozen,
                 expected_training_ids=("0",), expected_probe_ids=frozenset({"5", "6", "7", "8"}),
                 expected_calibration_ids=frozenset({"1", "2", "3", "4"}),
                 expected_evaluation_ids=frozenset({"5", "6", "7", "8"}))

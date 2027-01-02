@@ -11,3 +11,5 @@ One offline suite, up to four hours, no paid work. [Retry and review limits](../
 **E04 decision.** Two independent reviews and a separate goal check supported independent feasibility work only. Regressions now check the training and probe inventory, constant answers on a subset, and nearly tied logits. All 16 score tests and 13 implementation tests pass. Live calibration and the interpretation of consistency remain on hold. The successful oracle cannot offset E02.
 
 **E05.** Independent calibration and evaluation ID inventories are now required as well. A same-size substitution fails. With no probes, full-draw first-position behavior remains visible and probe metrics are absent. The 30 tests passed and E04 arithmetic reproduced byte-for-byte.
+
+**E06.** With the same IDs, changed content or a changed valid order now fails against a separately frozen plan digest. All 47 current checks pass and the oracle outputs are unchanged. Sampled choice sets still need a semantic class and eligible-option baseline policy.

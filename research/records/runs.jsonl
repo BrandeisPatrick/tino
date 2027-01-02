@@ -14,3 +14,5 @@
 {"id":"I04","at":"2027-01-02T05:14Z","kind":"training_provenance_metadata","base":"9dff801","status":"20_candidate_paths_8_open","model_runs":0,"paid":false,"evidence":"artifacts/provenance.json"}
 {"id":"M03","at":"2027-01-02T05:16Z","kind":"environment_dry_run","base":"9dff801","status":"58_packages_resolved_no_installation","model_runs":0,"paid":false,"evidence":"artifacts/capacity.json"}
 {"id":"I05","at":"2027-01-02T05:21Z","kind":"coverage_and_record_regression","base":"9dff801","status":"45_tests_ok","change":"reject partial teacher batches and check stored provenance and scenario counts","seed":null,"model_runs":0,"paid":false}
+{"id":"V01","at":"2027-01-02T05:24Z","kind":"deterministic_replay","base":"c2ef6e9","status":"byte_match_implementation_scoring_feasibility_capacity","seed":20270102,"additional_draw_sets":0,"model_runs":0,"paid":false}
+{"id":"E06","at":"2027-01-02T05:27Z","kind":"frozen_input_regression","base":"c2ef6e9","status":"47_tests_ok_same_oracle","change":"bind pre-recorded contents, source rules and semantic probe orders","seed":null,"model_runs":0,"paid":false}

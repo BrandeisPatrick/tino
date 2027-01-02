@@ -343,3 +343,5 @@ The [implementation check](../research/phases/phase-1/checkpoints/02-implementat
 The [scoring check](../research/phases/phase-1/checkpoints/03-evaluation.md) reproduced the hand calculation and retained a stress failure in the historical fitting method. A fixed label can score well across orders. Independent feasibility checks are next. No live metric or manuscript changed.
 
 Checked the [workload](../research/components/analysis.md), template metadata and [smallest paired diagnostic](../research/components/training.md). Held evaluation remains sealed. Kept a malformed interval as a rejection control. All 45 final local checks at this stage pass, while the recorded stress discrepancy persists. Next is independent review of the limited decision.
+
+The [local review](../research/phases/phase-1/REVIEW.md) is complete. Added independent input integrity checks. All 47 tests pass. The [legacy fit failure](../research/components/metrics.md) is retained. Wait for owner review before the original originality gate. No formal study checkpoint, locked criterion, main branch or manuscript changed.

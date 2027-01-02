@@ -174,9 +174,13 @@ def teacher_revision():
     return next(m["revision"] for m in manifest()["models"] if m["repo"] == "Qwen/Qwen3-4B-Instruct-2507")
 
 
+def item_identity(item):
+    return (item.uid, item.document, item.source, item.prompt, item.options, item.gold, item.content,
+            sorted(item.shingles))
+
+
 def _binding(item, revision, scores):
-    fields = (item.uid, item.document, item.source, item.prompt, item.options, item.gold, item.content,
-              sorted(item.shingles), revision, scores)
+    fields = (item_identity(item), revision, scores)
     return sha256(json.dumps(fields, separators=(",", ":"), allow_nan=False).encode()).hexdigest()
 
 

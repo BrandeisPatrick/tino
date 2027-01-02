@@ -7,3 +7,5 @@ Validate the expected inventory independently of the predictions. Match by globa
 Test score coverage, unplanned IDs, class coverage, source counts, changed content, missing permutations, nonfinite logits, ties and overlap. Reorder submissions, shift all logits, change source sizes, permute every canonical order for two to four options, and compare hand calculations with numerical fits. The raw stress failure is retained. No real time, device, baseline or performance estimate follows.
 
 Before real use, the trusted builder must derive fingerprints from original records and independently freeze the permitted draw, splits, expected probes and corresponding predictions. Nothing here authenticates data before capture, checks pretrained exposure or implements blind evaluation. [Original implementation work](../../work/build.md) remains open.
+
+The independent digest in [E06](metrics.md) catches post-freeze substitutions. Before live work, also bind predictions to the exact trained checkpoint, code version, tokenizer, split manifest and run ID. A valid draw alone cannot authenticate the producing model.

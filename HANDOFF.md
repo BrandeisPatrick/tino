@@ -1,6 +1,6 @@
 # Handoff
 
-**Draft update, 2027-01-02.** Read [the active handoff](research/HANDOFF.md), [the authorization boundary](research/records/decisions.md) and [AGENTS.md](AGENTS.md). Local Phase 1 readiness work is active. The main study, practice runs, paid work, private uploads and publication remain on hold. The original research identifiers refer to the comparison called Phase 3 in this repository.
+**Draft update, 2027-01-02.** Read [the active handoff](research/HANDOFF.md), [the authorization boundary](research/records/decisions.md) and [AGENTS.md](AGENTS.md). The [local Phase 1 review](research/phases/phase-1/REVIEW.md) recommends refinement before Phase 2. Await owner review. The main study, practice runs, paid work, private uploads and publication remain on hold. The original research identifiers refer to the comparison called Phase 3 in this repository.
 
 ## Prior handoff, December 28, 2026
 

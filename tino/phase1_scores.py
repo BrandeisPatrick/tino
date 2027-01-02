@@ -1,13 +1,15 @@
 """Offline scoring reference for synthetic fixtures. Does not open any data or model."""
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
+from hashlib import sha256
+import json
 import math
 from statistics import fmean
 
 import numpy as np
 
 from .metrics import fit_temperature, softmax
-from .phase1_pair import Item, disjoint, index, ordered_values
+from .phase1_pair import Item, disjoint, index, item_identity, ordered_values
 
 
 @dataclass(frozen=True)
@@ -160,8 +162,19 @@ def _by_source(items, results, spec, probes, temperature):
     return score
 
 
+def plan_digest(training, calibration, evaluation, home_counts, sources, probes):
+    """Record independently before receiving predictions. Keep real digests in approved storage."""
+    metadata = {"training": [item_identity(i) for i in training],
+                "calibration": sorted(item_identity(i) for i in calibration),
+                "evaluation": sorted(item_identity(i) for i in evaluation),
+                "home_counts": home_counts, "sources": {k: asdict(v) for k, v in sources.items()},
+                "probes": probes}
+    return sha256(json.dumps(metadata, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()).hexdigest()
+
+
 def score_run(training, calibration, evaluation, fit_rows, rows, *, home_counts, sources, probes,
-              expected_training_ids, expected_probe_ids, expected_calibration_ids, expected_evaluation_ids):
+              expected_training_ids, expected_probe_ids, expected_calibration_ids, expected_evaluation_ids,
+              expected_digest):
     """One temperature on home-only calibration, source-macro metrics on a distinct draw.
 
     All expected IDs, sources, counts, semantics and planned permutations must be
@@ -187,6 +200,8 @@ def score_run(training, calibration, evaluation, fit_rows, rows, *, home_counts,
         raise ValueError("wrong evaluation sources or counts")
     fit_results = _validated(fit_rows, fit, {})
     results = _validated(rows, test, probes)
+    if plan_digest(training, calibration, evaluation, home_counts, sources, probes) != expected_digest:
+        raise ValueError("frozen contents, source policy or probe orders changed")
     temperature, reference = _temperature([fit_results[it.uid, it.keys] for it in calibration])
     groups = defaultdict(list)
     for it in evaluation:
