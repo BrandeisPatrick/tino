@@ -6,6 +6,8 @@ Draft from main cb093a97cba105997e41e922ae41b349f5bab76e, 2027-01-02. Start with
 
 **Local implementation.** [I02](phases/phase-1/checkpoints/02-implementation.md) cleared 13 offline checks. Training-source eligibility and a live adapter implementation remain open. No row access or model runs.
 
-**Next.** Test the scorer on synthetic numeric inputs only. Preserve all gate numbers, the blind look and the one-opening rule. See the [ledger](records/runs.jsonl) before repeating work.
+**Scoring.** [E04](phases/phase-1/checkpoints/03-evaluation.md) passed the hand-calculated example. A stress case exposed an optimizer disagreement. Hold live calibration and consistency claims pending resolution.
+
+**Next.** Check the allocation and synthetic sensitivity [plan](phases/phase-1/checkpoints/04-measurement.md) independently of scores. Preserve all gate numbers, the blind look and the one-opening rule. See the [ledger](records/runs.jsonl) before repeating work.
 
 The old statement that the new study has no question sets remains accurate. Historical records are context only. No decision to execute model work has been recorded.

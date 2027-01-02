@@ -339,3 +339,5 @@ What we are doing, why, and what comes next, one entry per working day. **New en
 Resumed on a draft from cb093a9. [Phase plan](../research/phases/phase-1/PLAN.md), [attempt ledger](../research/records/runs.jsonl) and [handoff](../research/HANDOFF.md) track the bounded checks separately from model runs. The original locked pages stay in place.
 
 The [implementation check](../research/phases/phase-1/checkpoints/02-implementation.md) matched the public revision metadata and exposed unequal adapter counts. The revised fixtures exercise independent Q/K/V updates and bound labels. Training remains blocked. Next is the synthetic scoring check.
+
+The [scoring check](../research/phases/phase-1/checkpoints/03-evaluation.md) reproduced the hand calculation and retained a stress failure in the historical fitting method. A fixed label can score well across orders. Independent feasibility checks are next. No live metric or manuscript changed.
