@@ -1,6 +1,10 @@
 # Handoff
 
-The present state of tino, for anyone who takes over with only this repository. Kept current; brought up to date December 28, 2026. The rules are in [AGENTS.md](AGENTS.md).
+**Draft update, 2027-01-02.** Read [the active handoff](research/HANDOFF.md), [the authorization boundary](research/records/decisions.md) and [AGENTS.md](AGENTS.md). Local Phase 1 readiness work is active. The main study, practice runs, paid work, private uploads and publication remain on hold. The original research identifiers refer to the comparison called Phase 3 in this repository.
+
+## Prior handoff, December 28, 2026
+
+The snapshot below records the state before reactivation. The linked handoff supersedes its statements about current access, reviewers and allowed local checks.
 
 > **Nothing may be started.** On December 28 Patrick, the owner, approved the plan ("Approve, don't start"), then the checkpoints and three plan changes ("Approve with A, B, C"). Neither is a start. Starting any step needs a new word from Patrick, the free first step included.
 >

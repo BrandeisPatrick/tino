@@ -333,3 +333,7 @@ What we are doing, why, and what comes next, one entry per working day. **New en
   - **Found:** 60 of the 764 questions of the `transfer-v4` test are copies, 35 of them with the options in another order. Tests that treat them as separate questions look a little surer than they are. Nothing was changed because of it.
   - The run records show 57 finished runs whose weights are only on the Mac. Older notes say 58; the difference was not traced.
 - **`main` now points to the hand-over data set** and holds its card, its builder and these notes, at Patrick's word. No history was rewritten.
+
+## 2027-01-02 — feasibility work
+
+Resumed on a draft from cb093a9. [Phase plan](../research/phases/phase-1/PLAN.md), [attempt ledger](../research/records/runs.jsonl) and [handoff](../research/HANDOFF.md) track the bounded checks separately from model runs. The original locked pages stay in place.

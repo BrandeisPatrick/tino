@@ -20,3 +20,7 @@ What Patrick decided, newest at the end. Only added to. Quotes are Patrick's own
 | December 28 | **`main` shows the current plan.** Patrick chose "Yes, update main" in this session, in answer to "May I update the public main branch of BrandeisPatrick/tino to the current clean version?" The question said that the plan is marked provisional, that history is kept, and that no run or spending starts | Later moves of `main`; the second review; the twelve fixes; starting any step |
 | December 28 | Hand-over data: "you should curate data set, put it on Hugging Face, so the takeover session agents can just take over that with well-curated data set", about the research projects, through another session. Done for Tino with the material it has, in private storage | The question sets of the new study, which are step 1; making anything public; the second review; the twelve fixes. "Archive or delete them" in the same message named nothing seen here, so nothing was deleted |
 | December 28 | `main` moved forward again: "Yes, all seven", in answer to "May each of the seven projects update its main branch with its data card and handoff notes, and nothing private?" (both seen, copied by the server from another session) | Later moves of `main`; the second review; the twelve fixes; starting any step |
+
+## January 2, 2027
+
+The project lead may conduct [bounded local Phase 1 readiness work](../research/records/decisions.md) on a draft branch. No change to a locked page or authority to launch the training study. This entry is a public scope summary.

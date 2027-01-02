@@ -12,7 +12,7 @@ Which makes the better small decision model: an ordinary LLM (a decoder) turned 
 
 ## Status
 
-**The plan is written and nothing of it has started.** Patrick Li, who owns the project, approved it provisionally on December 28, 2026 and will review it again. Reviewers have proposed [twelve fixes](plan/proposals.md), which are not in force.
+**The matched study is still on hold.** [Phase 1 readiness work](research/README.md) covers design, offline tooling and local checks on this draft branch. No model run is authorized. The nine original gates remain provisional. The [twelve fixes](plan/proposals.md) are proposals.
 
 Finished before this plan: 107 recorded runs, failed ones included, and five released models. What they show is in [RESEARCH.md](RESEARCH.md) and [LESSONS.md](LESSONS.md). The present state is always in [HANDOFF.md](HANDOFF.md).
 
