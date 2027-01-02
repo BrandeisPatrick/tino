@@ -10,7 +10,7 @@ import numpy as np
 from tino.format import Encoder
 from tino.phase1_manifest import audit, manifest, ROOT, PAIR, training_pins
 from tino.phase1_pair import (Item, disjoint, grouped_update, metadata_check, normalized_fingerprints,
-                              paired_draw, parameter_counts, teacher_revision, TeacherRecord, teacher_vector,
+                              paired_draw, parameter_counts, teacher_batch, teacher_revision, TeacherRecord, teacher_vector,
                               token_mask, validate_lengths)
 
 
@@ -165,6 +165,17 @@ class Draw(unittest.TestCase):
                         TeacherRecord.capture(a, "0" * 40, first.scores)):
             with self.assertRaises(ValueError):
                 teacher_vector(a, changed)
+
+    def test_complete_teacher_batch(self):
+        a, b = fixture(1), fixture(2)
+        r = TeacherRecord.capture(a, teacher_revision(), (("0", 1), ("1", 0), ("2", 0)))
+        s = TeacherRecord.capture(b, teacher_revision(), (("0", 0), ("1", 0), ("2", 1)))
+        self.assertEqual(teacher_batch([a, b], [s, r]), ((1, 0, 0), (0, 0, 1)))
+        for invalid in ([], [r], [s, s], [r, s, r]):
+            with self.assertRaises(ValueError):
+                teacher_batch([a, b], invalid)
+        with self.assertRaises(ValueError):
+            teacher_batch([a], [s])
 
     def test_split_overlap(self):
         a, b = fixture(1), fixture(2)

@@ -203,3 +203,17 @@ def teacher_vector(item, record):
             item.shingles != original.shingles or dict(item.options) != dict(original.options)):
         raise ValueError("teacher belongs to a different item")
     return ordered_values(item.keys, record.scores, probabilities=True)
+
+
+def teacher_batch(items, records):
+    """Require complete probability coverage in a quarter-teacher arm."""
+    draw = index(items)
+    labels = {}
+    for record in records:
+        uid = record.original.uid
+        if uid in labels or uid not in draw:
+            raise ValueError("duplicate or unexpected teacher record")
+        labels[uid] = teacher_vector(draw[uid], record)
+    if labels.keys() != draw.keys():
+        raise ValueError("missing teacher record")
+    return tuple(labels[uid] for uid in draw)

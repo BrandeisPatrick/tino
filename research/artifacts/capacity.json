@@ -1,0 +1,20 @@
+{
+  "alternatives": {
+    "protobuf": [
+      343223,
+      179806
+    ]
+  },
+  "compressed_max_bytes": 3198340379,
+  "compressed_min_bytes": 3198176962,
+  "dry_run_only": true,
+  "package_count": 58,
+  "selected_versions": {
+    "mlx-cpu": "0.32.3",
+    "numpy": "2.5.4",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.23.3",
+    "torch": "2.16.0",
+    "transformers": "5.20.2"
+  }
+}

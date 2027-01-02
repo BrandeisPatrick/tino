@@ -1,0 +1,10 @@
+# What a matched answer would mean
+
+Compare two **pretrained routes** under identical downstream opportunities. The Ettin pair jointly changes pretraining objective, attention and representations. The contrast cannot isolate a causal effect of attention direction. The [original design](../../plan/DESIGN.md) defines the choices and the [model check](model.md) makes one fairness issue measurable. No branch of the study has run.
+
+- Pair every encoder draw to the decoder by source, item, group, options, order and training budget. Keep other repeats independent. Freeze the same head, pooling choice and valid-token handling across the pair. Record separate home-selected learning rates and actual steps, tokens and time. No averaging across hardware.
+- Cross rank-16 adapters or full tuning, gold or quarter teacher probabilities, and the two data mixes. Only Qwen also compares answer letters. Give each model one third in the three pooled comparisons. The 32-cell grid gives Qwen half the cells, so a flat average is wrong. Compare each factor within model before averaging.
+- Keep wording, answer format, document groups, class balance, option count, lengths and training tokens visible. The 10- and 22-source pools overlap by four sources. Equal question count alone cannot separate breadth from composition. The design requires separating trained kinds from unseen kinds before calling a gain variety.
+- If equal allocation is adopted, 4,200 divides evenly over 10. Across 22, 20 sources get 191 and two get 190. At 15,576, 22 get 708, or six get 1,558 and four get 1,557. For 2,500 probes across eight sources, four get 313 and four get 312. Rotate remainder slots by a frozen schedule across draws with the same slots for each matched pair. These are arithmetic options, not adopted quotas.
+
+The [comparison](analysis.md) should be useful even if neither route wins. Only an equivalence result can support a scientific conclusion that any gap is small. The original fallback and [proposed correction](../../plan/proposals.md) still need reconciliation before new results exist.

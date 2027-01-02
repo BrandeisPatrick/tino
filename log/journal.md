@@ -341,3 +341,5 @@ Resumed on a draft from cb093a9. [Phase plan](../research/phases/phase-1/PLAN.md
 The [implementation check](../research/phases/phase-1/checkpoints/02-implementation.md) matched the public revision metadata and exposed unequal adapter counts. The revised fixtures exercise independent Q/K/V updates and bound labels. Training remains blocked. Next is the synthetic scoring check.
 
 The [scoring check](../research/phases/phase-1/checkpoints/03-evaluation.md) reproduced the hand calculation and retained a stress failure in the historical fitting method. A fixed label can score well across orders. Independent feasibility checks are next. No live metric or manuscript changed.
+
+Checked the [workload](../research/components/analysis.md), template metadata and [smallest paired diagnostic](../research/components/training.md). Held evaluation remains sealed. Kept a malformed interval as a rejection control. All 45 final local checks at this stage pass, while the recorded stress discrepancy persists. Next is independent review of the limited decision.

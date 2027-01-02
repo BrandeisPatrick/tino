@@ -1,0 +1,263 @@
+{
+  "candidate_files": {
+    "AG News": {
+      "blob": "cdfdf6acb2ee7a88f35a50f2156f6b3c234b8232",
+      "changed": "2022-07-08",
+      "last_commit": "0cc4b0c2942af4e29a7b95399020076f4e1a379a",
+      "path": "promptsource/templates/ag_news/templates.yaml",
+      "repo": "bigscience-workshop/promptsource",
+      "revision": "7dab96a3eeb3717cea633705135ebc488885d709"
+    },
+    "Amazon reviews": {
+      "blob": "ede73254bcced344d199cd0866a469d6b7a3a29e",
+      "changed": "2022-07-08",
+      "last_commit": "0cc4b0c2942af4e29a7b95399020076f4e1a379a",
+      "path": "promptsource/templates/amazon_reviews_multi/en/templates.yaml",
+      "repo": "bigscience-workshop/promptsource",
+      "revision": "7dab96a3eeb3717cea633705135ebc488885d709"
+    },
+    "BANKING77": {
+      "blob": "12fd8ae9facdad14980d6ef6819a1b0d37839264",
+      "changed": "2022-07-08",
+      "last_commit": "0cc4b0c2942af4e29a7b95399020076f4e1a379a",
+      "path": "promptsource/templates/banking77/templates.yaml",
+      "repo": "bigscience-workshop/promptsource",
+      "revision": "7dab96a3eeb3717cea633705135ebc488885d709"
+    },
+    "BoolQ": {
+      "blob": "0fa8b0ac9795ee50090e1a2a56011c2ceed0a053",
+      "changed": "2022-07-08",
+      "last_commit": "0cc4b0c2942af4e29a7b95399020076f4e1a379a",
+      "path": "promptsource/templates/super_glue/boolq/templates.yaml",
+      "repo": "bigscience-workshop/promptsource",
+      "revision": "7dab96a3eeb3717cea633705135ebc488885d709"
+    },
+    "Circa": {
+      "blob": "e519f28949b849229c5af712c599ece237155b33",
+      "changed": "2022-07-08",
+      "last_commit": "0cc4b0c2942af4e29a7b95399020076f4e1a379a",
+      "path": "promptsource/templates/circa/templates.yaml",
+      "repo": "bigscience-workshop/promptsource",
+      "revision": "7dab96a3eeb3717cea633705135ebc488885d709"
+    },
+    "Civil Comments": {
+      "blob": "bdab5ad4bb78b493991cdb671a5ba1f23f7f04a2",
+      "changed": "2022-10-28",
+      "last_commit": "e0fd31052b21acea5bd95fb00253e1ee1f5d8259",
+      "path": "tasks/task1720_civil_comments_toxicity_classification.json",
+      "repo": "allenai/natural-instructions",
+      "revision": "55a365637381ce7f3748fa2eac7aef1a113bbb82"
+    },
+    "CosmosQA": {
+      "blob": "5fe9c1b39e08be8de18accbd7feca7e59d46e886",
+      "changed": "2022-07-08",
+      "last_commit": "0cc4b0c2942af4e29a7b95399020076f4e1a379a",
+      "path": "promptsource/templates/cosmos_qa/templates.yaml",
+      "repo": "bigscience-workshop/promptsource",
+      "revision": "7dab96a3eeb3717cea633705135ebc488885d709"
+    },
+    "DBpedia": {
+      "blob": "2022b54dd995c43ebc5d131c7b7bd189bbaf6f94",
+      "changed": "2022-07-08",
+      "last_commit": "0cc4b0c2942af4e29a7b95399020076f4e1a379a",
+      "path": "promptsource/templates/dbpedia_14/templates.yaml",
+      "repo": "bigscience-workshop/promptsource",
+      "revision": "7dab96a3eeb3717cea633705135ebc488885d709"
+    },
+    "GoEmotions": {
+      "blob": "a41d39c8f4bb1b967373bf37d913a7d95ac181ec",
+      "changed": "2022-10-28",
+      "last_commit": "e0fd31052b21acea5bd95fb00253e1ee1f5d8259",
+      "path": "tasks/task889_goemotions_classification.json",
+      "repo": "allenai/natural-instructions",
+      "revision": "55a365637381ce7f3748fa2eac7aef1a113bbb82"
+    },
+    "IMDB": {
+      "blob": "92d2c93a45b6fb0ac918199e6253251da5e92855",
+      "changed": "2022-07-08",
+      "last_commit": "0cc4b0c2942af4e29a7b95399020076f4e1a379a",
+      "path": "promptsource/templates/imdb/templates.yaml",
+      "repo": "bigscience-workshop/promptsource",
+      "revision": "7dab96a3eeb3717cea633705135ebc488885d709"
+    },
+    "MultiNLI": {
+      "blob": "e6de4e00b5339372e88fc24b4e2ff4b9d765b8d4",
+      "changed": "2022-07-08",
+      "last_commit": "0cc4b0c2942af4e29a7b95399020076f4e1a379a",
+      "path": "promptsource/templates/multi_nli/templates.yaml",
+      "repo": "bigscience-workshop/promptsource",
+      "revision": "7dab96a3eeb3717cea633705135ebc488885d709"
+    },
+    "QuAC": {
+      "blob": "d19e1a210ec9e63d43875945aecbf5e0f046792f",
+      "changed": "2022-07-08",
+      "last_commit": "0cc4b0c2942af4e29a7b95399020076f4e1a379a",
+      "path": "promptsource/templates/quac/templates.yaml",
+      "repo": "bigscience-workshop/promptsource",
+      "revision": "7dab96a3eeb3717cea633705135ebc488885d709"
+    },
+    "RuleTaker": {
+      "blob": "40983a39386502ae11c06b96b54c62d491da67f0",
+      "changed": "2022-10-28",
+      "last_commit": "e0fd31052b21acea5bd95fb00253e1ee1f5d8259",
+      "path": "tasks/task966_ruletaker_fact_checking_based_on_given_context.json",
+      "repo": "allenai/natural-instructions",
+      "revision": "55a365637381ce7f3748fa2eac7aef1a113bbb82"
+    },
+    "SNLI": {
+      "blob": "49d3987165b13ddd79f079fa753fe885a0eaaade",
+      "changed": "2022-07-08",
+      "last_commit": "0cc4b0c2942af4e29a7b95399020076f4e1a379a",
+      "path": "promptsource/templates/snli/templates.yaml",
+      "repo": "bigscience-workshop/promptsource",
+      "revision": "7dab96a3eeb3717cea633705135ebc488885d709"
+    },
+    "SQuAD 2.0": {
+      "blob": "814be0b6f2bac1507bb158606448368627edbfcf",
+      "changed": "2022-07-08",
+      "last_commit": "0cc4b0c2942af4e29a7b95399020076f4e1a379a",
+      "path": "promptsource/templates/squad_v2/templates.yaml",
+      "repo": "bigscience-workshop/promptsource",
+      "revision": "7dab96a3eeb3717cea633705135ebc488885d709"
+    },
+    "SST-5": {
+      "blob": "b7539bb6bc0bb6c1b86829fc11e755f0876d1b41",
+      "changed": "2022-07-08",
+      "last_commit": "0cc4b0c2942af4e29a7b95399020076f4e1a379a",
+      "path": "promptsource/templates/sst/default/templates.yaml",
+      "repo": "bigscience-workshop/promptsource",
+      "revision": "7dab96a3eeb3717cea633705135ebc488885d709"
+    },
+    "Social IQa": {
+      "blob": "ec8e5ca1ce39cee1675eb29d9803b15f44f84798",
+      "changed": "2022-07-08",
+      "last_commit": "0cc4b0c2942af4e29a7b95399020076f4e1a379a",
+      "path": "promptsource/templates/social_i_qa/templates.yaml",
+      "repo": "bigscience-workshop/promptsource",
+      "revision": "7dab96a3eeb3717cea633705135ebc488885d709"
+    },
+    "TREC": {
+      "blob": "d3ebfe4993edec1de91a4b85209925460cd87a86",
+      "changed": "2022-07-08",
+      "last_commit": "0cc4b0c2942af4e29a7b95399020076f4e1a379a",
+      "path": "promptsource/templates/trec/templates.yaml",
+      "repo": "bigscience-workshop/promptsource",
+      "revision": "71abda9468f61a6634c9a7085c130290de20534a"
+    },
+    "TabFact": {
+      "blob": "6c375db384bb6116d4a1538bc20696ffbc6eccdf",
+      "changed": "2022-07-08",
+      "last_commit": "0cc4b0c2942af4e29a7b95399020076f4e1a379a",
+      "path": "promptsource/templates/tab_fact/tab_fact/templates.yaml",
+      "repo": "bigscience-workshop/promptsource",
+      "revision": "7dab96a3eeb3717cea633705135ebc488885d709"
+    },
+    "Yelp reviews": {
+      "blob": "84c027c177d66516aa77762ea865138d3191ed49",
+      "changed": "2022-07-08",
+      "last_commit": "0cc4b0c2942af4e29a7b95399020076f4e1a379a",
+      "path": "promptsource/templates/yelp_review_full/templates.yaml",
+      "repo": "bigscience-workshop/promptsource",
+      "revision": "7dab96a3eeb3717cea633705135ebc488885d709"
+    }
+  },
+  "license_blobs": {
+    "allenai/natural-instructions": "29f81d812f3e768fa89638d1f72920dbfd1413a8",
+    "bigscience-workshop/promptsource": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+    "google-research/FLAN": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+  },
+  "scope": "metadata only, no approval of templates or sources",
+  "training_license_tags": {
+    "AG News": [
+      "unknown"
+    ],
+    "Amazon ESCI": [
+      "apache-2.0"
+    ],
+    "Amazon reviews": [
+      "apache-2.0"
+    ],
+    "BANKING77": [
+      "cc-by-4.0"
+    ],
+    "BoolQ": [
+      "cc-by-sa-3.0"
+    ],
+    "CFPB complaints": [
+      "apache-2.0"
+    ],
+    "Circa": [
+      "cc-by-4.0"
+    ],
+    "Civil Comments": [
+      "cc0-1.0"
+    ],
+    "CosmosQA": [],
+    "DBpedia": [
+      "cc-by-sa-3.0"
+    ],
+    "GoEmotions": [
+      "apache-2.0"
+    ],
+    "HelpSteer2": [
+      "cc-by-4.0"
+    ],
+    "HelpSteer3": [
+      "cc-by-4.0"
+    ],
+    "IMDB": [
+      "other"
+    ],
+    "LEDGAR": [
+      "cc-by-4.0"
+    ],
+    "MASSIVE": [],
+    "Measuring Hate Speech": [
+      "cc-by-4.0"
+    ],
+    "MultiNLI": [
+      "cc-by-3.0",
+      "cc-by-sa-3.0",
+      "mit",
+      "other"
+    ],
+    "QuAC": [],
+    "RuleTaker": [
+      "apache-2.0"
+    ],
+    "SNLI": [
+      "cc-by-sa-4.0"
+    ],
+    "SQuAD 2.0": [
+      "cc-by-sa-4.0"
+    ],
+    "SST-5": [],
+    "Social IQa": [],
+    "TREC": [],
+    "TabFact": [],
+    "UNFAIR-ToS": [
+      "cc-by-4.0"
+    ],
+    "Yelp reviews": [
+      "other"
+    ]
+  },
+  "trec_later_excluded": {
+    "blob": "6c51bc20b5831a7973f16a99e64c77f04753de8c",
+    "changed": "2023-06-01",
+    "last_commit": "afc360f86e8e785a4aa2a9bf6eb8ccd5d7f5f5ea",
+    "path": "promptsource/templates/trec/templates.yaml",
+    "repo": "bigscience-workshop/promptsource",
+    "revision": "7dab96a3eeb3717cea633705135ebc488885d709"
+  },
+  "without_candidate_file": [
+    "Amazon ESCI",
+    "CFPB complaints",
+    "HelpSteer2",
+    "HelpSteer3",
+    "LEDGAR",
+    "MASSIVE",
+    "Measuring Hate Speech",
+    "UNFAIR-ToS"
+  ]
+}
