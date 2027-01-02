@@ -1,0 +1,78 @@
+{
+  "matched_pair": {
+    "decoder": 8114176,
+    "fp32_params_grad_two_moments_bytes": 138223616,
+    "fused_encoder": 7196672,
+    "head": 524800,
+    "head_width": 256,
+    "layers": 28,
+    "rank": 16,
+    "shortfall": 917504,
+    "split_encoder": 8114176,
+    "trainable_each": 8638976
+  },
+  "sources": {
+    "all_historical_rights": {
+      "free": 24,
+      "non-commercial": 1,
+      "none stated": 4,
+      "share-alike": 6,
+      "unclear": 9
+    },
+    "all_manifest_rights": {
+      "free": 23,
+      "non-commercial": 1,
+      "none stated": 4,
+      "share-alike": 6,
+      "unclear": 10
+    },
+    "eligibility": "unverified",
+    "examples_read": 0,
+    "historical_adjustments": [
+      "PAWS"
+    ],
+    "model_revisions": 17,
+    "required_human_inspections": 132,
+    "roles": {
+      "locked_test": 8,
+      "open_test": 8,
+      "usual10": 10,
+      "varied22": 22
+    },
+    "shared_training_sources": [
+      "BANKING77",
+      "BoolQ",
+      "DBpedia",
+      "MultiNLI"
+    ],
+    "sources": 44,
+    "template_revisions": 3,
+    "templates_needed": [
+      "CFPB complaints",
+      "HelpSteer2",
+      "HelpSteer3",
+      "LEDGAR"
+    ],
+    "training_pins": 27,
+    "training_rights": {
+      "free": 13,
+      "none stated": 4,
+      "share-alike": 4,
+      "unclear": 7
+    },
+    "training_rights_attention": [
+      "AG News",
+      "Amazon reviews",
+      "CFPB complaints",
+      "Circa",
+      "IMDB",
+      "LEDGAR",
+      "MultiNLI",
+      "SST-5",
+      "TREC",
+      "UNFAIR-ToS",
+      "Yelp reviews"
+    ],
+    "training_sources": 28
+  }
+}

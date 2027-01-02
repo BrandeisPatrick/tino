@@ -7,7 +7,7 @@ This draft adds local readiness evidence alongside the [original comparison](../
 | Local check | Original references | Evidence |
 | --- | --- | --- |
 | [CP1 Design](phases/phase-1/checkpoints/01-design.md) | 01 | [Literature and code](components/literature.md) |
-| [CP2 Implementation](phases/phase-1/checkpoints/02-implementation.md) | Parts of 02–03 | [Build guide](../work/build.md) |
+| [CP2 Implementation](phases/phase-1/checkpoints/02-implementation.md) | Parts of 02–03 | [Data](components/dataset.md) · [Model](components/model.md) |
 | [CP3 Evaluation](phases/phase-1/checkpoints/03-evaluation.md) | Parts of 02–03 | [Metrics in the plan](../plan/DESIGN.md#scores) |
 | [CP4 Measurement](phases/phase-1/checkpoints/04-measurement.md) | Feasibility for 04–09 | [Planning assumptions](../plan/proposals.md) |
 

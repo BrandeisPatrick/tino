@@ -1,0 +1,182 @@
+{
+  "manifest_sha256": "a974fe5f01617b0ef1ced89ed0f9678f876151f37970b744f6db49a86aa7e19f",
+  "pair": {
+    "jhu-clsp/ettin-decoder-400m": {
+      "config_sha256": "ec4f78721115f23848f9e393983729f416fb39f12912e9cd1903d2976fa70e3a",
+      "fields": {
+        "attention_bias": false,
+        "global_attn_every_n_layers": 3,
+        "hidden_size": 1024,
+        "intermediate_size": 2624,
+        "is_causal": true,
+        "local_attention": 128,
+        "max_position_embeddings": 7999,
+        "mlp_bias": false,
+        "model_type": "modernbert-decoder",
+        "norm_bias": false,
+        "num_attention_heads": 16,
+        "num_hidden_layers": 28,
+        "pad_token_id": 50283,
+        "vocab_size": 50368
+      },
+      "revision": "ac53c21d2e9284ec150975cfc68f4e09a9c6afa6"
+    },
+    "jhu-clsp/ettin-encoder-400m": {
+      "config_sha256": "778102ed6dca61fe4258ca87cd302927cc991c239d218e57f33ae272d7324b38",
+      "fields": {
+        "attention_bias": false,
+        "global_attn_every_n_layers": 3,
+        "hidden_size": 1024,
+        "intermediate_size": 2624,
+        "is_causal": false,
+        "local_attention": 128,
+        "max_position_embeddings": 7999,
+        "mlp_bias": false,
+        "model_type": "modernbert",
+        "norm_bias": false,
+        "num_attention_heads": 16,
+        "num_hidden_layers": 28,
+        "pad_token_id": 50283,
+        "vocab_size": 50368
+      },
+      "revision": "7662476d60abb071a5bd319c9f3074f3072c062d"
+    }
+  },
+  "training_revisions": [
+    {
+      "repo": "AmazonScience/massive",
+      "revision": "ed58ac423a2f4121720918bf5301577edce4ffd3",
+      "status": "match"
+    },
+    {
+      "repo": "CogComp/trec",
+      "revision": "65752bf53af25bc935a0dce92fb5b6c930728450",
+      "status": "match"
+    },
+    {
+      "repo": "PolyAI/banking77",
+      "revision": "1846984189f2bc0ac51c6fc3a600fa9e1714e0c6",
+      "status": "match"
+    },
+    {
+      "repo": "SetFit/amazon_reviews_multi_en",
+      "revision": "ec73b665e4be0f567b69d39425355401cfe0d29b",
+      "status": "match"
+    },
+    {
+      "repo": "SetFit/sst5",
+      "revision": "e51bdcd8cd3a30da231967c1a249ba59361279a3",
+      "status": "match"
+    },
+    {
+      "repo": "Yelp/yelp_review_full",
+      "revision": "c1f9ee939b7d05667af864ee1cb066393154bf85",
+      "status": "match"
+    },
+    {
+      "repo": "allenai/cosmos_qa",
+      "revision": "ed50fe83db62b355759053b1cd5eef344ee371e0",
+      "status": "match"
+    },
+    {
+      "repo": "allenai/quac",
+      "revision": "768addbf2099da8efabd67d3a669f6483b813c1b",
+      "status": "match"
+    },
+    {
+      "repo": "allenai/social_i_qa",
+      "revision": "537a2ec8ec565adc0b70b70752893e59e024df26",
+      "status": "match"
+    },
+    {
+      "repo": "coastalcph/lex_glue",
+      "revision": "c23fdff1a6bf74e0e1a71cb86f1e781d37da888c",
+      "status": "match"
+    },
+    {
+      "repo": "davidheineman/consumer-finance-complaints-large",
+      "revision": "44cfa170a402e254407470275ce05d7dcaccde30",
+      "status": "match"
+    },
+    {
+      "repo": "fancyzhx/ag_news",
+      "revision": "eb185aade064a813bc0b7f42de02595523103ca4",
+      "status": "match"
+    },
+    {
+      "repo": "fancyzhx/dbpedia_14",
+      "revision": "9abd46cf7fc8b4c64290f26993c540b92aa145ac",
+      "status": "match"
+    },
+    {
+      "repo": "google-research-datasets/circa",
+      "revision": "faa1b5a78dd926a899bcd4da289c2e3abe8061a9",
+      "status": "match"
+    },
+    {
+      "repo": "google-research-datasets/go_emotions",
+      "revision": "add492243ff905527e67aeb8b80c082af02207c3",
+      "status": "match"
+    },
+    {
+      "repo": "google/boolq",
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "status": "match"
+    },
+    {
+      "repo": "google/civil_comments",
+      "revision": "f2970eb3a55777454c94069077cc8d9b5866312d",
+      "status": "match"
+    },
+    {
+      "repo": "nvidia/HelpSteer2",
+      "revision": "990b2711a36180dd19d9c94b8627844866f8982a",
+      "status": "match"
+    },
+    {
+      "repo": "nvidia/HelpSteer3",
+      "revision": "f6d145777bcbde96137596340fab89793acd1031",
+      "status": "match"
+    },
+    {
+      "repo": "nyu-mll/multi_nli",
+      "revision": "da70db2af9d09693783c3320c4249840212ee221",
+      "status": "match"
+    },
+    {
+      "repo": "rajpurkar/squad_v2",
+      "revision": "3ffb306f725f7d2ce8394bc1873b24868140c412",
+      "status": "match"
+    },
+    {
+      "repo": "stanfordnlp/imdb",
+      "revision": "e6281661ce1c48d982bc483cf8a173c1bbeb5d31",
+      "status": "match"
+    },
+    {
+      "repo": "stanfordnlp/snli",
+      "revision": "cdb5c3d5eed6ead6e5a341c8e56e669bb666725b",
+      "status": "match"
+    },
+    {
+      "repo": "tasksource/esci",
+      "revision": "8113b17a5d4099e20243282c926f1bc1a08a4d13",
+      "status": "match"
+    },
+    {
+      "repo": "tasksource/ruletaker",
+      "revision": "a3e0880baeb6ec3d478f4c4d85afe04b21b6cf7f",
+      "status": "match"
+    },
+    {
+      "repo": "ucberkeley-dlab/measuring-hate-speech",
+      "revision": "5468f6e118396646b02a2f691e771f6b6d9502ea",
+      "status": "match"
+    },
+    {
+      "repo": "wenhu/tab_fact",
+      "revision": "cecfbe87432b0e7fdcac4578f8ac6fc87d08db76",
+      "status": "match"
+    }
+  ]
+}

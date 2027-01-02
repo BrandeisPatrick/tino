@@ -1,1 +1,4 @@
 {"id":"D01","date":"2027-01-02","kind":"design","base":"cb093a97","status":"targeted_screen_complete","model_runs":0,"evidence":"components/literature.md","paid":false}
+{"id":"I00","at":"2027-01-02T04:38Z","kind":"parser","base":"b359b74","status":"failed","reason":"GitHub reference incorrectly rejected by metadata syntax check","model_runs":0,"paid":false}
+{"id":"I01","at":"2027-01-02T04:43Z","kind":"metadata_and_numeric","base":"b359b74","status":"12_tests_ok","change":"recognize GitHub metadata but keep it outside network requests","public_pins":27,"seed":null,"model_runs":0,"evidence":"artifacts/implementation.json","paid":false}
+{"id":"I02","at":"2027-01-02T04:47Z","kind":"regression","base":"b359b74","change":"pin config digests, bind teacher records, separate common instructions from content","status":"13_tests_ok","model_runs":0,"seed":null,"paid":false}
